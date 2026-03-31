@@ -4,7 +4,7 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 
 ---
 
-# 🔷 Azure vs AWS
+# Azure vs AWS
 
 ## 🟦 Microsoft Azure
 
