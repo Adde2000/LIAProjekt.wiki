@@ -6,7 +6,7 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 
 # Azure vs AWS
 
-## 🟦 Microsoft Azure
+## Microsoft Azure
 
 **Styrkor:**
 
@@ -21,7 +21,7 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 
 ---
 
-## 🟧 Amazon Web Services
+## Amazon Web Services
 
 **Styrkor:**
 
