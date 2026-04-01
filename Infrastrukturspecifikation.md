@@ -1,11 +1,13 @@
-# Infrastrukturspecifikation
+# Infrastrukturspecifikation (uppdaterad)
 
 ## 🧩 Plattform
 
 * **Azure:** Microsoft Azure (hosting, databas, nätverk)
 * **Azure:** Microsoft Entra ID (SSO och identitetshantering)
 * **Azure:** Exchange Online (e-posthantering)
-* **Azure:** Microsoft Teams + SharePoint (samarbete)
+* **Azure:** Azure API Management (API-exponering och säkerhet)
+* **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
+* **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
 * **Java:** Applikation (API + ev. frontend) samt integrationer
 
 ---
@@ -24,6 +26,27 @@
 
 ---
 
+## 🌐 API & kommunikation
+
+* API exponeras via **Azure API Management**
+* Endast **HTTPS (TLS 1.2+)**
+* API ska stödja:
+
+  * JSON som standardformat
+  * Versionshantering (t.ex. `/api/v1/course`)
+* Säkerhetskrav:
+
+  * OAuth2 / OpenID Connect via Entra ID
+  * Token-baserad autentisering (Bearer tokens)
+* Trafikhantering:
+
+  * Rate limiting och throttling via API Management
+* Alla API-anrop ska inkludera:
+
+  * `request-id` (för spårbarhet)
+
+---
+
 ## 📈 Skalning
 
 * **Azure:**
@@ -34,6 +57,12 @@
 
   * Stateless API (krav för skalning)
   * Effektiv kod utan flaskhalsar
+
+* **Specifika belastningar:**
+
+  * AI-chatt → hög och varierande belastning
+  * Videoinnehåll → lagras i Blob Storage (kan kompletteras med CDN)
+  * Tester → många samtidiga användare
 
 ---
 
@@ -59,6 +88,7 @@
   * SSO + MFA via Entra ID
   * Conditional Access (betrodda regioner, blockera riskinloggningar)
   * Nätverkssäkerhet (WAF, private endpoints)
+  * Hemligheter lagras i Azure Key Vault
   * Loggning via Azure Monitor & Application Insights
 
 * **Java:**
@@ -71,23 +101,44 @@
 
 ---
 
+## 🔍 Spårbarhet & loggning
+
+För att möjliggöra koppling mellan **krav → API → testfall**:
+
+* Alla requests ska innehålla:
+
+  * `request-id`
+  * `user-id` (från token)
+* Loggning ska inkludera:
+
+  * API-anrop (endpoint, statuskod, svarstid)
+  * användarhändelser (t.ex. “klarat test”, “slutförd kurs”)
+* Central logghantering via Application Insights
+* Loggar ska kunna användas för:
+
+  * felsökning
+  * verifiering av krav
+  * testning och uppföljning
+
+---
+
 ## 🧱 Entra ID-struktur
 
 * **Tenant:** `företag.se`
 
-* **Grupper (roller):**
+* **Roller (anpassade efter systemet):**
 
   * `Admin`
-  * `Editor`
-  * `User`
+  * `CourseAdmin` (Kursansvarig)
+  * `Participant` (Deltagare)
   * `External`
 
 * **Rollbeskrivningar:**
 
-  * **Admin:** Full åtkomst till systemet, hanterar användare, roller och inställningar
-  * **Editor:** Kan skapa och redigera innehåll men inte hantera systeminställningar
-  * **User:** Kan använda systemet och skapa egen data
-  * **External:** Begränsad åtkomst till specifika funktioner och data
+  * **Admin:** Full åtkomst till systemet
+  * **CourseAdmin:** Hantera kurser, material och tester
+  * **Participant:** Delta i kurser och genomföra tester
+  * **External:** Begränsad åtkomst
 
 * **Övrigt:**
 
@@ -99,18 +150,47 @@
 
 ## 📧 Exchange Online-konfiguration
 
-* **Azure:**
+* **Systemkonton:**
 
-  * Systemkonton:
+  * `no-reply@företag.se`
+  * `support@företag.se`
 
-    * `no-reply@företag.se`
-    * `support@företag.se`
-  * Shared mailboxes för team
-  * SPF, DKIM och DMARC korrekt konfigurerade
+* **Funktionalitet:**
 
-* **Java:**
+  * Automatiska e-postutskick vid:
 
-  * Skicka e-post via SMTP
+    * registrering
+    * avklarat test
+    * slutförd kurs
+
+* **Teknisk lösning:**
+
+  * Backend triggar e-post via SMTP eller API
+  * Rekommenderat: asynkrona utskick (kö-baserat)
+
+* **Säkerhet:**
+
+  * SPF, DKIM och DMARC konfigurerade
+
+---
+
+## 🤖 AI-integration
+
+* Integration med:
+
+  * Azure OpenAI eller OpenAI API
+
+* Infrastrukturkrav:
+
+  * API-nycklar lagras i Azure Key Vault
+  * Rate limiting för att kontrollera kostnader
+  * Loggning av AI-anrop (utan känslig data)
+
+* Java ansvarar för:
+
+  * Prompt-hantering
+  * Kontext (koppling till kursinnehåll)
+  * Stateful chat (/aiconversation endpoint)
 
 ---
 
@@ -119,39 +199,59 @@
 * **Azure:**
 
   * Azure SQL Database
-  * Blob Storage
+  * Blob Storage (för filer och video)
   * Hosting via Azure Container Apps
+  * API Management
 
 * **Java:**
 
   * API-logik
   * Databasaccess
   * Filhantering (upload/download)
-  * Integration med Entra ID och Exchange
+  * Integration med:
+
+    * Entra ID
+    * Exchange Online
+    * AI-tjänster
 
 ---
 
-## Beroenden till Javagruppen
+## 🔗 Beroenden till Javagruppen
 
-* **Autentisering:**
+### Autentisering
 
-  * Azure tillhandahåller Entra ID och app registrations
-  * Java implementerar OAuth2/OIDC och tokenhantering
+* Azure tillhandahåller Entra ID och app registrations
+* Java implementerar OAuth2/OIDC och tokenhantering
 
-* **Databas:**
+### API
 
-  * Azure ansvarar för drift
-  * Java ansvarar för queries och optimering
+* Azure exponerar API via API Management
+* Java implementerar endpoints enligt kravspec
 
-* **Storage:**
+### Databas
 
-  * Azure tillhandahåller Blob Storage
-  * Java hanterar filuppladdning och hämtning
+* Azure ansvarar för drift
+* Java ansvarar för queries och optimering
 
-* **Loggning:**
+### Storage
 
-  * Java skickar loggar (med user-id och request-id)
-  * Azure lagrar och analyserar via Application Insights
+* Azure tillhandahåller Blob Storage
+* Java hanterar filuppladdning och hämtning
+
+### Loggning & spårbarhet
+
+* Java skickar loggar (request-id, user-id)
+* Azure lagrar och analyserar via Application Insights
+
+### AI
+
+* Azure tillhandahåller AI-tjänster
+* Java hanterar logik och konversation
+
+### E-post
+
+* Azure tillhandahåller Exchange Online
+* Java triggar utskick baserat på händelser
 
 ---
 
@@ -159,6 +259,8 @@
 
 * Stateless API
 * Tokenhantering (access/refresh tokens)
+* Implementera endpoints enligt API-kontrakt
+* Hantera `request-id` i alla anrop
 * Retry- och timeout-logik
 * Strukturerad loggning
 * Säker och effektiv databasåtkomst
@@ -169,6 +271,7 @@
 
 * Felaktig autentisering → blockerar hela systemet
 * Ineffektiv databasåtkomst → prestandaproblem
+* Felaktig AI-användning → höga kostnader
 * Felaktig filhantering → påverkar lagring/CDN
 * Bristande loggning → svår felsökning
 
@@ -176,22 +279,9 @@
 
 ## ✅ Sammanfattning
 
-* **Azure:** ansvarar för infrastruktur, drift, säkerhet, identitet, e-post och backup
+* **Azure:** ansvarar för infrastruktur, drift, säkerhet, identitet, API-exponering, AI-stöd och e-post
 * **Java:** ansvarar för applikation, affärslogik och integrationer
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
 
 👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP
-
-👉 Dokumentet uppfyller nu **alla fyra ursprungliga krav**:
-
-1. Infrastrukturkrav (SLA, skalning, backup, säkerhet)
-2. Entra ID-struktur
-3. Exchange Online-konfiguration
-4. Beroenden till Javagruppen
-
-## ✅ Kort slutsats
-
-* **Azure:** ansvarar för plattform, säkerhet, drift
-* **Java:** ansvarar för applikationslogik och integrationer
-
-👉 Tydlig ansvarsfördelning minskar risk och snabbar upp MVP
+👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav
