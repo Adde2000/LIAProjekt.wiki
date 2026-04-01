@@ -100,19 +100,53 @@ Entra ID
 
 Systemet ska vara stabilt och tillgängligt enligt avtalad SLA. API-svarstider ska vara snabba och felhantering robust. Driftstörningar ska loggas och generera larm.
 
+* Drift ska ske via **Azure Container Apps** och **Azure SQL Database**.
+* Övervakning ska ske via **Azure Monitor & Application Insights** och omfatta CPU, minne, lagring, nätverk och tjänstefel.
+* Incidenter ska larma relevant operativ personal.
+
 ### Skalning
 
-API:er ska vara stateless för att möjliggöra horisontell skalning. Autoskalning ska konfigureras för att hantera hög och varierande belastning, inklusive AI-chatt, videoinnehåll och många samtidiga användare under tester.
+API:er ska vara **stateless** för att möjliggöra horisontell skalning. Autoskalning ska konfigureras för att hantera hög och varierande belastning, inklusive:
+
+* AI-chatt
+* Videoinnehåll (lagras i Blob Storage)
+* Många samtidiga användare under tester
+
+Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stödja horisontell skalning.
 
 ### Backup / Restore
 
-Databasen ska säkerhetskopieras regelbundet. Restore ska kunna utföras snabbt vid behov. Backupdata ska lagras säkert och krypteras.
+* Databaser ska säkerhetskopieras regelbundet med **Azure Backup**.
+* Restore ska kunna utföras snabbt vid behov.
+* Backupdata och filer i **Blob Storage** ska lagras krypterat och säkert.
 
 ### Säkerhet
 
-SSO och MFA via Entra ID är obligatoriskt. Conditional Access ska användas för betrodda regioner och för att blockera riskinloggningar. Nätverkssäkerhet ska implementeras med WAF och private endpoints. All kommunikation ska ske via HTTPS (TLS 1.2+). API:er ska använda OAuth2 / OpenID Connect och token-baserad autentisering. Rate limiting och throttling ska konfigureras för att skydda mot överbelastning.
+* SSO och MFA via **Entra ID** är obligatoriskt.
+* Conditional Access ska användas för betrodda regioner och för att blockera riskinloggningar.
+* Nätverkssäkerhet ska implementeras med **WAF** och **private endpoints**.
+* All kommunikation ska ske via HTTPS (TLS 1.2+).
+* API:er ska använda **OAuth2 / OpenID Connect** och token-baserad autentisering.
+* Rate limiting och throttling ska konfigureras för att skydda mot överbelastning.
+* Alla API-anrop ska inkludera `request-id` och `user-id`.
 
-Alla API-anrop ska inkludera `request-id` och `user-id`. Loggar ska omfatta endpoints, statuskoder, svarstid och användarhändelser. Central logghantering ska möjliggöra felsökning, verifiering av krav och uppföljning.
+### Loggning & spårbarhet
+
+* Central logghantering via **Application Insights**.
+* Loggar ska omfatta:
+
+  * API-anrop (endpoint, statuskod, svarstid)
+  * Användarhändelser
+  * `request-id` och `user-id`
+* Loggar ska kunna användas för felsökning, verifiering av krav och uppföljning.
+* Audit-loggar ska finnas för administrativa ändringar (t.ex. användare och roller).
+
+### AI-integration
+
+* AI-tjänster ska hanteras via **Azure OpenAI**
+* API-nycklar ska lagras i **Azure Key Vault**.
+* Rate limiting ska användas för att kontrollera kostnader.
+* Loggning ska ske utan att känslig data sparas.
 
 ## Entra ID-struktur
 
