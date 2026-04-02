@@ -45,12 +45,6 @@
 
   * `request-id` (för spårbarhet)
 
----
-
-Självklart! Här är den uppdaterade sektionen **🌐 Skalning** med horisontell skalning tillagd:
-
----
-
 ## 📈 Skalning
 
 * **Azure:**
