@@ -16,7 +16,7 @@
 
 * **Azure:**
 
-  * Drift via Azure Container Apps och Azure SQL Database
+  * Drift via **Azure Container Apps** och **Azure SQL Database**
 
 * **Java:**
 
