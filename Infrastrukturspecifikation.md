@@ -37,7 +37,7 @@
 * Säkerhetskrav:
 
   * OAuth2 / OpenID Connect via Entra ID
-  * Token-baserad autentisering (Bearer tokens)
+  * Token-baserad autentisering
 * Trafikhantering:
 
   * Rate limiting och throttling via API Management
