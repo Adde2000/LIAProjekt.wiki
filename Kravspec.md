@@ -190,10 +190,6 @@ Entra ID
 - /aiconversation - stateful API för chattbot
 - /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
 
-Perfekt! Här är din ursprungliga text **oförändrad**, med meningen korrekt placerad under **AI-integration**:
-
----
-
 ## Infrastrukturkrav
 
 ### SLA / Tillgänglighet
