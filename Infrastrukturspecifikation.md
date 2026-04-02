@@ -295,5 +295,5 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 * **Java:** ansvarar för applikation, affärslogik och integrationer
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
 
-👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP
-👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav  
+👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
+👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav
