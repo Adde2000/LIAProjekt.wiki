@@ -224,7 +224,7 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
 
 * SSO och MFA via **Entra ID** är obligatoriskt.
 * Conditional Access ska användas för betrodda regioner och för att blockera riskinloggningar.
-* Nätverkssäkerhet ska implementeras med **WAF** och **private endpoints**.
+* Nätverkssäkerhet ska implementeras med **WAF** (Web Application Firewall) och **private endpoints**.
 * All kommunikation ska ske via HTTPS (TLS 1.2+).
 * API:er ska använda **OAuth2 / OpenID Connect** och token-baserad autentisering.
 * Rate limiting och throttling ska konfigureras för att skydda mot överbelastning.
