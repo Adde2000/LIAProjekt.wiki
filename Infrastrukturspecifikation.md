@@ -175,7 +175,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 * Integration med:
 
-  * Azure OpenAI eller OpenAI API
+  * Azure OpenAI
 
 * Infrastrukturkrav:
 
@@ -261,8 +261,6 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 * Retry- och timeout-logik
 * Strukturerad loggning
 * Säker och effektiv databasåtkomst
-
----
 
 ## Risker
 
