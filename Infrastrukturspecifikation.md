@@ -45,6 +45,8 @@
 
   * `request-id` (för spårbarhet)
 
+---
+
 ## 📈 Skalning
 
 * **Azure:**
@@ -62,6 +64,8 @@
   * AI-chatt → hög och varierande belastning
   * Videoinnehåll → lagras i Blob Storage (kan kompletteras med CDN)
   * Tester → många samtidiga användare
+
+---
 
 ## 💾 Backup
 
@@ -214,6 +218,19 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 ---
 
+## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
+
+* **Plattform:** Azure DevOps Pipelines
+* **Syfte:** Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för att säkerställa att dev-miljö alltid är uppdaterad.
+* **MVP-fördel:** Ingår i gratisnivån, pay-as-you-go → ingen initial kostnad.
+* **Ansvarsområden:**
+
+  * **Java-teamet:** Strukturera projekt för modulär bygg och test, implementera automatiska tester och säkerställa att kod som pushas till repository kan deployas utan manuella steg.
+  * **Azure:** Tillhandahålla pipelines, miljöer och deployment-mål (Container Apps, Azure SQL, Blob Storage), samt hantera hemligheter via Key Vault.
+* **Resultat:** Snabbare iteration, färre manuella fel, och tydlig koppling mellan kodändringar och systemets drift.
+
+---
+
 ## 🔗 Beroenden till Javagruppen
 
 ### Autentisering
@@ -279,5 +296,5 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 * **Java:** ansvarar för applikation, affärslogik och integrationer
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
 
-👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
-👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav
+👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP
+👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav  
