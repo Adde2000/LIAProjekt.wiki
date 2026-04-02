@@ -178,7 +178,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 * Integration med:
 
-  * Azure OpenAI eller OpenAI API
+  * Azure OpenAI
 
 * Infrastrukturkrav:
 
