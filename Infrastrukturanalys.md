@@ -95,6 +95,14 @@ Här är en konkret arkitektur:
 
 ---
 
+## 🤖 AI (textgenerering, chatbot, automation)
+
+* Azure OpenAI
+
+👉 MVP: **Azure OpenAI (pay-as-you-go, realistiskt ~50–150 kr/mån beroende på usage)**
+
+---
+
 ## 🌐 Nätverk & säkerhet
 
 * Azure Virtual Network
@@ -136,8 +144,9 @@ Här är en konkret arkitektur:
 | Azure Backup          | 108,36 kr                    |
 | Azure DDoS Protection | 59,08 kr                     |
 | Virtual Network       | 36,12 kr                     |
+| Azure OpenAI          | 50 – 150 kr                  |
 
-👉 **Totalt: 393 – 443 kr / månad**
+👉 **Totalt: 443 – 593 kr / månad**
 
 ---
 
@@ -177,7 +186,8 @@ Här är en konkret arkitektur:
 * CDN: Front Door
 * SSO: Entra ID
 * Email: Exchange Online
+* AI: Azure OpenAI
 * Monitor: Azure Monitor
 * Samarbete: Teams + SharePoint
 
-👉 **Budget:** ~393 – 443 kr/mån realistiskt startläge
+👉 **Budget:** ~443 – 593 kr/mån realistiskt startläge
