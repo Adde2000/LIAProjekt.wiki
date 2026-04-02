@@ -1,4 +1,4 @@
-# Infrastrukturspecifikation (uppdaterad)
+# 📐 Infrastrukturspecifikation (uppdaterad)
 
 ## 🧩 Plattform
 
@@ -37,7 +37,7 @@
 * Säkerhetskrav:
 
   * OAuth2 / OpenID Connect via Entra ID
-  * Token-baserad autentisering
+  * Token-baserad autentisering (Bearer tokens)
 * Trafikhantering:
 
   * Rate limiting och throttling via API Management
@@ -47,11 +47,16 @@
 
 ---
 
+Självklart! Här är den uppdaterade sektionen **🌐 Skalning** med horisontell skalning tillagd:
+
+---
+
 ## 📈 Skalning
 
 * **Azure:**
 
   * Autoskalning via Azure Container Apps
+  * Horisontell skalning: flera instanser av API-applikationen kan köras parallellt för att hantera hög trafik
 
 * **Java:**
 
@@ -63,8 +68,6 @@
   * AI-chatt → hög och varierande belastning
   * Videoinnehåll → lagras i Blob Storage (kan kompletteras med CDN)
   * Tester → många samtidiga användare
-
----
 
 ## 💾 Backup
 
@@ -178,7 +181,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 * Integration med:
 
-  * Azure OpenAI
+  * Azure OpenAI eller OpenAI API
 
 * Infrastrukturkrav:
 
@@ -257,7 +260,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 ## Tekniska krav på Java
 
-* Stateful API
+* Stateless API
 * Tokenhantering (access/refresh tokens)
 * Implementera endpoints enligt API-kontrakt
 * Hantera `request-id` i alla anrop
@@ -283,5 +286,5 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 * **Java:** ansvarar för applikation, affärslogik och integrationer
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
 
-👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
+👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP
 👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav
