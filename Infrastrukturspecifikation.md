@@ -222,7 +222,6 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 * **Plattform:** Azure DevOps Pipelines
 * **Syfte:** Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för att säkerställa att dev-miljö alltid är uppdaterad.
-* **MVP-fördel:** Ingår i gratisnivån, pay-as-you-go → ingen initial kostnad.
 * **Ansvarsområden:**
 
   * **Java-teamet:** Strukturera projekt för modulär bygg och test, implementera automatiska tester och säkerställa att kod som pushas till repository kan deployas utan manuella steg.
