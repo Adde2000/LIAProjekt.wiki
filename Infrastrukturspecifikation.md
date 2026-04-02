@@ -55,7 +55,7 @@
 
 * **Java:**
 
-  * Stateless API (krav för skalning)
+  * Stateful API
   * Effektiv kod utan flaskhalsar
 
 * **Specifika belastningar:**
