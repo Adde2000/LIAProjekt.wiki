@@ -225,7 +225,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 * **Ansvarsområden:**
 
   * **Java-teamet:** Strukturera projekt för modulär bygg och test, implementera automatiska tester och säkerställa att kod som pushas till repository kan deployas utan manuella steg.
-  * **Azure:** Tillhandahålla pipelines, miljöer och deployment-mål (Container Apps, Azure SQL, Blob Storage), samt hantera hemligheter via Key Vault.
+  * **Azure:** Tillhandahålla pipelines, miljöer och deployment-mål (Container Apps, Azure SQL, Blob Storage), samt hantera hemligheter via Azure Key Vault.
 * **Resultat:** Snabbare iteration, färre manuella fel, och tydlig koppling mellan kodändringar och systemets drift.
 
 ---
