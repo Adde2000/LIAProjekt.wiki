@@ -182,6 +182,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
   * API-nycklar lagras i Azure Key Vault
   * Rate limiting för att kontrollera kostnader
   * Loggning av AI-anrop (utan känslig data)
+  * API:er ska vara **stateful** för att kunna komma ihåg tidigare historik mellan anrop.
 
 * Java ansvarar för:
 
