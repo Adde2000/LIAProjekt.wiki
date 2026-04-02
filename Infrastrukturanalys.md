@@ -124,6 +124,16 @@ Här är en konkret arkitektur:
 
 ---
 
+## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
+
+* **Tjänst:** Azure DevOps Pipelines
+* **Syfte:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter till dev-miljön
+* **MVP-status:** Pay-as-you-go / ingår i Azure DevOps gratisnivå → ingen initial kostnad
+
+👉 MVP: **säkerställer att utvecklings- och testmiljö alltid är uppdaterad, utan extra kostnad initialt**
+
+---
+
 ## 🤝 Samarbete
 
 * Microsoft Teams
@@ -188,6 +198,8 @@ Här är en konkret arkitektur:
 * Email: Exchange Online
 * AI: Azure OpenAI
 * Monitor: Azure Monitor
+* Backup: Azure Backup
+* CI/CD: Azure DevOps Pipelines
 * Samarbete: Teams + SharePoint
 
 👉 **Budget:** ~443 – 593 kr/mån realistiskt startläge
