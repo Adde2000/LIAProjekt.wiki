@@ -1,4 +1,4 @@
-# 📐 Infrastrukturspecifikation (uppdaterad)
+# Infrastrukturspecifikation
 
 ## 🧩 Plattform
 
