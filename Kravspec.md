@@ -106,7 +106,9 @@ Systemet ska vara stabilt och tillgängligt enligt avtalad SLA. API-svarstider s
 
 ### Skalning
 
-API:er ska vara **stateless** för att möjliggöra horisontell skalning. Autoskalning ska konfigureras för att hantera hög och varierande belastning, inklusive:
+API:er ska vara **stateful** för att kunna komma ihåg tidigare historik mellan anrop.
+
+Autoskalning ska konfigureras för att hantera hög och varierande belastning, inklusive:
 
 * AI-chatt
 * Videoinnehåll (lagras i Blob Storage)
