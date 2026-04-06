@@ -54,10 +54,10 @@ Här är en konkret arkitektur:
 
 ## 🖥 Hosting (backend + frontend)
 
-* Azure App Service eller Azure Container Apps
+* Azure App Service (App Service Plan: **S1** – dedikerad server, ca 1 vCPU, 1.75 GB RAM, ~150–300 kr/mån)
 * Alternativ: Azure Kubernetes Service (överdrivet för MVP)
 
-👉 MVP: **Azure Container Apps (pay-as-you-go, ingen fast kostnad, realistiskt ~0–50 kr/mån)**
+👉 MVP: **Azure App Service (S1-plan, enkel att använda, dedikerad server, med autoskalning och inbyggd backup, realistiskt ~150–300 kr/mån)**
 
 ---
 
@@ -118,15 +118,9 @@ Här är en konkret arkitektur:
 
 ---
 
-## 💾 Backup
-
-* Azure Backup
-
----
-
 ## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
 
-* Azure DevOps Pipelines
+* **Tjänst:** Azure DevOps Pipelines
 * **Syfte:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter till dev-miljön
 * **MVP-status:** Pay-as-you-go / ingår i Azure DevOps gratisnivå → ingen initial kostnad
 
@@ -145,18 +139,17 @@ Här är en konkret arkitektur:
 
 ## 🧾 Azure MVP – ca:
 
-| Tjänst                | Kostnad/mån                  |
-| --------------------- | ---------------------------- |
-| Azure Container Apps  | Pay-as-you-go (~0–50 kr/mån) |
-| Azure SQL             | 131,83 kr                    |
-| Azure Front Door      | 53,28 kr                     |
-| Azure Monitor         | 4,51 kr                      |
-| Azure Backup          | 108,36 kr                    |
-| Azure DDoS Protection | 59,08 kr                     |
-| Virtual Network       | 36,12 kr                     |
-| Azure OpenAI          | 50 – 150 kr                  |
+| Tjänst                | Kostnad/mån     |
+| --------------------- | --------------- |
+| Azure App Service     | ~150–300 kr/mån |
+| Azure SQL             | 131,83 kr       |
+| Azure Front Door      | 53,28 kr        |
+| Azure Monitor         | 4,51 kr         |
+| Azure DDoS Protection | 59,08 kr        |
+| Virtual Network       | 36,12 kr        |
+| Azure OpenAI          | 50 – 150 kr     |
 
-👉 **Totalt: 443 – 593 kr / månad**
+👉 **Totalt: 484 – 734 kr / månad**
 
 ---
 
@@ -191,15 +184,15 @@ Här är en konkret arkitektur:
 
 # 🚀 Rekommenderad MVP-setup
 
-* Hosting: Container Apps
-* Databas: Azure SQL
+* Hosting: App Service (S1)
+* Databas: Azure SQL (backup av databasen sköts automatiskt av Azure SQL)
 * CDN: Front Door
 * SSO: Entra ID
 * Email: Exchange Online
 * AI: Azure OpenAI
 * Monitor: Azure Monitor
-* Backup: Azure Backup
+* Backup: via App Service / Azure SQL auto-backup
 * CI/CD: Azure DevOps Pipelines
 * Samarbete: Teams + SharePoint
 
-👉 **Budget:** ~443 – 593 kr/mån realistiskt startläge
+👉 **Budget:** ~484 – 734 kr/mån realistiskt startläge
