@@ -60,7 +60,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 📊 SLA & tillgänglighet
 
-* **Azure:**
+* **Azure:**  
   Drift via **Azure App Service** och **Azure SQL Database** med hög tillgänglighet och inbyggd redundans.
 
 * **Ansvarsområden:**
