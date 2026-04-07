@@ -169,10 +169,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-Här är en uppdaterad version där jag integrerat dina krav på ett tydligt och konsekvent sätt:
-
----
-
 ## 🛡 Säkerhet
 
 * **Syfte:**
