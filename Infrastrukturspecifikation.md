@@ -121,23 +121,26 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 📈 Skalning
 
-* **Syfte:** Hantera varierande belastning och möjliggöra tillväxt utan att påverka prestanda.
+* **Syfte:**
+  Säkerställa att applikationen kan hantera hög och varierande belastning utan att påverka prestanda eller användarupplevelse.
 
 * **Azure:**
 
-  * Autoskalning via Azure App Service (S1-plan)
-  * Horisontell skalning med flera instanser av API-applikationen som kan köras parallellt för att hantera hög trafik
+  * Autoskalning via **Azure App Service** och **Azure SQL Database**
+  * Horisontell skalning med flera instanser av API-applikationen
+  * Rate limiting på API och AI-anrop för att skydda mot överbelastning och kostnadsökningar
 
 * **Java:**
 
-  * Stateful API
-  * Effektiv kod utan flaskhalsar
+  * Stateful API med effektiv kod utan flaskhalsar
+  * Robust hantering av samtidiga användare och belastningstoppar
 
 * **Specifika belastningar:**
 
   * AI-chatt → hög och varierande belastning
-  * Videoinnehåll → lagras i Blob Storage (App Service kan hantera små mängder video initialt, CDN/Front Door behövs **inte för MVP**)
+  * Videoinnehåll → lagras i Blob Storage (App Service kan hantera små mängder video initialt, CDN/Front Door behövs inte för MVP)
   * Tester → många samtidiga användare
+
 
 ---
 
