@@ -12,6 +12,67 @@
 
 ---
 
+Perfekt! Jag har nu uppdaterat hela **Plattform-sektionen** så att **Azure App Service** är fullt integrerad med övriga tjänster, med ansvar, beroenden, säkerhet och MVP-status tydligt kopplade. Här är den uppdaterade versionen:
+
+---
+
+## 🧩 Plattform
+
+* **Azure:** Microsoft Azure (hosting, databas, nätverk)
+* **Azure App Service:** Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, routing, backup av applikationskod
+* **Azure:** Microsoft Entra ID (SSO och identitetshantering)
+* **Azure:** Exchange Online (e-posthantering)
+* **Azure:** Azure API Management (API-exponering och säkerhet)
+* **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
+* **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
+* **Azure:** Blob Storage (filer och video)
+* **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
+
+---
+
+### 🖥 Azure App Service (S1-plan)
+
+* **Syfte:** Hosting av backend-API och eventuell frontend
+
+* **MVP-status:** Enkel setup, dedikerad server (~1 vCPU, 1.75 GB RAM), realistiskt pris ~150–300 kr/mån
+
+* **Ansvarsområden:**
+
+  * **Azure:**
+
+    * Drift och patchning av OS
+    * Autoskalning baserat på belastning
+    * Inbyggd backup och återställning av app-kod
+    * Hantering av TLS/HTTPS och routing
+
+  * **Java:**
+
+    * Implementera API-logik och endpoints
+    * Hantera stateful sessioner och applikationslogik
+    * Optimera resursanvändning för prestanda och kostnad
+
+* **Säkerhet:**
+
+  * Managed Identity för åtkomst mot Azure SQL och Key Vault
+  * TLS 1.2+
+  * API-autentisering via Entra ID / OAuth2
+  * Loggning av `request-id` och `user-id`
+
+* **Skalning & belastning:**
+
+  * Horisontell skalning med flera instanser vid hög trafik
+  * Kan hantera initial MVP-trafik och små videofiler utan CDN
+  * Front Door/CDN kan läggas till i nästa fas
+
+* **Integrationer:**
+
+  * Kopplad till Azure SQL Database
+  * Integrerad med Application Insights och Azure Monitor
+  * Använder Blob Storage för filer och video
+  * Integreras med AI-tjänster via Azure OpenAI
+
+---
+
 ## 📊 SLA & tillgänglighet
 
 * **Azure:**
