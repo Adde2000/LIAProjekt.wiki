@@ -117,10 +117,12 @@ Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure A
 
 ## 📈 Skalning
 
+* **Syfte:** Hantera varierande belastning och möjliggöra tillväxt utan att påverka prestanda.
+
 * **Azure:**
 
   * Autoskalning via Azure App Service (S1-plan)
-  * Horisontell skalning: flera instanser av API-applikationen kan köras parallellt för att hantera hög trafik
+  * Horisontell skalning med flera instanser av API-applikationen som kan köras parallellt för att hantera hög trafik
 
 * **Java:**
 
