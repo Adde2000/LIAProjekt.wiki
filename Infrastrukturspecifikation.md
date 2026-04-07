@@ -301,12 +301,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 🤖 AI-integration
 
-Här är en snyggt sammanfogad och strukturerad version av din AI-integration, i samma stil som de andra sektionerna:
-
----
-
-## 🤖 AI-integration
-
 * **Syfte:** Ge användarna interaktiva AI-funktioner och intelligenta svar via **Azure OpenAI**, samtidigt som säkerhet, kostnadskontroll och spårbarhet upprätthålls.
 
 * **Infrastruktur & Azure:**
