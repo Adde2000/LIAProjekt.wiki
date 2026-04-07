@@ -3,22 +3,6 @@
 ## 🧩 Plattform
 
 * **Azure:** Microsoft Azure (hosting, databas, nätverk)
-* **Azure:** Microsoft Entra ID (SSO och identitetshantering)
-* **Azure:** Exchange Online (e-posthantering)
-* **Azure:** Azure API Management (API-exponering och säkerhet)
-* **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
-* **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
-* **Java:** Applikation (API + ev. frontend) samt integrationer
-
----
-
-Perfekt! Jag har nu uppdaterat hela **Plattform-sektionen** så att **Azure App Service** är fullt integrerad med övriga tjänster, med ansvar, beroenden, säkerhet och MVP-status tydligt kopplade. Här är den uppdaterade versionen:
-
----
-
-## 🧩 Plattform
-
-* **Azure:** Microsoft Azure (hosting, databas, nätverk)
 * **Azure App Service:** Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, routing, backup av applikationskod
 * **Azure:** Microsoft Entra ID (SSO och identitetshantering)
 * **Azure:** Exchange Online (e-posthantering)
