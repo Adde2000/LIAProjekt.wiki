@@ -158,7 +158,7 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 
 ### AI-integration
 
-* AI-tjänster ska hanteras via **Azure AI**
+* AI-tjänster ska hanteras via **Azure OpenAI**
 * API-nycklar ska lagras i **Azure Key Vault**.
 * Rate limiting ska användas för att kontrollera kostnader.
 * Loggning ska ske utan att känslig data sparas.
