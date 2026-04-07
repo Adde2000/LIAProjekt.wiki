@@ -57,7 +57,7 @@ Här är en konkret arkitektur:
 * Azure App Service (App Service Plan: **S1** – dedikerad server, ca 1 vCPU, 1.75 GB RAM, ~150–300 kr/mån)
 * Alternativ: Azure Kubernetes Service (överdrivet för MVP)
 
-👉 MVP: **Azure App Service (S1-plan, enkel att använda, dedikerad server, med autoskalning och inbyggd backup, realistiskt ~150–300 kr/mån)**
+👉 MVP: **Azure App Service (S1-plan, enkel att använda, dedikerad server, med autoskalning och inbyggd backup av app-kod, realistiskt ~150–300 kr/mån)**
 
 ---
 
@@ -71,20 +71,13 @@ Här är en konkret arkitektur:
 
 ---
 
-## 🎥 CDN (video + statiskt innehåll)
-
-* Azure CDN
-  eller
-* Azure Front Door
-
-👉 MVP: **Azure Front Door** eftersom **Azure CDN** är påväg att avsättas
-
----
-
 ## 🔐 SSO / Identitet
 
 * Microsoft Entra ID
   👉 Redan löst via 365-licens
+
+* Managed Identity
+  👉 Används för att låta applikationen autentisera sig mot Azure-tjänster som Azure Key Vault och Azure SQL Database utan hårdkodade credentials
 
 ---
 
@@ -99,15 +92,16 @@ Här är en konkret arkitektur:
 
 * Azure OpenAI
 
-👉 MVP: **Azure OpenAI (pay-as-you-go, realistiskt ~50–150 kr/mån beroende på usage)**
+👉 MVP: **Azure OpenAI (pay-as-you-go, realistiskt ~50–150 kr/mån beroende på usage).**
+**Notering:** Kostnaden är uppskattad för MVP med begränsad användning. Den kan öka med fler frågor eller om vi byter till en kraftfullare modell. För MVP räcker detta som budget, och vi kan justera när vi har faktiska användningsdata.
 
 ---
 
 ## 🌐 Nätverk & säkerhet
 
 * Azure Virtual Network
-* Azure Web Appllication Firewall (ingår i Azure Front Door)
-* Azure DDoS Protection
+* **DDoS Protection:** Gratisnivå som ingår i VNet räcker för MVP
+* Azure Web Application Firewall (ingår i Azure Front Door)
 
 ---
 
@@ -139,17 +133,15 @@ Här är en konkret arkitektur:
 
 ## 🧾 Azure MVP – ca:
 
-| Tjänst                | Kostnad/mån     |
-| --------------------- | --------------- |
-| Azure App Service     | ~150–300 kr/mån |
-| Azure SQL             | 131,83 kr       |
-| Azure Front Door      | 53,28 kr        |
-| Azure Monitor         | 4,51 kr         |
-| Azure DDoS Protection | 59,08 kr        |
-| Virtual Network       | 36,12 kr        |
-| Azure OpenAI          | 50 – 150 kr     |
+| Tjänst            | Kostnad/mån     |
+| ----------------- | --------------- |
+| Azure App Service | ~150–300 kr/mån |
+| Azure SQL         | 131,83 kr       |
+| Azure Monitor     | 4,51 kr         |
+| Virtual Network   | 36,12 kr        |
+| Azure OpenAI      | 50 – 150 kr     |
 
-👉 **Totalt: 484 – 734 kr / månad**
+👉 **Totalt: 342 – 622 kr/mån**
 
 ---
 
@@ -185,14 +177,103 @@ Här är en konkret arkitektur:
 # 🚀 Rekommenderad MVP-setup
 
 * Hosting: App Service (S1)
-* Databas: Azure SQL (backup av databasen sköts automatiskt av Azure SQL)
-* CDN: Front Door
+* Databas: Azure SQL
 * SSO: Entra ID
 * Email: Exchange Online
 * AI: Azure OpenAI
 * Monitor: Azure Monitor
-* Backup: via App Service / Azure SQL auto-backup
+* Nätverk/säkerhet: Virtual Network + DDoS (gratisnivå)
 * CI/CD: Azure DevOps Pipelines
 * Samarbete: Teams + SharePoint
 
-👉 **Budget:** ~484 – 734 kr/mån realistiskt startläge
+**Notering om Front Door/CDN:**
+
+* **Front Door/CDN behövs inte för MVP**, eftersom trafiken initialt är begränsad och App Service kan hantera både backend och videofiler.
+* Kan läggas till **i nästa fas** om trafik, videostorlek eller global distribution ökar.
+
+👉 **Budget:** ~342 – 622 kr/mån realistiskt startläge
+
+Absolut! Här är hela dokumentet med alla tidigare punkter plus den nya GDPR/region-kommentaren integrerad på samma stil som övriga punkter:
+
+---
+
+# Frågor / Svar – drift och serverkonfiguration
+
+## 1. Reverse Proxy (Traefik/Nginx)
+
+Eftersom vi använder **Azure App Service** behövs inte en separat reverse proxy i MVP. App Service tar hand om:
+
+* HTTPS och TLS-terminering
+* Routing till rätt applikation
+* Hantering av headers
+
+En reverse proxy kan bli aktuell i framtiden om vi vill köra flera containerbaserade tjänster bakom samma domän, men för MVP räcker App Service.
+
+---
+
+## 2. Infrastructure as Code (Terraform)
+
+Det är starkt rekommenderat att använda **Terraform** för Infrastructure as Code, även för MVP. Med Terraform kan vi skapa och återställa miljön på ett reproducerbart sätt. Exempel på vad som kan definieras:
+
+* App Service-plan och inställningar
+* Azure SQL-databas
+* Virtual Network
+* Managed Identity
+* Service Bus och relaterade funktioner
+
+För MVP börjar vi initialt deploya allt manuellt via portalen, men Terraform gör framtida skalning och ändringar mycket enklare och säkrare. Detta är något vi planerar att införa i framtiden för att snabbt kunna återskapa och uppdatera hela miljön vid behov.
+
+---
+
+## 3. Managed Identity
+
+App Service kan använda Managed Identity för att:
+
+* Autentisera mot Azure SQL Database
+* Autentisera mot Azure Key Vault
+* Autentisera mot Service Bus (för asynkrona e-postutskick)
+
+Det innebär att inga credentials behöver hårdkodas i koden.
+
+---
+
+## 4. Asynkrona e-postutskick (Azure Service Bus)
+
+E-postjobben läggs i en kö istället för att skickas direkt från API-anropet. Ett separat **konsumentprogram** tar hand om att skicka mailen i bakgrunden – i ert fall är detta **Java-applikationen** som körs i App Service.
+
+* Om ett mail inte lyckas att levereras påverkar det inte användarupplevelsen.
+* Driftavdelningen (MOV) ansvarar för övervakning av både Service Bus-kön och konsumentprogrammet, inklusive CPU, minne, loggar och eventuella fel, utan att behöva ändra applikationen.
+
+För MVP är det tekniskt möjligt att skicka mail direkt från API:t genom Exchange Online, men att använda Service Bus med ett konsumentprogram gör lösningen mer robust och minskar driftpåverkan redan från start.
+
+---
+
+## 5. Azure Container Registry
+
+Eftersom vi valde att köra App Service istället för containerbaserade tjänster som Azure Container Apps behövs Azure Container Registry inte för MVP. App Service kan deploya direkt från Azure DevOps eller GitHub Actions.
+
+---
+
+## 6. AI-leverantör och GDPR
+
+**Fråga:** Har ni diskuterat valet av AI-leverantör ur ett dataperspektiv? Data som skickas till OpenAI (USA-baserat) lyder under amerikansk lagstiftning, vilket kan ställas mot GDPR och var er kunds data faktiskt får lagras och behandlas. Det är värt att titta på alternativen: [Mistral AI](https://mistral.ai) är franskt, EU-baserat och erbjuder modeller via API, eller om ni vill hålla allt inom er egen infrastruktur finns [Ollama](https://ollama.com) för lokal körning. Vilket alternativ som passar bäst beror på krav, budget och ambitionsnivå — men frågan bör ställas medvetet, inte besvaras av en standardinställning.  
+
+**Svar:** För MVP använder vi **Azure OpenAI**, vilket ger enkel integration, pay-as-you-go och stöd för stateful API:er. Vi säkerställer att endast anonymiserad eller icke-känslig data skickas till AI-tjänsten, vilket minimerar GDPR-risker. För produktion behöver vi fortsatt utvärdera datalagring och säkerhet, men Azure erbjuder även möjligheter till regional datalagring inom EU för att möta GDPR-krav.
+
+---
+
+## 7. GDPR och regionval
+
+**Fråga:** Allt ligger i East US / East US 2. Hur ser det ut ur ett GDPR-perspektiv när det gäller en svensk kund och lagring av personuppgifter?  
+
+**Svar:** Vi har ännu inte skapat de Azure-tjänster och resurser som behövs, och därför har vi inte valt region än. När vi sätter upp allt kommer vi **välja EU-regioner** (t.ex. North Europe eller West Europe) för att säkerställa att svensk kunddata hanteras inom EU och uppfyller GDPR-krav.
+
+---
+
+### Sammanfattning
+
+* Reverse Proxy: Inte nödvändig för MVP, App Service hanterar routing och TLS.
+* Infrastructure as Code: Använd Terraform för reproducerbarhet och framtida skalning.
+* Managed Identity: Aktivt och används mot SQL, Key Vault och Service Bus.
+* Azure Service Bus: Hanterar asynkrona e-postutskick och gör drift enklare och robust.
+* Azure Container Registry: Inte relevant för MVP, deploy sker via Azure DevOps/GitHub Actions.
