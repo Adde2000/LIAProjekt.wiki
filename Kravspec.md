@@ -131,7 +131,7 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 
 ### Backup / Restore
 
-* Databaser i **Azure SQL Database** ska säkerhetskopieras regelbundet med **Azure Backup** och punkt-i-tid återställning (Point-in-Time Restore).
+* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior, medan App Service-instanser och tillhörande filer säkerhetskopieras regelbundet via App Services inbyggda backupfunktion.
 * Restore ska kunna utföras snabbt vid behov.
 * Backupdata och filer i **Blob Storage** ska lagras krypterat och säkert.
 
