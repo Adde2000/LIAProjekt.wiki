@@ -144,10 +144,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-Ja — innehållet är redan delvis inlagt, men här är en **helt uppdaterad och tydligt integrerad version** av Backup-sektionen där allt ditt nya är med, utan att något tappas:
-
----
-
 ## 💾 Backup
 
 * **Syfte:**
