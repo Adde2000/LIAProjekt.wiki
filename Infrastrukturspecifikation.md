@@ -243,6 +243,8 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 🧱 Entra ID-struktur
 
+* **Syfte:** Säkerställa centraliserad och säker identitetshantering med autentisering och auktorisering via Entra ID, inklusive stöd för SSO, MFA och rollbaserad åtkomst till applikationens resurser.
+
 * **Tenant:** `företag.se`
 
 * **Roller (anpassade efter systemet):**
