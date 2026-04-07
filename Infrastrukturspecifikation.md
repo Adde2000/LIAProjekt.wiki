@@ -87,12 +87,6 @@ Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure A
 
 ## 🌐 API & kommunikation
 
-Här är en kortare version där **syfte + originalkärna** är bevarat:
-
----
-
-## 🌐 API & kommunikation
-
 * **Syfte:**
   Säker, standardiserad och kontrollerad kommunikation mellan klienter och backend via **Azure API Management**.
 
