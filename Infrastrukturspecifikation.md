@@ -139,16 +139,24 @@ Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure A
 
 ## 💾 Backup
 
+* **Syfte:** Säkerställa att applikation och data kan återställas vid fel, dataförlust eller incidenter.
+
 * **Azure:**
 
-  * Inbyggd backup av App Service (kod och inställningar)
-  * Backup av Azure SQL Database via inbyggda mekanismer
+  * Inbyggd backup av Azure App Service (kod och inställningar)
+  * Automatiska backuper av Azure SQL Database
   * Säker lagring i Blob Storage
+  * Möjlighet till återställning av både app och databas vid incident
 
 * **Java:**
 
-  * Transaktionshantering
-  * Säker dataskrivning
+  * Transaktionshantering för att undvika inkonsistent data
+  * Säker dataskrivning (t.ex. via validering och felhantering)
+
+* **Återställning:**
+
+  * Återställning av app via backup eller deployment pipeline
+  * Snabb återgång vid driftstörningar
 
 ---
 
