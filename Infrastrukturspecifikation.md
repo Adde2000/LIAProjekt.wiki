@@ -286,7 +286,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 ## Tekniska krav på Java
 
-* Stateless API
+* Stateful API
 * Tokenhantering (access/refresh tokens)
 * Implementera endpoints enligt API-kontrakt
 * Hantera `request-id` i alla anrop
