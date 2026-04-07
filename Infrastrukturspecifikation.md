@@ -144,26 +144,32 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
+Ja — innehållet är redan delvis inlagt, men här är en **helt uppdaterad och tydligt integrerad version** av Backup-sektionen där allt ditt nya är med, utan att något tappas:
+
+---
+
 ## 💾 Backup
 
-* **Syfte:** Säkerställa att applikation och data kan återställas vid fel, dataförlust eller incidenter.
+* **Syfte:**
+  Säkerställa att applikation och data kan återställas snabbt och säkert vid fel, dataförlust eller incidenter.
 
 * **Azure:**
 
-  * Inbyggd backup av Azure App Service (kod och inställningar)
-  * Automatiska backuper av Azure SQL Database
-  * Säker lagring i Blob Storage
-  * Möjlighet till återställning av både app och databas vid incident
+  * Databaser i **Azure SQL Database** skyddas via inbyggda säkerhetskopior
+  * **Azure App Service** och tillhörande filer säkerhetskopieras regelbundet via inbyggd backupfunktion
+  * Backupdata lagras krypterat i **Blob Storage** för redundans
+  * Säker och krypterad lagring av all backupdata och filer
 
 * **Java:**
 
   * Transaktionshantering för att undvika inkonsistent data
-  * Säker dataskrivning (t.ex. via validering och felhantering)
+  * Säker dataskrivning och felhantering
 
 * **Återställning:**
 
-  * Återställning av app via backup eller deployment pipeline
-  * Snabb återgång vid driftstörningar
+  * Restore ska kunna utföras snabbt vid behov
+  * Point-in-time restore för databasen
+  * Återställning av App Service via backup eller deployment pipeline
 
 ---
 
