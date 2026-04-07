@@ -181,7 +181,6 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
   * **Azure Service Bus** för asynkron e-post
   * **Azure OpenAI** för AI-chattar
   * **Azure Monitor & Application Insights** för loggning
-* CDN/Front Door behövs inte för MVP men kan läggas till i framtiden.
 
 ### Kostnadskontroll
 
