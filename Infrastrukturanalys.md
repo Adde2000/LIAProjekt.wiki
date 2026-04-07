@@ -193,10 +193,6 @@ Här är en konkret arkitektur:
 
 👉 **Budget:** ~342 – 622 kr/mån realistiskt startläge
 
-Absolut! Här är hela dokumentet med alla tidigare punkter plus den nya GDPR/region-kommentaren integrerad på samma stil som övriga punkter:
-
----
-
 # Frågor / Svar – drift och serverkonfiguration
 
 ## 1. Reverse Proxy (Traefik/Nginx)
