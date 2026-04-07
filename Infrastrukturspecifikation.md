@@ -206,18 +206,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 🔍 Spårbarhet & loggning
 
-Här är en uppdaterad version där jag integrerat och strukturerat innehållet i samma stil som övriga sektioner:
-
----
-
-## 🔍 Spårbarhet & loggning
-
-Här är en uppdaterad version där allt är integrerat på ett tydligt och konsekvent sätt:
-
----
-
-## 🔍 Spårbarhet & loggning
-
 * **Syfte:** Möjliggöra spårbarhet mellan krav, API och testfall samt stödja felsökning, uppföljning och incidenthantering.
 
 * **Krav på requests:**
