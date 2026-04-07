@@ -173,17 +173,15 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 
 ### Infrastruktur & molnkomponenter
 
-* Dokumentera PaaS-tjänster som valts:
-
-  * **App Service** (S1) för backend/frontend
-  * **Azure SQL Database** för relationsdata
-  * **Azure Blob Storage** för videofiler och kursmaterial
-  * **Azure Service Bus** för asynkron e-post
-  * **Azure OpenAI** för AI-chattar
-  * **Azure Monitor & Application Insights** för loggning
-  * **Azure API Management** för autentisering, trafikbegränsning, överbelastningsskydd och versionering
-  * **Azure Key Vault** för API-nycklar och andra hemligheter
-  * CI/CD via **Azure DevOps Pipelines** eller **GitHub Actions**
+* **Azure App Service (S1-plan)** – Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, backup och integration med Managed Identity.
+* **Azure SQL Database** – Relationsdatabas för kurser, användare, testresultat och AI-interaktioner; hanterar backup/restore och skalning.
+* **Azure Blob Storage** – Krypterad lagring av filer, kursmaterial och videoinnehåll; stöd för uppladdning/hämtning via API.
+* **Azure Service Bus** – Asynkron meddelandehantering, t.ex. köer för e-postutskick och händelseloggar.
+* **Azure OpenAI** – AI-chattar och stateful konversationer kopplade till kursinnehåll; loggning utan känslig data.
+* **Azure Monitor & Application Insights** – Central loggning och övervakning av API, AI-anrop, prestanda och incidenter.
+* **Azure API Management** – Säker API-exponering med autentisering, rate limiting och versionering.
+* **Azure Key Vault** – Säker lagring av API-nycklar, certifikat och andra hemligheter; åtkomst via Managed Identity.
+* **CI/CD (Azure DevOps / GitHub Actions)** – Automatiserad bygg, test och deployment av applikation och AI-komponenter.
 
 ### Kostnadskontroll
 
