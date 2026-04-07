@@ -66,7 +66,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
   * **Azure:**
 
-    * SLA (~99.95% App Service, ~99.99% SQL Database)
+    * SLA
     * Drift och infrastruktur, inklusive autoskalning
     * Backup och restore
     * Övervakning via **Azure Monitor & Application Insights** (CPU, minne, lagring, nätverk och tjänstefel)
