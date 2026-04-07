@@ -92,7 +92,7 @@ Här är en konkret arkitektur:
 
 * Azure OpenAI
 
-👉 MVP: **Azure OpenAI (pay-as-you-go, realistiskt ~50–150 kr/mån beroende på usage).**
+👉 MVP: **Azure OpenAI (pay-as-you-go, realistiskt ~50–150 kr/mån beroende på usage).**  
 **Notering:** Kostnaden är uppskattad för MVP med begränsad användning. Den kan öka med fler frågor eller om vi byter till en kraftfullare modell. För MVP räcker detta som budget, och vi kan justera när vi har faktiska användningsdata.
 
 ---
