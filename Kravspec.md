@@ -117,7 +117,7 @@ Perfekt! Jag har uppdaterat avsnittet **Infrastrukturkrav** med alla tillägg fr
 
 ### SLA / Tillgänglighet
 
-Systemet ska vara stabilt och tillgängligt enligt avtalad SLA. API-svarstider ska vara snabba och felhantering robust. Driftstörningar ska loggas och generera larm.
+Systemet ska vara stabilt och tillgängligt enligt SLA. API-svarstider ska vara snabba och felhantering robust. Driftstörningar ska loggas och generera larm.
 
 * Drift ska ske via **Azure App Services** och **Azure SQL Database**.
 * Övervakning ska ske via **Azure Monitor & Application Insights** och omfatta CPU, minne, lagring, nätverk och tjänstefel.
@@ -139,7 +139,6 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 
 * Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior.
 * App Service-instanser och filer i Blob Storage säkerhetskopieras krypterat via App Services inbyggda backupfunktion.
-* Restore-procedurer ska dokumenteras, inklusive ansvar, villkor och SLA-krav.
 
 ### Säkerhet
 
