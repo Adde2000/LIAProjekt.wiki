@@ -134,12 +134,9 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 
 ### Backup / Restore
 
-* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior, medan App Service-instanser och tillhörande filer säkerhetskopieras regelbundet via App Services inbyggda backupfunktion och kan lagras krypterat i Azure Blob Storage.
+* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior, medan App Service-instanser och tillhörande filer säkerhetskopieras regelbundet via App Services inbyggda backupfunktion och kan lagras krypterat i Azure Blob Storage för redundans.
 * Restore ska kunna utföras snabbt vid behov.
 * Backupdata och filer i Blob Storage ska lagras krypterat och säkert.
-
-* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior.
-* App Service-instanser och filer i Blob Storage säkerhetskopieras krypterat via App Services inbyggda backupfunktion.
 
 ### Säkerhet
 
