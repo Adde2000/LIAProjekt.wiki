@@ -211,7 +211,7 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 Java-applikationen fungerar som **konsumentprogram** för meddelanden som lagras i **Azure Service Bus**.
 
 * Applikationen läser meddelanden från kön och skickar e-post i bakgrunden.
-* På detta sätt påverkas inte användarupplevelsen om ett mail skulle misslyckas.
+* På detta sätt påverkas inte användarupplevelsen om ett mail inte lyckas levereras.
 * Driftteamet ansvarar för att övervaka både Service Bus och konsumentprogrammet, men behöver inte ändra applikationen.
 
 ### Beroenden till Javagruppen
