@@ -109,10 +109,6 @@ Entra ID
 * /aiconversation - stateful API för chattbot
 * /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
 
-Perfekt! Jag har uppdaterat avsnittet **Infrastrukturkrav** med alla tillägg från analysen, utan att ändra övrig text. Här är den uppdaterade versionen:
-
----
-
 ### Infrastrukturkrav
 
 ### SLA / Tillgänglighet
@@ -122,6 +118,7 @@ Systemet ska vara stabilt och tillgängligt enligt SLA. API-svarstider ska vara 
 * Drift ska ske via **Azure App Services** och **Azure SQL Database**.
 * Övervakning ska ske via **Azure Monitor & Application Insights** och omfatta CPU, minne, lagring, nätverk och tjänstefel.
 * Incidenter ska larma relevant operativ personal.
+* Systemets drift och prestanda ska övervakas kontinuerligt, inklusive App Service-instanser, SQL-databas och Blob Storage.
 * **MOV-teamets ansvar:** övervaka loggar, köer, pipelines och incidenter, men inte traditionell serverdrift. App Service och SQL Database hanterar OS, patchning, TLS/HTTPS, autoskalning och backup automatiskt.
 
 ### Skalning
@@ -137,6 +134,10 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 
 ### Backup / Restore
 
+* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior, medan App Service-instanser och tillhörande filer säkerhetskopieras regelbundet via App Services inbyggda backupfunktion och kan lagras krypterat i Azure Blob Storage.
+* Restore ska kunna utföras snabbt vid behov.
+* Backupdata och filer i Blob Storage ska lagras krypterat och säkert.
+
 * Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior.
 * App Service-instanser och filer i Blob Storage säkerhetskopieras krypterat via App Services inbyggda backupfunktion.
 
@@ -149,6 +150,7 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * API:er ska använda **OAuth2 / OpenID Connect** och token-baserad autentisering.
 * Rate limiting och throttling ska konfigureras för att skydda mot överbelastning.
 * Alla API-anrop ska inkludera `request-id` och `user-id`.
+* Hemligheter (API-nycklar) ska lagras i Azure Key Vault.
 
 ### Loggning & spårbarhet
 
@@ -169,6 +171,8 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * Loggning får inte innehålla känslig användardata.
 * Möjlighet till text-to-speech / speech-to-text ska kunna läggas till i framtiden.
 * Promptdesign och persona-konfigurationer ska kunna hanteras via administrationspanelen.
+* Systemet ska hantera prompt-hantering och kontext kopplad till kursinnehåll.
+* Stateful chat-logik ska integreras med /aiconversation endpoint för att säkerställa korrekt AI-svar baserat på tidigare interaktioner.
 
 ### Infrastruktur & molnkomponenter
 
