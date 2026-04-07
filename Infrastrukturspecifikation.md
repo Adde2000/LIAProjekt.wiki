@@ -16,7 +16,7 @@
 
 * **Azure:**
 
-  * Drift via **Azure Container Apps** och **Azure SQL Database**
+  * Drift via **Azure App Service (S1-plan)** och **Azure SQL Database**
 
 * **Java:**
 
@@ -29,18 +29,23 @@
 ## 🌐 API & kommunikation
 
 * API exponeras via **Azure API Management**
+
 * Endast **HTTPS (TLS 1.2+)**
+
 * API ska stödja:
 
   * JSON som standardformat
   * Versionshantering (t.ex. `/api/v1/course`)
+
 * Säkerhetskrav:
 
   * OAuth2 / OpenID Connect via Entra ID
   * Token-baserad autentisering
+
 * Trafikhantering:
 
   * Rate limiting och throttling via API Management
+
 * Alla API-anrop ska inkludera:
 
   * `request-id` (för spårbarhet)
@@ -51,7 +56,7 @@
 
 * **Azure:**
 
-  * Autoskalning via Azure Container Apps
+  * Autoskalning via Azure App Service (S1-plan)
   * Horisontell skalning: flera instanser av API-applikationen kan köras parallellt för att hantera hög trafik
 
 * **Java:**
@@ -62,7 +67,7 @@
 * **Specifika belastningar:**
 
   * AI-chatt → hög och varierande belastning
-  * Videoinnehåll → lagras i Blob Storage (kan kompletteras med CDN)
+  * Videoinnehåll → lagras i Blob Storage (App Service kan hantera små mängder video initialt, CDN/Front Door behövs **inte för MVP**)
   * Tester → många samtidiga användare
 
 ---
@@ -71,8 +76,8 @@
 
 * **Azure:**
 
-  * Backup av Azure SQL Database
-  * Restore via Azure Backup
+  * Inbyggd backup av App Service (kod och inställningar)
+  * Backup av Azure SQL Database via inbyggda mekanismer
   * Säker lagring i Blob Storage
 
 * **Java:**
@@ -88,7 +93,7 @@
 
   * SSO + MFA via Entra ID
   * Conditional Access (betrodda regioner, blockera riskinloggningar)
-  * Nätverkssäkerhet (WAF, private endpoints)
+  * Nätverkssäkerhet (WAF via gratisnivå / private endpoints)
   * Hemligheter lagras i Azure Key Vault
   * Loggning via Azure Monitor & Application Insights
 
@@ -110,11 +115,14 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
   * `request-id`
   * `user-id` (från token)
+
 * Loggning ska inkludera:
 
   * API-anrop (endpoint, statuskod, svarstid)
   * användarhändelser (t.ex. “klarat test”, “slutförd kurs”)
+
 * Central logghantering via Application Insights
+
 * Loggar ska kunna användas för:
 
   * felsökning
@@ -186,13 +194,15 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
   * API-nycklar lagras i Azure Key Vault
   * Rate limiting för att kontrollera kostnader
   * Loggning av AI-anrop (utan känslig data)
-  * API:er ska vara **stateful** för att kunna komma ihåg tidigare historik mellan anrop.
+  * API:er ska vara **stateful** för att kunna komma ihåg tidigare historik mellan anrop
 
 * Java ansvarar för:
 
   * Prompt-hantering
   * Kontext (koppling till kursinnehåll)
   * Stateful chat (/aiconversation endpoint)
+
+* **Kostnadsnotering:** Kostnaden är uppskattad till **50–150 kr/mån** för MVP med begränsad användning. Kan öka med fler frågor eller kraftfullare modell.
 
 ---
 
@@ -202,7 +212,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
   * Azure SQL Database
   * Blob Storage (för filer och video)
-  * Hosting via Azure Container Apps
+  * Hosting via **Azure App Service (S1-plan)**
   * API Management
 
 * **Java:**
@@ -221,12 +231,17 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 ## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
 
 * **Plattform:** Azure DevOps Pipelines
-* **Syfte:** Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för att säkerställa att dev-miljö alltid är uppdaterad.
+
+* **Syfte:** Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter
+
+* **MVP-fördel:** Ingår i gratisnivån, pay-as-you-go → ingen initial kostnad
+
 * **Ansvarsområden:**
 
-  * **Java-teamet:** Strukturera projekt för modulär bygg och test, implementera automatiska tester och säkerställa att kod som pushas till repository kan deployas utan manuella steg.
-  * **Azure:** Tillhandahålla pipelines, miljöer och deployment-mål (Container Apps, Azure SQL, Blob Storage), samt hantera hemligheter via Azure Key Vault.
-* **Resultat:** Snabbare iteration, färre manuella fel, och tydlig koppling mellan kodändringar och systemets drift.
+  * **Java-teamet:** Strukturera projekt för modulär bygg och test, implementera automatiska tester och säkerställa att kod som pushas till repository kan deployas utan manuella steg
+  * **Azure:** Tillhandahålla pipelines, miljöer och deployment-mål (App Service, Azure SQL, Blob Storage), samt hantera hemligheter via Key Vault
+
+* **Resultat:** Snabbare iteration, färre manuella fel, och tydlig koppling mellan kodändringar och systemets drift
 
 ---
 
@@ -293,7 +308,8 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 * **Azure:** ansvarar för infrastruktur, drift, säkerhet, identitet, API-exponering, AI-stöd och e-post
 * **Java:** ansvarar för applikation, affärslogik och integrationer
+* **Front Door/CDN:** behövs **inte för MVP**, App Service kan hantera initial trafik och videofiler; kan läggas till i nästa fas om belastning ökar
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
 
-👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
+👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP
 👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav
