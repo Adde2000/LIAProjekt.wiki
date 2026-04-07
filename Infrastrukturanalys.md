@@ -101,7 +101,7 @@ Här är en konkret arkitektur:
 
 * Azure Virtual Network
 * **DDoS Protection:** Gratisnivå som ingår i VNet räcker för MVP
-* Azure Web Application Firewall (ingår i Azure Front Door)
+* Azure Web Application Firewall
 
 ---
 
