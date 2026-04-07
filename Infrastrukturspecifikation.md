@@ -87,27 +87,40 @@ Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure A
 
 ## 🌐 API & kommunikation
 
-* API exponeras via **Azure API Management**
+Här är en kortare version där **syfte + originalkärna** är bevarat:
 
-* Endast **HTTPS (TLS 1.2+)**
+---
 
-* API ska stödja:
+## 🌐 API & kommunikation
+
+* **Syfte:**
+  Säker, standardiserad och kontrollerad kommunikation mellan klienter och backend via **Azure API Management**.
+
+* **API:**
+  Exponeras via **Azure API Management** och endast över **HTTPS (TLS 1.2+)**.
+
+* **MVP-status:**
+  Enkel setup med grundläggande säkerhet, versionshantering och trafikstyrning.
+
+* **API-stöd:**
 
   * JSON som standardformat
   * Versionshantering (t.ex. `/api/v1/course`)
 
-* Säkerhetskrav:
+* **Säkerhetskrav:**
 
   * OAuth2 / OpenID Connect via Entra ID
   * Token-baserad autentisering
 
-* Trafikhantering:
+* **Trafikhantering:**
 
   * Rate limiting och throttling via API Management
 
-* Alla API-anrop ska inkludera:
+* **Spårbarhet:**
 
-  * `request-id` (för spårbarhet)
+  * Alla API-anrop ska inkludera:
+
+    * `request-id` (för spårbarhet)
 
 ---
 
