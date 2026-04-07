@@ -1,194 +1,113 @@
 ## Beskriv väsentliga detaljer som projektet ska innehålla:
 
 ### Koncept
+
 Lärportal med integration till AI-chattbot
 
 ### Målsättning
+
 Skapa en Lärportal med bra användarvänlighet så att alla kan använda den intuitivt.
 
 ### Tydlig målgrupp
+
 Kursansvariga och kursdeltagare med okänd teknisk kompetens
 
 ### Tidsplan
+
 Se veckoplan i ***Högsbo Säljkonsult AB.docx***
 
 ### Säkerhetskrav
+
 Entra ID används för autentisering, HTTPS
 
 ## Skriv korta användarberättelser/user stories
 
 ### User Stories
-- Användare ska kunna logga in och få tillgång till sin användarroll
-- Kursansvarig kan ladda upp material och tester
-- Kursansvarig ska kunna ladda upp video som deltagare kan se.
-- Deltagare kan komma åt material för en del, och utföra test på den delen
-- Deltagare kommer inte åt nästa del utan klarat test på tidigare del
-- När deltagare klarar en del så ökas en progressindikator procentuellt till hur många delar det finns.
-- E-postnotifieringar vid registrering, avklarat test och slutförd kurs
-- Admin kan CRUD för AI-personas
-- Deltagare ska kunna ställa frågor till en/flera AI-persona kopplade till kursen
 
-## Beskriv alla väsentliga funktioner utifrån företagets behov 
+* Användare ska kunna logga in och få tillgång till sin användarroll
+* Kursansvarig kan ladda upp material och tester
+* Kursansvarig ska kunna ladda upp video som deltagare kan se.
+* Deltagare kan komma åt material för en del, och utföra test på den delen
+* Deltagare kommer inte åt nästa del utan klarat test på tidigare del
+* När deltagare klarar en del så ökas en progressindikator procentuellt till hur många delar det finns.
+* E-postnotifieringar vid registrering, avklarat test och slutförd kurs
+* Admin kan CRUD för AI-personas
+* Deltagare ska kunna ställa frågor till en/flera AI-persona kopplade till kursen
+
+## Beskriv alla väsentliga funktioner utifrån företagets behov
+
 Gallra och prioritera bland önskade funktioner.
 Funktionalitet ökar komplexiteten i applikationen eller hemsidan, är ofta tidskrävande vilket gör projektet dyrare.
 Jag rekommenderar att man utvecklar de högst prioriterade funktionerna i första versionen och lägger till fler funktioner efter hand i kommande versioner.
 
 ### Grundfunktioner
-- Inloggning med roller: administratör, kursansvarig och kursdeltagare
-- Kursadministration: skapa och redigera kurser, avsnitt och material
-- Stöd för textbaserat material och inbäddade videofilmer
-- Test efter varje avsnitt – deltagaren måste klara testet före upplåsning av nästa avsnitt
-- Progressionsspårning per deltagare och kurs
-- E-postnotifieringar vid registrering, avklarat test och slutförd kurs
+
+* Inloggning med roller: administratör, kursansvarig och kursdeltagare
+* Kursadministration: skapa och redigera kurser, avsnitt och material
+* Stöd för textbaserat material och inbäddade videofilmer
+* Test efter varje avsnitt – deltagaren måste klara testet före upplåsning av nästa avsnitt
+* Progressionsspårning per deltagare och kurs
+* E-postnotifieringar vid registrering, avklarat test och slutförd kurs
 
 ### AI-funktioner
-- Chattgränssnitt där deltagaren kan ställa frågor till fiktiva AI-drivna karaktärer kopplade till respektive kurs
-- Karaktärerna svarar kontextuellt baserat på kursens innehåll via LLMintegration
-  (t.ex. Azure OpenAI eller OpenAI API)
-- Valfri utvidgning: röstinmatning(speech-to-text) och talsvar (text- tospeech) för tillgängligare interaktion
-- Promptdesign för att styra karaktärernas personlighet, kunskapsområde och gränser
 
+* Chattgränssnitt där deltagaren kan ställa frågor till fiktiva AI-drivna karaktärer kopplade till respektive kurs
+* Karaktärerna svarar kontextuellt baserat på kursens innehåll via **Azure OpenAI**
+* Valfri utvidgning: röstinmatning (speech-to-text) och talsvar (text-to-speech) för tillgängligare interaktion
+* Promptdesign för att styra karaktärernas personlighet, kunskapsområde och gränser
 
 ## Data och databas
+
 Vilka krav och behov finns det?
 Kommer information/data att samlas in och lagras i en databas?
 Ska det skickas ut automatiska meddelanden? Ska databasen kopplas mot externa system?
 
-Systemet kommer att samla in och lagra information om användare, kurser, kursmaterial, tester, progression samt notifieringar och kommunikation mellan användare och AI-funktioner. 
-Denna information lagras i en databas för att säkerställa att data hanteras strukturerat, säkert och tillförlitligt sätt.
+Systemet kommer att samla in och lagra information om användare, kurser, kursmaterial, tester, progression samt notifieringar och kommunikation mellan användare och AI-funktioner.
+Denna information lagras i **Azure SQL Database** för att säkerställa att data hanteras strukturerat, säkert och tillförlitligt.
 
-Databasen ska stödja hantering och uppdatering av information, exempelvis vid registrering av deltagare, registrering av testresultat och uppföljning av progression i kurser, 
+Databasen ska stödja hantering och uppdatering av information, exempelvis vid registrering av deltagare, registrering av testresultat och uppföljning av progression i kurser.
 Systemet ska även kunna generera automatiska meddelanden, såsom e-postnotifieringar vid registrering, avklarat test eller slutförd kurs, baserat på händelser som registreras i databasen.
 
-Systemet kan komma att kopplas till externa tjänster, exempelvis  för e-postutskick eller AI-funktionalitet via externa API. 
-En relationsdatabas, exempelvis PostgreSQL, väljs som databaslösning eftersom den lämpar sig väl för ett system med tydliga relationer mellan data och krav på hög dataintegritet och stabilitet.
+Systemet kan komma att kopplas till externa tjänster, exempelvis för e-postutskick eller AI-funktionalitet via externa API.
+En **Azure SQL Database** väljs som databaslösning eftersom den lämpar sig väl för ett system med tydliga relationer mellan data och krav på hög dataintegritet och stabilitet.
 
-## Administrationspanel 
+## Administrationspanel
 
 ### Vad ska kunna administreras på hemsidan/i appen?
+
 Skapa, redigera och ta bort kursmaterial och koppla AI-personas med AI-chatt till kurser.
 
 ### Ska olika personer ha olika behörighet?
+
 Kursdeltagare, kursansvarig och administratör ska ha olika behörigheter
 
 ### Finns det önskemål kring användardokumentation och utbildning i administrationspanelen?
 
-## Gemensam kravspecifikation 
+## Gemensam kravspecifikation
+
 Skriv gemensam kravspec med moln-studenterna.
-- Definiera API-kontrakt: autentiseringsflöde, dataformat, endpoints.
-- Planera spårbarhet - hur kopplas krav till testfall?
+
+* Definiera API-kontrakt: autentiseringsflöde, dataformat, endpoints.
+* Planera spårbarhet - hur kopplas krav till testfall?
 
 ### dataformat
+
 markdown, json? (ai-personas)
 
 ### autentiseringsflöde
+
 Entra ID
 
 ### Endpoints
-- /
-- /user
-- /course
-- /course/section
-- /course/section/test
-- /aicharacters
-- /aiconversation - stateful API för chattbot
-- /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
 
-## Beskriv väsentliga detaljer som projektet ska innehålla:
-
-### Koncept
-Lärportal med integration till AI-chattbot
-
-### Målsättning
-Skapa en Lärportal med bra användarvänlighet så att alla kan använda den intuitivt.
-
-### Tydlig målgrupp
-Kursansvariga och kursdeltagare med okänd teknisk kompetens
-
-### Tidsplan
-Se veckoplan i ***Högsbo Säljkonsult AB.docx***
-
-### Säkerhetskrav
-Entra ID används för autentisering, HTTPS
-
-## Skriv korta användarberättelser/user stories
-
-### User Stories
-- Användare ska kunna logga in och få tillgång till sin användarroll
-- Kursansvarig kan ladda upp material och tester
-- Kursansvarig ska kunna ladda upp video som deltagare kan se.
-- Deltagare kan komma åt material för en del, och utföra test på den delen
-- Deltagare kommer inte åt nästa del utan klarat test på tidigare del
-- När deltagare klarar en del så ökas en progressindikator procentuellt till hur många delar det finns.
-- E-postnotifieringar vid registrering, avklarat test och slutförd kurs
-- Admin kan CRUD för AI-personas
-- Deltagare ska kunna ställa frågor till en/flera AI-persona kopplade till kursen
-
-## Beskriv alla väsentliga funktioner utifrån företagets behov 
-Gallra och prioritera bland önskade funktioner.
-Funktionalitet ökar komplexiteten i applikationen eller hemsidan, är ofta tidskrävande vilket gör projektet dyrare.
-Jag rekommenderar att man utvecklar de högst prioriterade funktionerna i första versionen och lägger till fler funktioner efter hand i kommande versioner.
-
-### Grundfunktioner
-- Inloggning med roller: administratör, kursansvarig och kursdeltagare
-- Kursadministration: skapa och redigera kurser, avsnitt och material
-- Stöd för textbaserat material och inbäddade videofilmer
-- Test efter varje avsnitt – deltagaren måste klara testet före upplåsning av nästa avsnitt
-- Progressionsspårning per deltagare och kurs
-- E-postnotifieringar vid registrering, avklarat test och slutförd kurs
-
-### AI-funktioner
-- Chattgränssnitt där deltagaren kan ställa frågor till fiktiva AI-drivna karaktärer kopplade till respektive kurs
-- Karaktärerna svarar kontextuellt baserat på kursens innehåll via LLMintegration
-  (t.ex. Azure OpenAI eller OpenAI API)
-- Valfri utvidgning: röstinmatning(speech-to-text) och talsvar (text- tospeech) för tillgängligare interaktion
-- Promptdesign för att styra karaktärernas personlighet, kunskapsområde och gränser
-
-
-## Data och databas
-Vilka krav och behov finns det?
-Kommer information/data att samlas in och lagras i en databas?
-Ska det skickas ut automatiska meddelanden? Ska databasen kopplas mot externa system?
-
-Systemet kommer att samla in och lagra information om användare, kurser, kursmaterial, tester, progression samt notifieringar och kommunikation mellan användare och AI-funktioner. 
-Denna information lagras i en databas för att säkerställa att data hanteras strukturerat, säkert och tillförlitligt sätt.
-
-Databasen ska stödja hantering och uppdatering av information, exempelvis vid registrering av deltagare, registrering av testresultat och uppföljning av progression i kurser, 
-Systemet ska även kunna generera automatiska meddelanden, såsom e-postnotifieringar vid registrering, avklarat test eller slutförd kurs, baserat på händelser som registreras i databasen.
-
-Systemet kan komma att kopplas till externa tjänster, exempelvis  för e-postutskick eller AI-funktionalitet via externa API. 
-En relationsdatabas, exempelvis PostgreSQL, väljs som databaslösning eftersom den lämpar sig väl för ett system med tydliga relationer mellan data och krav på hög dataintegritet och stabilitet.
-
-## Administrationspanel 
-
-### Vad ska kunna administreras på hemsidan/i appen?
-Skapa, redigera och ta bort kursmaterial och koppla AI-personas med AI-chatt till kurser.
-
-### Ska olika personer ha olika behörighet?
-Kursdeltagare, kursansvarig och administratör ska ha olika behörigheter
-
-### Finns det önskemål kring användardokumentation och utbildning i administrationspanelen?
-
-## Gemensam kravspecifikation 
-Skriv gemensam kravspec med moln-studenterna.
-- Definiera API-kontrakt: autentiseringsflöde, dataformat, endpoints.
-- Planera spårbarhet - hur kopplas krav till testfall?
-
-### dataformat
-markdown, json? (ai-personas)
-
-### autentiseringsflöde
-Entra ID
-
-### Endpoints
-- /
-- /user
-- /course
-- /course/section
-- /course/section/test
-- /aicharacters
-- /aiconversation - stateful API för chattbot
-- /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
+* /
+* /user
+* /course
+* /course/section
+* /course/section/test
+* /aicharacters
+* /aiconversation - stateful API för chattbot
+* /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
 
 ## Infrastrukturkrav
 
@@ -196,7 +115,7 @@ Entra ID
 
 Systemet ska vara stabilt och tillgängligt enligt avtalad SLA. API-svarstider ska vara snabba och felhantering robust. Driftstörningar ska loggas och generera larm.
 
-* Drift ska ske via **Azure Container Apps** och **Azure SQL Database**.
+* Drift ska ske via **Azure App Services** och **Azure SQL Database**.
 * Övervakning ska ske via **Azure Monitor & Application Insights** och omfatta CPU, minne, lagring, nätverk och tjänstefel.
 * Incidenter ska larma relevant operativ personal.
 
@@ -208,11 +127,11 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 * Videoinnehåll (lagras i Blob Storage)
 * Många samtidiga användare under tester
 
-Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stödja horisontell skalning.
+**Azure App Services och Azure SQL Database ska stödja horisontell skalning.**
 
 ### Backup / Restore
 
-* Databaser ska säkerhetskopieras regelbundet med **Azure Backup**.
+* Databaser i **Azure SQL Database** ska säkerhetskopieras regelbundet med **Azure Backup** och punkt-i-tid återställning (Point-in-Time Restore).
 * Restore ska kunna utföras snabbt vid behov.
 * Backupdata och filer i **Blob Storage** ska lagras krypterat och säkert.
 
@@ -239,7 +158,7 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
 
 ### AI-integration
 
-* AI-tjänster ska hanteras via **Azure OpenAI**
+* AI-tjänster ska hanteras via **Azure AI**
 * API-nycklar ska lagras i **Azure Key Vault**.
 * Rate limiting ska användas för att kontrollera kostnader.
 * Loggning ska ske utan att känslig data sparas.
@@ -248,21 +167,18 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
 ### Entra ID-struktur
 
 * **Tenant:** `företag.se`
-
 * **Roller (anpassade efter systemet):**
 
   * `Admin`
   * `CourseAdmin` (Kursansvarig)
   * `Participant` (Kursdeltagare)
   * `External`
-
 * **Rollbeskrivningar:**
 
   * **Admin:** Full åtkomst till systemet
   * **CourseAdmin:** Hantera kurser, material och tester
   * **Participant:** Delta i kurser och genomföra tester
   * **External:** Begränsad åtkomst
-
 * **Övrigt:**
 
   * App registrations för frontend och backend
@@ -275,7 +191,6 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
 
   * `no-reply@företag.se`
   * `support@företag.se`
-
 * **Funktionalitet:**
 
   * Automatiska e-postutskick vid:
@@ -283,15 +198,21 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
     * registrering
     * avklarat test
     * slutförd kurs
-
 * **Teknisk lösning:**
 
   * Backend triggar e-post via SMTP eller API
   * Rekommenderat: asynkrona utskick (kö-baserat)
-
 * **Säkerhet:**
 
   * SPF, DKIM och DMARC konfigurerade
+
+### Konsumentprogram för asynkrona e-postutskick
+
+Java-applikationen fungerar som **konsumentprogram** för meddelanden som lagras i **Azure Service Bus**.
+
+* Applikationen läser meddelanden från kön och skickar e-post i bakgrunden.
+* På detta sätt påverkas inte användarupplevelsen om ett mail skulle misslyckas.
+* Driftteamet ansvarar för att övervaka både Service Bus och konsumentprogrammet, men behöver inte ändra applikationen.
 
 ### Beroenden till Javagruppen
 
@@ -307,7 +228,7 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
 
 #### Databas
 
-* Azure ansvarar för drift
+* Azure ansvarar för drift via **Azure SQL Database**
 * Java ansvarar för queries och optimering
 
 #### Storage
@@ -322,7 +243,7 @@ Azure-tjänster som **Azure Container Apps** och **Azure SQL Database** ska stö
 
 #### AI
 
-* Azure tillhandahåller AI-tjänster
+* Azure tillhandahåller AI-tjänster (**Azure AI**)
 * Java hanterar logik och konversation
 
 #### E-post
