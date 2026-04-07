@@ -230,7 +230,7 @@ För att möjliggöra koppling mellan **krav → API → testfall**:
 
 ## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
 
-* **Plattform:** Azure DevOps Pipelines
+* **Plattform:** Azure DevOps Pipelines eller GitHub Actions
 
 * **Syfte:** Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter
 
