@@ -195,6 +195,21 @@ Här är en konkret arkitektur:
 
 # Frågor / Svar – drift och serverkonfiguration
 
+Ja, vi har tänkt på serverkonfigurationen, men för MVP hanteras det mesta av Azure som PaaS-lösningar, vilket betyder att traditionell serveradministration inte behövs.
+
+I praktiken innebär det:
+
+* **App Service:** Hanterar OS, TLS/HTTPS, routing och autoskalning, samt har inbyggd backup för återställning av app-kod. MOV ansvarar för att övervaka prestanda (CPU, minne, responstider), loggar och vid behov initiera återställningar.
+* **Databas (Azure SQL):** Backup, patchning och drift sköts av Azure. MOV övervakar prestanda, lagring och åtkomstkontroller.
+* **Managed Identity:** Applikationen autentiserar sig mot SQL, Key Vault och Service Bus utan hårdkodade credentials. MOV säkerställer att identiteter har korrekt roll och rätt åtkomst.
+* **Asynkrona e-postutskick (Service Bus):** E-post skickas via en kö. MOV övervakar köstatus över meddelanden som inte lyckats levereras men behöver inte hantera själva utskicket.
+* **CI/CD:** Deployment sker automatiskt via **Azure DevOps Pipelines** eller **GitHub Actions**. MOV kontrollerar pipeline-loggar och eventuella fel.
+* **Nätverk & säkerhet:** MOV ansvarar för **Virtual Network och Web Application Firewall (WAF)**, medan grundläggande skydd och DDoS hanteras av Azure.
+* **Övervakning:** MOV använder Azure Monitor och Application Insights för att övervaka app, databaser, nätverk och Service Bus-köer.
+
+**Sammanfattning:** MOV:s roll är att övervaka, administrera åtkomst, hantera loggar, köer och pipelines samt säkerställa att tjänster fungerar, medan själva serverdriften, patchning, autoskalning och grundläggande konfiguration sköts automatiskt av Azure. Backup och återställning hanteras av PaaS-tjänsterna, men MOV kan agera vid incidenter.
+
+
 ## 1. Reverse Proxy (Traefik/Nginx)
 
 Eftersom vi använder **Azure App Service** behövs inte en separat reverse proxy i MVP. App Service tar hand om:
@@ -266,10 +281,10 @@ Eftersom vi valde att köra App Service istället för containerbaserade tjänst
 
 ---
 
-### Sammanfattning
+### Sammanfattning för serverkonfigurationen
 
 * Reverse Proxy: Inte nödvändig för MVP, App Service hanterar routing och TLS.
 * Infrastructure as Code: Använd Terraform för reproducerbarhet och framtida skalning.
-* Managed Identity: Aktivt och används mot SQL, Key Vault och Service Bus.
+* Managed Identity: Används mot SQL, Key Vault och Service Bus.
 * Azure Service Bus: Hanterar asynkrona e-postutskick och gör drift enklare och robust.
 * Azure Container Registry: Inte relevant för MVP, deploy sker via Azure DevOps/GitHub Actions.
