@@ -93,9 +93,6 @@ Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure A
 * **API:**
   Exponeras via **Azure API Management** och endast över **HTTPS (TLS 1.2+)**.
 
-* **MVP-status:**
-  Enkel setup med grundläggande säkerhet, versionshantering och trafikstyrning.
-
 * **API-stöd:**
 
   * JSON som standardformat
