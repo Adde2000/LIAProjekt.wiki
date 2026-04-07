@@ -60,12 +60,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 📊 SLA & tillgänglighet
 
-Här är en kortare version där jag behåller kärninnehållet från din originaltext:
-
----
-
-## 📊 SLA & tillgänglighet
-
 * **Azure:**
   Drift via **Azure App Service** och **Azure SQL Database** med hög tillgänglighet och inbyggd redundans.
 
