@@ -206,25 +206,50 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 🔍 Spårbarhet & loggning
 
-För att möjliggöra koppling mellan **krav → API → testfall**:
+Här är en uppdaterad version där jag integrerat och strukturerat innehållet i samma stil som övriga sektioner:
 
-* Alla requests ska innehålla:
+---
 
-  * `request-id`
-  * `user-id` (från token)
+## 🔍 Spårbarhet & loggning
 
-* Loggning ska inkludera:
+Här är en uppdaterad version där allt är integrerat på ett tydligt och konsekvent sätt:
+
+---
+
+## 🔍 Spårbarhet & loggning
+
+* **Syfte:** Möjliggöra spårbarhet mellan krav, API och testfall samt stödja felsökning, uppföljning och incidenthantering.
+
+* **Krav på requests:**
+
+  * Alla API-anrop ska innehålla:
+
+    * `request-id`
+    * `user-id` (från token)
+
+* **Loggning:**
 
   * API-anrop (endpoint, statuskod, svarstid)
-  * användarhändelser (t.ex. “klarat test”, “slutförd kurs”)
+  * Användarhändelser (CRUD, testresultat, AI-interaktion)
+  * Fel och avvikelser
+  * `request-id` och `user-id` för spårbarhet
 
-* Central logghantering via Application Insights
+* **Azure:**
 
-* Loggar ska kunna användas för:
+  * Central logghantering via **Application Insights**
+  * Integration med **Azure Monitor** för analys och övervakning
 
-  * felsökning
-  * verifiering av krav
-  * testning och uppföljning
+* **Audit & incidenter:**
+
+  * Audit-loggar för administrativa ändringar (inklusive AI-personas)
+  * Larmnivåer och notifieringar för incidenter ska definieras
+  * Loggar används för snabb felsökning och incidenthantering
+
+* **Användning av loggar:**
+
+  * Felsökning och incidentanalys
+  * Verifiering av krav (krav → API → utfall)
+  * Testning och uppföljning av systembeteende
 
 ---
 
