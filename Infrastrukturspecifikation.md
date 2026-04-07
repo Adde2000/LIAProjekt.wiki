@@ -58,6 +58,9 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 📊 SLA & tillgänglighet
 
+* **Syfte:**
+Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure App Service och Azure SQL Database.
+
 * **Azure:**  
   Drift via **Azure App Service** och **Azure SQL Database** med hög tillgänglighet och inbyggd redundans.
 
