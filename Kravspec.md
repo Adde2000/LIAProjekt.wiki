@@ -243,7 +243,7 @@ Java-applikationen fungerar som **konsumentprogram** för meddelanden som lagras
 
 #### AI
 
-* Azure tillhandahåller AI-tjänster (**Azure AI**)
+* Azure tillhandahåller AI-tjänster (**Azure OpenAI**)
 * Java hanterar logik och konversation
 
 #### E-post
