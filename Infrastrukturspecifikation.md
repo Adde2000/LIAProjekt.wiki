@@ -272,6 +272,8 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 📧 Exchange Online-konfiguration
 
+**Syfte:** Säkerställa tillförlitliga och skalbara e-postutskick genom asynkrona kö-baserade flöden med Azure Service Bus, samtidigt som säkerhet och spårbarhet upprätthålls.
+
 * **Systemkonton:**
 
   * `no-reply@företag.se`
@@ -288,11 +290,12 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 * **Teknisk lösning:**
 
   * Backend triggar e-post via SMTP eller API
-  * Rekommenderat: asynkrona utskick (kö-baserat)
+  * Rekommenderat: asynkrona utskick via Azure Service Bus-kö, för att undvika blockering av API och förbättra skalbarhet
 
 * **Säkerhet:**
 
-  * SPF, DKIM och DMARC konfigurerade
+  * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
+  * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
 
 ---
 
