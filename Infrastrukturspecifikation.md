@@ -261,10 +261,11 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 * **Övrigt:**
 
-  * App registrations för frontend och backend
-  * MFA obligatoriskt
-  * Roller skickas som claims i token
-
+  * App registrations för både frontend och backend i Entra ID för att hantera autentisering och åtkomst
+  * MFA (Multi-Factor Authentication) är obligatoriskt för alla användare
+  * Roller och behörigheter definieras i Entra ID och skickas som claims i token
+  * Tokens används för att identifiera användare och styra åtkomst till API:er
+  * Stöd för OAuth2 / OpenID Connect
 ---
 
 ## 📧 Exchange Online-konfiguration
