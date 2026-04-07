@@ -19,8 +19,6 @@
 * **Syfte:** Hosting av backend-API och frontend som tillhandahåller användargränssnittet (kurser, tester, AI-interaktion)  
 App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker åtkomst via Managed Identity mot Azure SQL Database och Key Vault.
 
-* **MVP-status:** Enkel setup, dedikerad server (~1 vCPU, 1.75 GB RAM), realistiskt pris ~150–300 kr/mån
-
 * **Ansvarsområden:**
 
   * **Azure:**
