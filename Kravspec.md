@@ -181,7 +181,7 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
   * **Azure Service Bus** för asynkron e-post
   * **Azure OpenAI** för AI-chattar
   * **Azure Monitor & Application Insights** för loggning
-  * **Azure API Management** för autentisering, trafikbegränsning, överbelastningsskydd och versionering.
+  * **Azure API Management** för autentisering, trafikbegränsning, överbelastningsskydd och versionering
   * **Azure Key Vault** för API-nycklar och andra hemligheter
   * CI/CD via **Azure DevOps Pipelines** eller **GitHub Actions**
 
