@@ -58,31 +58,35 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 📊 SLA & tillgänglighet
 
-* **Syfte:**
-Säkerställa hög tillgänglighet och stabil drift av applikationen via Azure App Service och Azure SQL Database.
+* **Syfte:** Säkerställa hög tillgänglighet och stabil drift av applikationen via **Azure App Service (S1-plan)** och **Azure SQL Database**, med snabba API-svar och robust felhantering.
 
-* **Azure:** Drift via **Azure App Service** och **Azure SQL Database** med hög tillgänglighet och inbyggd redundans.
+* **Azure:** Drift sker via **Azure App Service** och **Azure SQL Database**, med inbyggd redundans och automatisk hantering av OS, patchning, TLS/HTTPS, autoskalning och backup.
 
 * **Ansvarsområden:**
 
   * **Azure:**
 
-    * Drift och infrastruktur
-    * SLA
-    * Övervakning via Azure Monitor
+    * SLA (~99.95% App Service, ~99.99% SQL Database)
+    * Drift och infrastruktur, inklusive autoskalning
+    * Backup och restore
+    * Övervakning via **Azure Monitor & Application Insights** (CPU, minne, lagring, nätverk och tjänstefel)
+    * Larm vid driftstörningar till relevant operativ personal
 
   * **Java:**
 
-    * Stabil applikation
-    * Snabba API-svarstider
-    * Robust felhantering
+    * Stabil applikation med snabba API-svar
+    * Robust felhantering och retry-/timeout-logik
+    * Stöd för skalning (stateless där möjligt)
 
 * **Tillgänglighet & drift:**
 
   * Automatisk omstart vid fel
-  * Backup och restore
-  * Autoskalning vid belastning
+  * Backup och restore av app och databas
+  * Kontinuerlig övervakning av App Service-instanser, SQL Database och Blob Storage
+  * Loggning av incidenter och larm till MOV-teamet
 
+* **MOV-teamets ansvar:**
+  Övervaka loggar, köer, pipelines och incidenter. Traditionell serverdrift hanteras av Azure.
 ---
 
 ## 🌐 API & kommunikation
