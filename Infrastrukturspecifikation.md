@@ -301,26 +301,28 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 🤖 AI-integration
 
-* Integration med:
-
-  * Azure OpenAI
-
-* Infrastrukturkrav:
-
-  * API-nycklar lagras i Azure Key Vault
-  * Rate limiting för att kontrollera kostnader
-  * Loggning av AI-anrop (utan känslig data)
-  * API:er ska vara **stateful** för att kunna komma ihåg tidigare historik mellan anrop
-
-* Java ansvarar för:
-
-  * Prompt-hantering
-  * Kontext (koppling till kursinnehåll)
-  * Stateful chat (/aiconversation endpoint)
-
-* **Kostnadsnotering:** Kostnaden är uppskattad till **50–150 kr/mån** för MVP med begränsad användning. Kan öka med fler frågor eller kraftfullare modell.
+Här är en snyggt sammanfogad och strukturerad version av din AI-integration, i samma stil som de andra sektionerna:
 
 ---
+
+## 🤖 AI-integration
+
+* **Syfte:** Ge användarna interaktiva AI-funktioner och intelligenta svar via **Azure OpenAI**, samtidigt som säkerhet, kostnadskontroll och spårbarhet upprätthålls.
+
+* **Infrastruktur & Azure:**
+
+  * AI-tjänster hanteras via **Azure OpenAI**
+  * API-nycklar lagras säkert i **Azure Key Vault**
+  * API:er ska vara stateful för att komma ihåg historik mellan anrop
+  * Loggning av AI-anrop utan att lagra känslig användardata
+  * Rate limiting för att kontrollera kostnader
+  * Möjlighet att i framtiden lägga till text-to-speech / speech-to-text
+
+* **Java-ansvar:**
+
+  * Prompt-hantering, AI-konversationer och persona-konfigurationer via administrationspanelen
+  * Kontextuell koppling till kursinnehåll
+  * Stateful chat-logik via `/aiconversation`-endpoint för att säkerställa korrekt AI-svar baserat på tidigare interaktioner
 
 ## Backend & integrationer
 
