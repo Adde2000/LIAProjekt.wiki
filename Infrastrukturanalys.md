@@ -55,7 +55,7 @@ Här är en konkret arkitektur:
 ## 🖥 Hosting (backend + frontend)
 
 * Azure App Service (App Service Plan: **S1** – dedikerad server, ca 1 vCPU, 1.75 GB RAM, ~150–300 kr/mån)
-* Alternativ: Azure Kubernetes Service (överdrivet för MVP)
+* Alternativ: Azure Kubernetes Service eller Azure Container Apps
 
 👉 MVP: **Azure App Service (S1-plan, enkel att använda, dedikerad server, med autoskalning och inbyggd backup av app-kod, realistiskt ~150–300 kr/mån)**
 
