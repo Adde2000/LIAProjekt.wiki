@@ -133,7 +133,7 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 * Många samtidiga användare under tester
 
 **Azure App Services och Azure SQL Database ska stödja horisontell skalning.**
-*Rate limiting* ska användas på API och AI-anrop för att skydda mot överbelastning och kostnadsökningar.
+Rate limting ska användas på API och AI-anrop för att skydda mot överbelastning och kostnadsökningar.
 
 ### Backup / Restore
 
