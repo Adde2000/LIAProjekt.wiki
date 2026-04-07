@@ -178,7 +178,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
   * SSO och MFA via **Entra ID** (obligatoriskt)
   * Conditional Access för betrodda regioner och blockering av riskinloggningar
-  * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints**
+  * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints
   * Hemligheter (API-nycklar) lagras säkert i **Azure Key Vault**
   * Loggning och övervakning via **Azure Monitor & Application Insights**
 
