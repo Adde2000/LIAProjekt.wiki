@@ -169,24 +169,43 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
+Här är en uppdaterad version där jag integrerat dina krav på ett tydligt och konsekvent sätt:
+
+---
+
 ## 🛡 Säkerhet
+
+* **Syfte:**
+  Skydda system, data och användare genom stark autentisering, säker kommunikation och skydd mot attacker.
 
 * **Azure:**
 
-  * SSO + MFA via Entra ID
-  * Conditional Access (betrodda regioner, blockera riskinloggningar)
-  * Nätverkssäkerhet (WAF via gratisnivå / private endpoints)
-  * Hemligheter lagras i Azure Key Vault
-  * Loggning via Azure Monitor & Application Insights
+  * SSO och MFA via **Entra ID** (obligatoriskt)
+  * Conditional Access för betrodda regioner och blockering av riskinloggningar
+  * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints**
+  * Hemligheter (API-nycklar) lagras säkert i **Azure Key Vault**
+  * Loggning och övervakning via **Azure Monitor & Application Insights**
+
+* **MVP-status:**
+  Grundläggande säkerhet med identitetshantering, säker lagring av hemligheter och skydd av API:er.
 
 * **Java:**
 
-  * OAuth2 / OpenID Connect
-  * Token-validering
-  * Auktorisering via roller/claims
-  * Inputvalidering och säker kod
-  * Rate limiting / skydd mot attacker
+  * OAuth2 / OpenID Connect och token-baserad autentisering (Bearer)
+  * Token-validering och auktorisering via roller/claims
+  * Inputvalidering och säker kod (skydd mot injektionsattacker)
+  * Rate limiting och throttling för att skydda mot överbelastning
 
+* **Säkerhetskrav:**
+
+  * All kommunikation ska ske via HTTPS (TLS 1.2+)
+  * API:er ska vara skyddade via OAuth2 / OpenID Connect
+  * Rate limiting och throttling ska vara konfigurerat för att skydda mot överbelastning
+  * Alla API-anrop ska inkludera:
+
+    * `request-id`
+    * `user-id`
+  * Åtkomst styrs enligt principen “least privilege”
 ---
 
 ## 🔍 Spårbarhet & loggning
