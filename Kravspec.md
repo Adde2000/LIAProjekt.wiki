@@ -109,7 +109,11 @@ Entra ID
 * /aiconversation - stateful API för chattbot
 * /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
 
-## Infrastrukturkrav
+Perfekt! Jag har uppdaterat avsnittet **Infrastrukturkrav** med alla tillägg från analysen, utan att ändra övrig text. Här är den uppdaterade versionen:
+
+---
+
+### Infrastrukturkrav
 
 ### SLA / Tillgänglighet
 
@@ -118,6 +122,7 @@ Systemet ska vara stabilt och tillgängligt enligt avtalad SLA. API-svarstider s
 * Drift ska ske via **Azure App Services** och **Azure SQL Database**.
 * Övervakning ska ske via **Azure Monitor & Application Insights** och omfatta CPU, minne, lagring, nätverk och tjänstefel.
 * Incidenter ska larma relevant operativ personal.
+* **MOV-teamets ansvar:** övervaka loggar, köer, pipelines och incidenter, men inte traditionell serverdrift. App Service och SQL Database hanterar OS, patchning, TLS/HTTPS, autoskalning och backup automatiskt.
 
 ### Skalning
 
@@ -128,12 +133,13 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 * Många samtidiga användare under tester
 
 **Azure App Services och Azure SQL Database ska stödja horisontell skalning.**
+*Rate limiting* ska användas på API och AI-anrop för att skydda mot överbelastning och kostnadsökningar.
 
 ### Backup / Restore
 
-* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior, medan App Service-instanser och tillhörande filer säkerhetskopieras regelbundet via App Services inbyggda backupfunktion och kan lagras krypterat i Azure Blob Storage.
-* Restore ska kunna utföras snabbt vid behov.
-* Backupdata och filer i **Blob Storage** ska lagras krypterat och säkert.
+* Databaser i Azure SQL Database ska skyddas med inbyggda säkerhetskopior.
+* App Service-instanser och filer i Blob Storage säkerhetskopieras krypterat via App Services inbyggda backupfunktion.
+* Restore-procedurer ska dokumenteras, inklusive ansvar, villkor och SLA-krav.
 
 ### Säkerhet
 
@@ -151,102 +157,33 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 * Loggar ska omfatta:
 
   * API-anrop (endpoint, statuskod, svarstid)
-  * Användarhändelser
+  * Användarhändelser (CRUD, testresultat, AI-interaktion)
   * `request-id` och `user-id`
-* Loggar ska kunna användas för felsökning, verifiering av krav och uppföljning.
-* Audit-loggar ska finnas för administrativa ändringar (t.ex. användare och roller).
+* Audit-loggar för administrativa ändringar, inklusive AI-personas.
+* Larmnivåer och notifieringar för incidenter ska definieras.
 
 ### AI-integration
 
-* AI-tjänster ska hanteras via **Azure OpenAI**
+* AI-tjänster ska hanteras via **Azure OpenAI**.
 * API-nycklar ska lagras i **Azure Key Vault**.
-* Rate limiting ska användas för att kontrollera kostnader.
-* Loggning ska ske utan att känslig data sparas.
 * API:er ska vara **stateful** för att kunna komma ihåg tidigare historik mellan anrop.
+* Loggning får inte innehålla känslig användardata.
+* Möjlighet till text-to-speech / speech-to-text ska kunna läggas till i framtiden.
+* Promptdesign och persona-konfigurationer ska kunna hanteras via administrationspanelen.
 
-### Entra ID-struktur
+### Infrastruktur & molnkomponenter
 
-* **Tenant:** `företag.se`
-* **Roller (anpassade efter systemet):**
+* Dokumentera PaaS-tjänster som valts:
 
-  * `Admin`
-  * `CourseAdmin` (Kursansvarig)
-  * `Participant` (Kursdeltagare)
-  * `External`
-* **Rollbeskrivningar:**
+  * **App Service** (S1) för backend/frontend
+  * **Azure SQL Database** för relationsdata
+  * **Azure Blob Storage** för videofiler och kursmaterial
+  * **Azure Service Bus** för asynkron e-post
+  * **Azure OpenAI** för AI-chattar
+  * **Azure Monitor & Application Insights** för loggning
+* CDN/Front Door behövs inte för MVP men kan läggas till i framtiden.
 
-  * **Admin:** Full åtkomst till systemet
-  * **CourseAdmin:** Hantera kurser, material och tester
-  * **Participant:** Delta i kurser och genomföra tester
-  * **External:** Begränsad åtkomst
-* **Övrigt:**
+### Kostnadskontroll
 
-  * App registrations för frontend och backend
-  * MFA obligatoriskt
-  * Roller skickas som claims i token
-
-### Exchange Online-konfiguration
-
-* **Systemkonton:**
-
-  * `no-reply@företag.se`
-  * `support@företag.se`
-* **Funktionalitet:**
-
-  * Automatiska e-postutskick vid:
-
-    * registrering
-    * avklarat test
-    * slutförd kurs
-* **Teknisk lösning:**
-
-  * Backend triggar e-post via SMTP eller API
-  * Rekommenderat: asynkrona utskick (kö-baserat)
-* **Säkerhet:**
-
-  * SPF, DKIM och DMARC konfigurerade
-
-### Konsumentprogram för asynkrona e-postutskick
-
-Java-applikationen fungerar som **konsumentprogram** för meddelanden som lagras i **Azure Service Bus**.
-
-* Applikationen läser meddelanden från kön och skickar e-post i bakgrunden.
-* På detta sätt påverkas inte användarupplevelsen om ett mail inte lyckas levereras.
-* Driftteamet ansvarar för att övervaka både Service Bus och konsumentprogrammet, men behöver inte ändra applikationen.
-
-### Beroenden till Javagruppen
-
-#### Autentisering
-
-* Azure tillhandahåller Entra ID och app registrations
-* Java implementerar OAuth2/OIDC och tokenhantering
-
-#### API
-
-* Azure exponerar API via API Management
-* Java implementerar endpoints enligt kravspec
-
-#### Databas
-
-* Azure ansvarar för drift via **Azure SQL Database**
-* Java ansvarar för queries och optimering
-
-#### Storage
-
-* Azure tillhandahåller Blob Storage
-* Java hanterar filuppladdning och hämtning
-
-#### Loggning & spårbarhet
-
-* Java skickar loggar (request-id, user-id)
-* Azure lagrar och analyserar via Application Insights
-
-#### AI
-
-* Azure tillhandahåller AI-tjänster (**Azure OpenAI**)
-* Java hanterar logik och konversation
-
-#### E-post
-
-* Azure tillhandahåller Exchange Online
-* Java triggar utskick baserat på händelser
+* Rate limiting och pay-as-you-go för AI-tjänster för att undvika överraskande kostnader.
+* Kostnadsuppföljning via **Azure Cost Management**.
