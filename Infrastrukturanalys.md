@@ -251,7 +251,7 @@ Det innebär att inga credentials behöver hårdkodas i koden.
 
 ## 4. Asynkrona e-postutskick (Azure Service Bus)
 
-E-postjobben läggs i en kö istället för att skickas direkt från API-anropet. Ett separat **konsumentprogram** tar hand om att skicka mailen i bakgrunden – i ert fall är detta **Java-applikationen** som körs i App Service.
+E-postjobben läggs i en kö istället för att skickas direkt från API-anropet. Ett separat **konsumentprogram** tar hand om att skicka mailen i bakgrunden – i vårt fall är detta **Java-applikationen** som körs i App Service.
 
 * Om ett mail inte lyckas att levereras påverkar det inte användarupplevelsen.
 * Driftavdelningen (MOV) ansvarar för övervakning av både Service Bus-kön och konsumentprogrammet, inklusive CPU, minne, loggar och eventuella fel, utan att behöva ändra applikationen.
