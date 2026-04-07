@@ -37,7 +37,7 @@
 
 * **Säkerhet:**
 
-  * Managed Identity för åtkomst mot Azure SQL och Key Vault
+  * Managed Identity för säker åtkomst mot Azure SQL Database och Azure Key Vault
   * TLS 1.2+
   * API-autentisering via Entra ID / OAuth2
   * Loggning av `request-id` och `user-id`
