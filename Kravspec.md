@@ -132,7 +132,7 @@ Autoskalning ska konfigureras för att hantera hög och varierande belastning, i
 * Videoinnehåll (lagras i Blob Storage)
 * Många samtidiga användare under tester
 
-**Azure App Services och Azure SQL Database ska stödja horisontell skalning.**
+**Azure App Services och Azure SQL Database ska stödja horisontell skalning.**  
 Rate limting ska användas på API och AI-anrop för att skydda mot överbelastning och kostnadsökningar.
 
 ### Backup / Restore
