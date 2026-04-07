@@ -173,7 +173,7 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 
 ### Infrastruktur & molnkomponenter
 
-* **Azure App Service (S1-plan)** – Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, backup och integration med Managed Identity.
+* **Azure App Service** – Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, backup och integration med Managed Identity.
 * **Azure SQL Database** – Relationsdatabas för kurser, användare, testresultat och AI-interaktioner; hanterar backup/restore och skalning.
 * **Azure Blob Storage** – Krypterad lagring av filer, kursmaterial och videoinnehåll; stöd för uppladdning/hämtning via API.
 * **Azure Service Bus** – Asynkron meddelandehantering, t.ex. köer för e-postutskick och händelseloggar.
@@ -182,8 +182,3 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * **Azure API Management** – Säker API-exponering med autentisering, rate limiting och versionering.
 * **Azure Key Vault** – Säker lagring av API-nycklar, certifikat och andra hemligheter; åtkomst via Managed Identity.
 * **CI/CD (Azure DevOps / GitHub Actions)** – Automatiserad bygg, test och deployment av applikation och AI-komponenter.
-
-### Kostnadskontroll
-
-* Rate limiting och pay-as-you-go för AI-tjänster för att undvika överraskande kostnader.
-* Kostnadsuppföljning via **Azure Cost Management**.
