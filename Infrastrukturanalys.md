@@ -185,7 +185,7 @@ Här är en konkret arkitektur:
 * SSO: Entra ID
 * Email: Exchange Online
 * AI: Azure OpenAI
-* Monitor: Azure Monitor
+* Övervakning: Azure Monitor
 * Nätverk & Säkerhet: Virtual Network + DDoS (gratisnivå)
 * CI/CD: Azure DevOps Pipelines
 * Samarbete: Teams + SharePoint
