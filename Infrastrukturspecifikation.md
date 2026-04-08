@@ -180,10 +180,8 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Conditional Access för betrodda regioner och blockering av riskinloggningar
   * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints
   * Hemligheter (API-nycklar) lagras säkert i **Azure Key Vault**
+  * **Managed Identity** används för säker autentisering mot Azure-tjänster (Service Bus, SQL Database, Key Vault, Blob Storage) utan hårdkodade credentials
   * Loggning och övervakning via **Azure Monitor & Application Insights**
-
-* **MVP-status:**
-  Grundläggande säkerhet med identitetshantering, säker lagring av hemligheter och skydd av API:er.
 
 * **Java:**
 
