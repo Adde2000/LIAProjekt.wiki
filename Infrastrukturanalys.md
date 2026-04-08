@@ -181,9 +181,9 @@ Här är en konkret arkitektur:
 # 🚀 Rekommenderad MVP-setup
 
 * Hosting: App Service
-* Databas: Azure SQL
-* SSO: Entra ID
-* E-post: Exchange Online
+* Databas: Azure SQL Database
+* SSO: Entra ID & Managed Identity
+* E-post: Exchange Online & Azure Service Bus
 * AI: Azure OpenAI
 * Övervakning: Azure Monitor & Application Insights
 * Nätverk & Säkerhet: Virtual Network, WAF + DDoS (gratisnivå)
