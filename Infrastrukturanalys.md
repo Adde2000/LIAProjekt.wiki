@@ -253,6 +253,7 @@ Eftersom vi använder:
 * Säker autentisering med: Managed Identity
 * Hantering av hemligheter och API-nycklar via: Azure Key Vault
 * API-exponering och säkerhet: Azure API Management
+* Filer och video: Azure Blob Storage
 * E-post: Exchange Online tillsammans med Azure Service Bus
 * AI: Azure OpenAI
 * Övervakning: Azure Monitor & Application Insights
