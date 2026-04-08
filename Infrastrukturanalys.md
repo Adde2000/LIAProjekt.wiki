@@ -182,8 +182,8 @@ Här är en konkret arkitektur:
 
 * Hosting: App Service
 * Databas: Azure SQL Database
-* SSO: Entra ID & Managed Identity
-* E-post: Exchange Online & Azure Service Bus
+* SSO: Entra ID tillsammans med Managed Identity
+* E-post: Exchange Online tillsammans med Azure Service Bus
 * AI: Azure OpenAI
 * Övervakning: Azure Monitor & Application Insights
 * Nätverk & Säkerhet: Virtual Network, WAF + DDoS (gratisnivå)
