@@ -4,13 +4,18 @@
 
 * **Azure:** Microsoft Azure (hosting, databas, nätverk)
 * **Azure App Service:** Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, routing, backup av applikationskod
+* **Azure:** Azure SQL Database (relationsdatabas för applikationens data)
 * **Azure:** Microsoft Entra ID (SSO och identitetshantering)
 * **Azure:** Exchange Online (e-posthantering)
+* **Azure:** Azure Service Bus (asynkrona köer för e-post och andra meddelandeflöden)
 * **Azure:** Azure API Management (API-exponering och säkerhet)
 * **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
 * **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
 * **Azure:** Blob Storage (filer och video)
+* **Azure:** Azure OpenAI (AI-integration för chat, personas och intelligenta funktioner)
+* **Azure:** CI/CD via Azure DevOps eller GitHub Actions (bygg, test och deployment)
 * **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
+
 
 ---
 
