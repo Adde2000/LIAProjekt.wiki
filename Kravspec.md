@@ -77,8 +77,6 @@ Roller ska lagras och hanteras i systemets databas och kopplas till respektive a
 
 Systemet ska möjliggöra att roller kan ändras och administreras via systemets administrationsfunktioner utan att ändringar behöver göras i det externa autentiseringssystemet.
 
-### Finns det önskemål kring användardokumentation och utbildning i administrationspanelen?
-
 ## Gemensam kravspecifikation
 
 Skriv gemensam kravspec med moln-studenterna.
