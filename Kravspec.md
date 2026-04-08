@@ -36,10 +36,6 @@ Entra ID används för autentisering, HTTPS
 
 ## Beskriv alla väsentliga funktioner utifrån företagets behov
 
-Gallra och prioritera bland önskade funktioner.
-Funktionalitet ökar komplexiteten i applikationen eller hemsidan, är ofta tidskrävande vilket gör projektet dyrare.
-Jag rekommenderar att man utvecklar de högst prioriterade funktionerna i första versionen och lägger till fler funktioner efter hand i kommande versioner.
-
 ### Grundfunktioner
 
 * Inloggning med roller: administratör, kursansvarig och kursdeltagare
@@ -57,10 +53,6 @@ Jag rekommenderar att man utvecklar de högst prioriterade funktionerna i först
 * Promptdesign för att styra karaktärernas personlighet, kunskapsområde och gränser
 
 ## Data och databas
-
-Vilka krav och behov finns det?
-Kommer information/data att samlas in och lagras i en databas?
-Ska det skickas ut automatiska meddelanden? Ska databasen kopplas mot externa system?
 
 Systemet kommer att samla in och lagra information om användare, kurser, kursmaterial, tester, progression samt notifieringar och kommunikation mellan användare och AI-funktioner.
 Denna information lagras i **Azure SQL Database** för att säkerställa att data hanteras strukturerat, säkert och tillförlitligt.
