@@ -227,6 +227,43 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
   * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
   * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
 
+## Beroenden till Javagruppen
+
+### Autentisering
+
+* Azure tillhandahåller Entra ID och app registrations
+* Java implementerar OAuth2/OIDC och tokenhantering
+
+### API
+
+* Azure exponerar API via API Management
+* Java implementerar endpoints enligt kravspec
+
+### Databas
+
+* Azure ansvarar för drift
+* Java ansvarar för queries och optimering
+
+### Storage
+
+* Azure tillhandahåller Blob Storage
+* Java hanterar filuppladdning och hämtning
+
+### Loggning & spårbarhet
+
+* Java skickar loggar (request-id, user-id)
+* Azure lagrar och analyserar via Application Insights
+
+### AI
+
+* Azure tillhandahåller AI-tjänster
+* Java hanterar logik och konversation
+
+### E-post
+
+* Azure tillhandahåller Exchange Online
+* Java triggar utskick baserat på händelser
+
 ### Infrastruktur & molnkomponenter
 
 * **Azure App Service** – Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, backup och integration med Managed Identity.
