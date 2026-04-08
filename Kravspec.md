@@ -79,11 +79,6 @@ Systemet ska möjliggöra att roller kan ändras och administreras via systemets
 
 ## Gemensam kravspecifikation
 
-Skriv gemensam kravspec med moln-studenterna.
-
-* Definiera API-kontrakt: autentiseringsflöde, dataformat, endpoints.
-* Planera spårbarhet - hur kopplas krav till testfall?
-
 ### Dataformat
 
 Lagras som markdown filer (ai-personas)
