@@ -207,7 +207,7 @@ I praktiken innebär det:
 * **Databas (Azure SQL):** Backup, patchning och drift sköts av Azure. MOV övervakar prestanda, lagring och åtkomstkontroller.
 * **Managed Identity:** Applikationen autentiserar sig mot SQL, Key Vault och Service Bus utan hårdkodade credentials. MOV säkerställer att identiteter har korrekt roll och rätt åtkomst.
 * **Asynkrona e-postutskick (Service Bus):** E-post skickas via en kö. MOV övervakar köstatus över meddelanden som inte lyckats levereras men behöver inte hantera själva utskicket.
-* **CI/CD:** Deployment sker automatiskt via **Azure DevOps Pipelines** eller **GitHub Actions**. MOV kontrollerar pipeline-loggar och eventuella fel.
+* **CI/CD:** Deployment sker automatiskt via **Azure DevOps Pipelines**. MOV kontrollerar pipeline-loggar och eventuella fel.
 * **Nätverk & säkerhet:** MOV ansvarar för **Virtual Network och Web Application Firewall (WAF)**, medan grundläggande skydd och DDoS hanteras av Azure.
 * **Övervakning:** MOV använder Azure Monitor och Application Insights för att övervaka app, databaser, nätverk och Service Bus-köer.
 
