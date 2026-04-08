@@ -220,7 +220,7 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * **Teknisk lösning:**
 
   * Backend triggar e-post via SMTP eller API
-  * Rekommenderat: asynkrona utskick via Azure Service Bus-kö, för att undvika blockering av API och förbättra skalbarhet
+  * Backend skickar e-postjobb till Azure Service Bus
 
 * **Säkerhet:**
 
