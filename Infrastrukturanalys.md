@@ -77,7 +77,7 @@ Här är en konkret arkitektur:
   👉 Redan löst via 365-licens
 
 * Managed Identity
-  👉 Används för att låta applikationen autentisera sig mot Azure-tjänster som Azure Key Vault och Azure SQL Database utan hårdkodade credentials
+  👉 används för säker autentisering mot Azure-tjänster (Service Bus, SQL Database, Key Vault, Blob Storage) utan hårdkodade credentials
 
 ---
 
