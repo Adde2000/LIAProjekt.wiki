@@ -361,7 +361,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 * **Plattform:**
 
-  * CI/CD-pipelines via Azure DevOps Pipelines eller GitHub Actions
+  * CI/CD-pipelines via Azure DevOps Pipelines
 
 * **Azure:**
 
