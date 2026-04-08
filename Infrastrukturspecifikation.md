@@ -353,18 +353,31 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
 
-* **Plattform:** Azure DevOps Pipelines eller GitHub Actions
+* **Syfte:**
+  Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för en snabb och säker leveransprocess.
 
-* **Syfte:** Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter
+* **Plattform:**
 
-* **MVP-fördel:** Ingår i gratisnivån, pay-as-you-go → ingen initial kostnad
+  * CI/CD-pipelines via Azure DevOps Pipelines eller GitHub Actions
 
-* **Ansvarsområden:**
+* **Azure:**
 
-  * **Java-teamet:** Strukturera projekt för modulär bygg och test, implementera automatiska tester och säkerställa att kod som pushas till repository kan deployas utan manuella steg
-  * **Azure:** Tillhandahålla pipelines, miljöer och deployment-mål (App Service, Azure SQL, Blob Storage), samt hantera hemligheter via Key Vault
+  * Tillhandahåller pipelines, miljöer och deployments
+  * Deployment-mål inkluderar Azure App Service, Azure SQL Database och Azure Blob Storage
+  * Säker hantering av hemligheter via Azure Key Vault
 
-* **Resultat:** Snabbare iteration, färre manuella fel, och tydlig koppling mellan kodändringar och systemets drift
+* **Java:**
+
+  * Strukturera projekt för modulär bygg och test
+  * Implementera automatiska tester (enhetstester och integrationstester)
+  * Säkerställa att kod som pushas till repository är redo för deployment utan manuella steg
+
+* **Process & flöde:**
+
+  * Automatisk build och test vid varje kodändring
+  * Kontinuerlig integration för att tidigt upptäcka fel
+  * Kontinuerlig deployment till test- och produktionsmiljöer
+  * Tydlig koppling mellan kodändringar och driftsatt version
 
 ---
 
