@@ -119,7 +119,7 @@ Här är en konkret arkitektur:
 ## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
 
 * **Tjänst:** Azure DevOps Pipelines
-* **Syfte:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter till dev-miljön
+* **Syfte:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter till dev- och testmiljöer
 * **MVP-status:** Pay-as-you-go / ingår i Azure DevOps gratisnivå → ingen initial kostnad
 
 👉 MVP: **säkerställer att utvecklings- och testmiljö alltid är uppdaterad, utan extra kostnad initialt**
