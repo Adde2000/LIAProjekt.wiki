@@ -434,7 +434,9 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## ✅ Sammanfattning
 
-* **Azure:** ansvarar för infrastruktur, drift och övervakning av plattformen, säkerhet inklusive autentisering, auktorisering och hantering av hemligheter via Key Vaults, identitetshantering via Entra ID och MFA, exponering och styrning av API:er via API Management, stöd för AI-tjänster via Azure OpenAI, lagring och hantering av filer och media i Blob Storage, samt skalbar och tillförlitlig e-posthantering via Exchange Online med asynkrona köflöden och spårbarhet.
+Perfekt! Här är en uppdaterad och mer komplett version av meningen med CI/CD inkluderat:
+
+* **Azure:** ansvarar för infrastruktur, drift och övervakning av plattformen, säkerhet inklusive autentisering, auktorisering och hantering av hemligheter, identitetshantering via Entra ID och MFA, exponering och styrning av API:er via API Management, stöd för AI-tjänster via Azure OpenAI, lagring och hantering av filer och media i Blob Storage, skalbar och tillförlitlig e-posthantering via Exchange Online med asynkrona köflöden och spårbarhet, samt konfiguration och drift av CI/CD-pipelines för automatiserad bygg, test och deployment av applikation och AI-komponenter.
 * **Java:** ansvarar för applikationens backend och frontend, implementering av affärslogik, stateful API och endpoints enligt API-kontrakt, integrationer med Azure-tjänster (SQL Database, Blob Storage, Key Vault, Service Bus, OpenAI och Exchange Online), hantering av autentisering och token-baserad auktorisering via Entra ID, säker databasåtkomst, fil- och mediabehandling, loggning och spårbarhet (`request-id` och `user-id`), samt robust felhantering, retry-/timeout-logik och optimering för samtidiga användare och hög belastning.
 * **CDN:** App Service kan hantera initial trafik och videofiler; CDN kan läggas till i nästa fas om belastning ökar
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
