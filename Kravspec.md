@@ -114,7 +114,6 @@ Systemet ska vara stabilt och tillgängligt enligt SLA. API-svarstider ska vara 
 
 * Drift ska ske via **Azure App Services** och **Azure SQL Database**.
 * Övervakning ska ske via **Azure Monitor & Application Insights** och omfatta CPU, minne, lagring, nätverk och tjänstefel.
-* Incidenter ska larma relevant operativ personal.
 * Systemets drift och prestanda ska övervakas kontinuerligt, inklusive App Service-instanser, SQL-databas och Blob Storage.
 * **MOV-teamets ansvar:** övervaka loggar, köer, pipelines och incidenter, men inte traditionell serverdrift. App Service och SQL Database hanterar OS, patchning, TLS/HTTPS, autoskalning och backup automatiskt.
 
@@ -272,3 +271,4 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * **Azure API Management** – Säker API-exponering med autentisering, rate limiting och versionering.
 * **Azure Key Vault** – Säker lagring av API-nycklar, certifikat och andra hemligheter; åtkomst via Managed Identity.
 * **CI/CD (Azure DevOps Pipelines)** – Automatiserad bygg, test och deployment av applikation och AI-komponenter.
+* **Managed Identity (Azure AD)** – Säker autentisering mellan Azure-resurser utan hantering av hemligheter; används för åtkomst till Key Vault, databaser, lagring och andra tjänster.
