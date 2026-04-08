@@ -86,7 +86,7 @@ Eftersom vi använder:
 
 ---
 
-## 🔐 Microsoft Entra ID (SSO och identitetshantering)
+## Microsoft Entra ID (SSO och identitetshantering)
 
 * **Beskrivning:** Hanterar användare, grupper, SSO, och rollbaserad åtkomst (RBAC) i applikationen.
 * **MVP-användning:** Ingår via Microsoft 365
