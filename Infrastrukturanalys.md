@@ -74,7 +74,7 @@ Eftersom vi använder:
 
 ---
 
-## 🔑 Managed Identity (tjänst-till-tjänst)
+## 🔑 Managed Identity (säker autentisering mellan tjänster utan hårdkodade credentials)
 
 * **Beskrivning:** Säker autentisering mellan app och andra Azure-tjänster utan hårdkodade credentials.
 * **MVP-användning:** För App Service att ansluta till SQL, Key Vault, Service Bus
