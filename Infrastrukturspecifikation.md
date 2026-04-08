@@ -437,7 +437,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 * **Azure:** ansvarar för infrastruktur, drift, säkerhet, identitet, API-exponering, AI-stöd och e-post
 * **Java:** ansvarar för applikation, affärslogik och integrationer
-* **Front Door/CDN:** behövs **inte för MVP**, App Service kan hantera initial trafik och videofiler; kan läggas till i nästa fas om belastning ökar
+* **CDN:** App Service kan hantera initial trafik och videofiler; CDN kan läggas till i nästa fas om belastning ökar
 * **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
 
 👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
