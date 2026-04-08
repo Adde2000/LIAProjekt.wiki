@@ -1,4 +1,4 @@
-# Infrastrukturspecifikation
+# Infrastrukturspecifikaktion
 
 ## 🧩 Plattform
 
