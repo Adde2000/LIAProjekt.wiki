@@ -61,7 +61,7 @@ Eftersom vi använder:
 ## 🗄 Azure SQL Database (databas)
 
 * **Beskrivning:** Hanterad relationsdatabas för app-data. Backup, patchning och prestanda sköts av Azure.
-* **MVP-användning:** Basic
+* **MVP-användning:** Basic / liten DTU
 * **Kostnad:** 132 kr/mån
 
 ---
@@ -174,7 +174,7 @@ Eftersom vi använder:
 
 ---
 
-# 💰 MVP Kostnadstabell
+# 💰 MVP Kostnadstabell – Azure
 
 | Tjänst / Funktion                        | Beskrivning / MVP-användning                | Kostnad/mån (ca) |
 | ---------------------------------------- | ------------------------------------------- | ---------------- |
