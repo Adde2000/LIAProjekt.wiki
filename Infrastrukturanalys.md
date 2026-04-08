@@ -279,7 +279,7 @@ I praktiken ser det ut så här:
 * **Azure Key Vault** används för säker lagring av hemligheter och API-nycklar. MOV konfigurerar åtkomstpolicyer, övervakar åtkomst och säkerställer att känslig information hanteras korrekt.
 * **API-exponering och säkerhet (Azure API Management)** används för att publicera, skydda och övervaka API:er. MOV konfigurerar åtkomstkontroller, policyer, rate limiting och övervakar användning och säkerhet.
 * **Filer och video (Azure Blob Storage)** används för lagring och åtkomst av stora filer och media. MOV övervakar lagring, åtkomstkontroller och säkerställer att data hanteras på ett säkert sätt.
-* **E-post och meddelandehantering (Exchange Online + Azure Service Bus)** gör att e-post och asynkrona meddelanden hanteras på ett pålitligt sätt. MOV övervakar köstatus, misslyckade meddelanden och leveransproblem, men hanterar inte själva utskicket.
+* **E-post och meddelandehantering (Exchange Online + Azure Service Bus)** gör att e-post och asynkrona meddelanden hanteras på ett pålitligt sätt. MOV övervakar köstatus, meddelanden som inte lyckats att levereras och leveransproblem, men hanterar inte själva utskicket.
 * **AI (Azure OpenAI)** används för att köra AI-modeller och intelligenta funktioner i applikationen. MOV ansvarar för att övervaka användning, åtkomstkontroller och säkerställa att AI-tjänster integreras på ett säkert sätt.
 * **Samarbete (Teams + SharePoint)** används för intern kommunikation, dokumenthantering och samarbetsflöden. MOV övervakar åtkomst, behörigheter och säkerställer att data delas på ett korrekt och säkert sätt.
 * **CI/CD via Azure DevOps Pipelines** gör deployment automatiskt. MOV kontrollerar pipeline-loggar och hanterar eventuella fel.
