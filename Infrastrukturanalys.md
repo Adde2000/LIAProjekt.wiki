@@ -174,7 +174,7 @@ Eftersom vi använder:
 
 ---
 
-# 💰 MVP Kostnadstabell (Developer / MVP-priser)
+# 💰 MVP Kostnadstabell
 
 | Tjänst / Funktion                        | Beskrivning / MVP-användning                | Kostnad/mån (ca) |
 | ---------------------------------------- | ------------------------------------------- | ---------------- |
