@@ -266,8 +266,6 @@ Eftersom vi använder:
 * **Front Door/CDN behövs inte för MVP**, eftersom trafiken initialt är begränsad och App Service kan hantera både backend och videofiler.
 * Kan läggas till **i nästa fas** om trafik, videostorlek eller global distribution ökar.
 
-👉 **Budget:** ~342 – 622 kr/mån realistiskt startläge
-
 # Frågor / Svar – drift och serverkonfiguration
 
 Ja, vi har tänkt på serverkonfigurationen, men för MVP hanteras det mesta av Azure som PaaS-lösningar, vilket betyder att traditionell serveradministration inte behövs.
