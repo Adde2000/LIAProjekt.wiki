@@ -271,4 +271,4 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * **Azure API Management** – Säker API-exponering med autentisering, rate limiting och versionering.
 * **Azure Key Vault** – Säker lagring av API-nycklar, certifikat och andra hemligheter; åtkomst via Managed Identity.
 * **CI/CD (Azure DevOps Pipelines)** – Automatiserad bygg, test och deployment av applikation och AI-komponenter.
-* **Managed Identity (Azure AD)** – Säker autentisering mellan Azure-resurser utan hantering av hemligheter; används för åtkomst till Key Vault, databaser, lagring och andra tjänster.
+* **Managed Identity** – Säker autentisering mellan Azure-resurser utan hantering av hemligheter; används för åtkomst till Key Vault, databaser, lagring och andra tjänster.
