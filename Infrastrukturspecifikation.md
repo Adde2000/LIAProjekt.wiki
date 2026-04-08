@@ -320,23 +320,33 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ## Backend & integrationer
 
+* **Syfte:**
+  Tillhandahålla stabil backend-logik samt säkra och skalbara integrationer med externa och interna tjänster.
+
 * **Azure:**
 
-  * Azure SQL Database
-  * Blob Storage (för filer och video)
-  * Hosting via **Azure App Service (S1-plan)**
-  * API Management
+  * Databashantering via Azure SQL Database
+  * Fillagring och mediahantering via Azure Blob Storage
+  * Hosting av backend via Azure App Service
+  * API-exponering och hantering via Azure API Management
 
 * **Java:**
 
-  * API-logik
-  * Databasaccess
-  * Filhantering (upload/download)
+  * Implementation av API-logik och affärsregler
+  * Säker och effektiv databasaccess
+  * Filhantering för upload och download
   * Integration med:
 
-    * Entra ID
-    * Exchange Online
-    * AI-tjänster
+    * Microsoft Entra ID för autentisering och auktorisering
+    * Exchange Online för e-posthantering
+    * AI-tjänster för intelligent funktionalitet
+
+* **Integrationer & flöden:**
+
+  * Säker kommunikation mellan tjänster via API:er
+  * Autentisering och behörighetskontroll via Entra ID
+  * Datautbyte med externa system och tjänster
+  * Skalbar arkitektur för att möjliggöra framtida integrationer
 
 ---
 
