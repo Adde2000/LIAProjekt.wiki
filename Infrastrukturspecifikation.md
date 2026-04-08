@@ -10,6 +10,7 @@
 * **Azure:** Azure Service Bus (asynkrona köer för e-post och andra meddelandeflöden)
 * **Azure:** Azure API Management (API-exponering och säkerhet)
 * **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
+* **Azure:** Managed Identity (säker autentisering mellan tjänster utan hårdkodade credentials)
 * **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
 * **Azure:** Blob Storage (filer och video)
 * **Azure:** Azure OpenAI (AI-integration för chat, personas och intelligenta funktioner)
