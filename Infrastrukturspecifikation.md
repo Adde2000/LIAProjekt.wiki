@@ -290,7 +290,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 * **Teknisk lösning:**
 
   * Backend triggar e-post via SMTP eller API
-  * Rekommenderat: asynkrona utskick via Azure Service Bus-kö, för att undvika blockering av API och förbättra skalbarhet
+  * Backend skickar e-postjobb till Azure Service Bus
 
 * **Säkerhet:**
 
