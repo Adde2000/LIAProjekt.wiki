@@ -48,104 +48,151 @@ Eftersom vi använder:
 
 ---
 
-# 🧩 Nödvändiga tjänster (Azure-fokus)
+# 🧩 Nödvändiga tjänster (Azure-fokus, uppdaterad)
 
-Här är en konkret arkitektur:
+## 🖥 Azure App Service (hosting backend + frontend)
 
-## 🖥 Hosting (backend + frontend)
-
-* Azure App Service (App Service Plan: **S1** – dedikerad server, ca 1 vCPU, 1.75 GB RAM, ~150–300 kr/mån)
-* Alternativ: Azure Kubernetes Service eller Azure Container Apps
-
-👉 MVP: **Azure App Service (S1-plan, enkel att använda, dedikerad server, med autoskalning och inbyggd backup av app-kod, realistiskt ~150–300 kr/mån)**
+* **Beskrivning:** PaaS-tjänst för att köra webbappar och API:er. Hanterar OS, TLS/HTTPS, autoskalning och backup.
+* **MVP-användning:** S1-plan (1 vCPU, 1.75 GB RAM)
+* **Kostnad:** 150 – 300 kr/mån
 
 ---
 
-## 🗄 Databas
+## 🗄 Azure SQL Database (databas)
 
-* Azure SQL Database
-  eller
-* Azure Cosmos DB
-
-👉 MVP: **Azure SQL (billig + enkel)**
+* **Beskrivning:** Hanterad relationsdatabas för app-data. Backup, patchning och prestanda sköts av Azure.
+* **MVP-användning:** Basic / liten DTU
+* **Kostnad:** 132 kr/mån
 
 ---
 
-## 🔐 SSO / Identitet
+## 🔐 Microsoft Entra ID (SSO och identitetshantering)
 
-* Microsoft Entra ID
-  👉 Redan löst via 365-licens
-
-* Managed Identity
-  👉 används för säker autentisering mot Azure-tjänster (Azure App Service, Service Bus, SQL Database, Key Vault, Blob Storage) utan hårdkodade credentials
+* **Beskrivning:** Hanterar användare, grupper, SSO, och rollbaserad åtkomst (RBAC) i applikationen.
+* **MVP-användning:** Ingår via Microsoft 365
+* **Kostnad:** Ingår i licens
 
 ---
 
-## 📧 E-post
+## 🔑 Managed Identity (tjänst-till-tjänst)
 
-* Exchange Online
-  👉 Redan löst via 365-licens.
-
-* Azure Service Bus
-  👉 Används för asynkrona e-postutskick och meddelandehantering. Applikationen skickar meddelanden till en kö, och Service Bus levererar dem till Exchange Online. Detta minskar risken för meddelanden att inte levereras och gör e-posthanteringen mer skalbar och robust.
+* **Beskrivning:** Säker autentisering mellan app och andra Azure-tjänster utan hårdkodade credentials.
+* **MVP-användning:** För App Service att ansluta till SQL, Key Vault, Service Bus
+* **Kostnad:** Ingår
 
 ---
 
-## 🤖 AI (textgenerering, chatbot, automation)
+## 🗝 Azure Key Vault (hantering av hemligheter och API-nycklar)
 
-* Azure OpenAI
+* **Beskrivning:** Lagrar och skyddar API-nycklar, lösenord och andra hemligheter. Kan kryptera känslig data.
+* **MVP-användning:** Standard, liten usage
+* **Kostnad:** 10 – 30 kr/mån
 
-👉 MVP: **Azure OpenAI (pay-as-you-go, realistiskt ~50–150 kr/mån beroende på usage).**  
+---
 
-**Notering:** Kostnaden är uppskattad för MVP med begränsad användning. Den kan öka med fler frågor eller om vi byter till en kraftfullare modell. För MVP räcker detta som budget, och vi kan justera när vi har faktiska användningsdata.
+## 📧 E-post & meddelanden
+
+* **Exchange Online**
+
+  * Hanterar traditionell e-post, kalender och kontakter
+  * **MVP-användning:** Ingår via 365-licens
+  * **Kostnad:** Ingår
+
+* **Azure Service Bus**
+
+  * Hanterar asynkrona e-postutskick och andra meddelandeflöden
+  * Skapar köer för retry och fail-safe
+  * **MVP-användning:** Basic / liten usage
+  * **Kostnad:** 20 – 50 kr/mån
+
+---
+
+## 🌐 Azure API Management (API-exponering och säkerhet)
+
+* **Beskrivning:** Exponerar backend-API:er, hanterar säkerhet, rate-limiting och logging av API-trafik.
+* **MVP-användning:** Developer SKU
+* **Kostnad:** 30 – 60 kr/mån
+
+---
+
+## 📦 Azure Blob Storage (filer och video)
+
+* **Beskrivning:** Lagring av filer, dokument och video med möjlighet till direktåtkomst från App Service eller CDN.
+* **MVP-användning:** 10–50 GB
+* **Kostnad:** 10 – 50 kr/mån
+
+---
+
+## 🤖 Azure OpenAI (AI / textgenerering / chatbot)
+
+* **Beskrivning:** AI-tjänst för textgenerering, chatbot och automation.
+* **MVP-användning:** Begränsad användning, pay-as-you-go
+* **Kostnad:** 50 – 150 kr/mån
 
 ---
 
 ## 🌐 Nätverk & säkerhet
 
-* Azure Virtual Network
-* DDoS Protection (gratisnivå som ingår i VNet räcker för MVP)
-* Azure Web Application Firewall
+* **Azure Virtual Network + DDoS Protection (basnivå)**
+
+  * Isolerar och skyddar trafik
+  * **Kostnad:** 36 kr/mån
+
+* **Web Application Firewall (WAF)**
+
+  * Skyddar mot vanliga webbattacker
+  * **MVP-användning:** Liten SKU
+  * **Kostnad:** Ingår
 
 ---
 
 ## 📊 Övervakning
 
-* Azure Monitor
-* Application Insights (ingår i Azure Monitor)
+* **Azure Monitor + Application Insights**
+
+  * Samlar loggar, metrics och larm för app, databaser, Service Bus och nätverk
+  * **MVP-användning:** Basic / liten usage
+  * **Kostnad:** 5 – 10 kr/mån
 
 ---
 
-## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
+## 🔄 Azure DevOps Pipelines (CI/CD)
 
-* **Tjänst:** Azure DevOps Pipelines
-* **Syfte:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter till dev- och testmiljöer
-* **MVP-status:** Pay-as-you-go / ingår i Azure DevOps gratisnivå → ingen initial kostnad
-
-👉 MVP: **säkerställer att utvecklings- och testmiljö alltid är uppdaterad, utan extra kostnad initialt**
+* **Beskrivning:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter.
+* **MVP-användning:** Gratisnivå räcker
+* **Kostnad:** Ingår
 
 ---
 
 ## 🤝 Samarbete
 
-* Microsoft Teams
-* SharePoint
+* **Microsoft Teams + SharePoint**
+
+  * Kommunikation och dokumentdelning
+  * **MVP-användning:** Ingår via 365-licens
+  * **Kostnad:** Ingår
 
 ---
 
-# 💰 Kostnadsuppskattning (MVP / månad)
+# 💰 MVP Kostnadstabell (Developer / MVP-priser)
 
-## 🧾 Azure MVP – ca:
+| Tjänst / Funktion                        | Beskrivning / MVP-användning                | Kostnad/mån (ca) |
+| ---------------------------------------- | ------------------------------------------- | ---------------- |
+| **Azure App Service**                    | Hosting backend + frontend, autoskalning    | 150 – 300 kr     |
+| **Azure SQL Database**                   | Relationsdatabas, hanterad                  | 132 kr           |
+| **Microsoft Entra ID**                   | SSO och identitetshantering, via 365        | Ingår            |
+| **Managed Identity**                     | Säker app-till-tjänst autentisering         | Ingår            |
+| **Azure Key Vault**                      | Lagring av hemligheter och API-nycklar      | 10 – 30 kr       |
+| **Exchange Online**                      | Traditionell e-post, kalender och kontakter | Ingår            |
+| **Azure Service Bus**                    | Asynkrona e-postutskick och köhantering     | 20 – 50 kr       |
+| **Azure API Management**                 | API-exponering, säkerhet och logging        | 30 – 60 kr       |
+| **Azure Blob Storage**                   | Lagring av filer och video                  | 10 – 50 kr       |
+| **Azure OpenAI**                         | Textgenerering, AI-komponenter              | 50 – 150 kr      |
+| **Azure Monitor + Application Insights** | Loggar, metrics och larm                    | 5 – 10 kr        |
+| **Azure Virtual Network + DDoS**         | Nätverksskydd, isolering                    | 36 kr            |
+| **Web Application Firewall (WAF)**       | Skydd mot webbattacker                      | Ingår            |
 
-| Tjänst            | Kostnad/mån     |
-| ----------------- | --------------- |
-| Azure App Service | ~150–300 kr/mån |
-| Azure SQL         | 131,83 kr       |
-| Azure Monitor     | 4,51 kr         |
-| Virtual Network   | 36,12 kr        |
-| Azure OpenAI      | 50 – 150 kr     |
-
-👉 **Totalt: 342 – 622 kr/mån**
+**Totalt:** 443 – 838 kr/mån ✅
 
 ---
 
