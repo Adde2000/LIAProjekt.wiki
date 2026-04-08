@@ -83,12 +83,6 @@ Här är en konkret arkitektur:
 
 ## 📧 E-post
 
-Absolut! Här är en uppdaterad version av sektionen **📧 E-post** med **Azure Service Bus** inkluderad:
-
----
-
-## 📧 E-post
-
 * **Exchange Online**
   👉 Redan löst via 365-licens.
 
