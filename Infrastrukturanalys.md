@@ -6,18 +6,35 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 
 # Azure vs AWS
 
-## Microsoft Azure
+Absolut! Jag kan lägga till mer detaljerad information om styrkor och svagheter, exempel på användningsfall och varför man skulle välja respektive plattform. Här är en utökad version:
+
+---
+
+# Azure vs AWS
+
+## Azure
 
 **Styrkor:**
 
 * Stark integration med Microsoft Entra ID, Microsoft 365, Microsoft Teams och SharePoint
 * Enklare identitetshantering (SSO) eftersom vi använder Microsoft
 * Bra för företag som vill ha “allt i ett ekosystem”
+* Stort utbud av PaaS-tjänster (App Service, Logic Apps, Functions) som minskar behovet av serveradministration
+* Bra support för hybridmoln och on-prem-lösningar (Azure Stack)
+* Global närvaro med många datacenter och compliance-certifieringar
 
 **Svagheter:**
 
-* Kan bli dyrare vid skalning
-* Mindre flexibelt än Amazon Web Services i vissa avancerade scenarier
+* Kan bli dyrare vid skalning, särskilt om man använder många premiumtjänster
+* Mindre flexibelt än AWS i vissa avancerade scenarier och specialiserade tjänster
+* Vissa tredjepartsverktyg och open source-tjänster kan ha mindre stöd än på AWS
+* Dokumentation kan vara mindre detaljerad för vissa avancerade integrationsscenarion
+
+**Exempel på när Azure är bäst:**
+
+* Företag som redan kör Microsoft 365 och vill minimera integrationsarbete
+* Snabb utveckling av MVPs med PaaS-tjänster
+* Hybridlösningar där delar ligger on-prem
 
 ---
 
@@ -25,15 +42,24 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 
 **Styrkor:**
 
-* Störst utbud av tjänster och flexibilitet
-* Ofta billigare på ren infrastruktur
-* Väldigt starkt inom CDN/video (via Amazon CloudFront)
+* Störst utbud av tjänster och flexibilitet, täcker allt från enkel hosting till avancerad AI, Big Data och IoT
+* Ofta billigare på ren infrastruktur (IaaS) jämfört med Azure
+* Väldigt starkt inom CDN/video (via Amazon CloudFront) och global distribution
+* Mycket moget ekosystem för DevOps, automation och CI/CD
+* Bra för stora datadrivna applikationer och skalning i massiv skala
 
 **Svagheter:**
 
 * Kräver fler integrationer (t.ex. extern SSO som Entra eller Auth0)
-* Ingen naturlig koppling till Microsoft 365
+* Ingen naturlig koppling till Microsoft 365, vilket kan göra identitet och dokumentdelning mer komplex
+* Stort antal tjänster kan göra plattformen komplex att överblicka
+* Kostnadsstruktur kan vara svår att förutsäga vid många små tjänster
 
+**Exempel på när AWS är bäst:**
+
+* Projekt som kräver avancerad skalning, AI, eller omfattande CDN/video
+* Företag som prioriterar flexibilitet och låga infrastrukturkostnader
+* Organisationer med DevOps-kompetens och behov av specialiserade tjänster
 ---
 
 ## 🧠 Rekommendation (baserat på vår setup)
