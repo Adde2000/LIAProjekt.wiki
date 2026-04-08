@@ -79,7 +79,11 @@ Skapa, redigera och ta bort kursmaterial och koppla AI-personas med AI-chatt til
 
 ### Ska olika personer ha olika behörighet?
 
-Kursdeltagare, kursansvarig och administratör ska ha olika behörigheter
+Systemet ska använda extern autentisering via Microsoft Entra ID för att verifiera användarens identitet vid inloggning. Efter lyckad inloggning ska systemet hämta användarens roll och behörigheter från den interna databasen.
+
+Roller ska lagras och hanteras i systemets databas och kopplas till respektive användare. Exempel på roller är administratör, kursansvarig och kursdeltagare. Behörigheter i systemet ska baseras på dessa roller och styra åtkomst till funktioner och innehåll.
+
+Systemet ska möjliggöra att roller kan ändras och administreras via systemets administrationsfunktioner utan att ändringar behöver göras i det externa autentiseringssystemet.
 
 ### Finns det önskemål kring användardokumentation och utbildning i administrationspanelen?
 
@@ -92,11 +96,16 @@ Skriv gemensam kravspec med moln-studenterna.
 
 ### dataformat
 
-markdown, json? (ai-personas)
+Lagras som markdown filer (ai-personas)
 
 ### autentiseringsflöde
 
-Entra ID
+Systemet ska använda extern autentisering via Microsoft Entra ID för att verifiera användarens identitet vid inloggning. Efter lyckad inloggning ska systemet hämta användarens roll och behörigheter från den interna databasen.
+
+Roller ska lagras och hanteras i systemets databas och kopplas till respektive användare. Exempel på roller är administratör, kursansvarig och kursdeltagare. Behörigheter i systemet ska baseras på dessa roller och styra åtkomst till funktioner och innehåll.
+
+Systemet ska möjliggöra att roller kan ändras och administreras via systemets administrationsfunktioner utan att ändringar behöver göras i det externa autentiseringssystemet.
+
 
 ### Endpoints
 
