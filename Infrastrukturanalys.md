@@ -94,7 +94,7 @@ Eftersom vi använder:
 
 ---
 
-## 🔑 Managed Identity (säker autentisering mellan tjänster utan hårdkodade credentials)
+## Managed Identity (säker autentisering mellan tjänster utan hårdkodade credentials)
 
 * **Beskrivning:** Säker autentisering mellan app och andra Azure-tjänster utan hårdkodade credentials.
 * **MVP-användning:** För App Service att ansluta till SQL, Key Vault, Service Bus
@@ -102,7 +102,7 @@ Eftersom vi använder:
 
 ---
 
-## 🗝 Azure Key Vault (hantering av hemligheter och API-nycklar)
+## Azure Key Vault (hantering av hemligheter och API-nycklar)
 
 * **Beskrivning:** Lagrar och skyddar API-nycklar, lösenord och andra hemligheter. Kan kryptera känslig data.
 * **MVP-användning:** Standard, liten usage
