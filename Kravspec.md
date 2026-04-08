@@ -283,4 +283,4 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * **Azure Monitor & Application Insights** – Central loggning och övervakning av API, AI-anrop, prestanda och incidenter.
 * **Azure API Management** – Säker API-exponering med autentisering, rate limiting och versionering.
 * **Azure Key Vault** – Säker lagring av API-nycklar, certifikat och andra hemligheter; åtkomst via Managed Identity.
-* **CI/CD (Azure DevOps)** – Automatiserad bygg, test och deployment av applikation och AI-komponenter.
+* **CI/CD (Azure DevOps Pipelines)** – Automatiserad bygg, test och deployment av applikation och AI-komponenter.
