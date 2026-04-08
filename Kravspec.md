@@ -94,11 +94,14 @@ Skriv gemensam kravspec med moln-studenterna.
 * Definiera API-kontrakt: autentiseringsflöde, dataformat, endpoints.
 * Planera spårbarhet - hur kopplas krav till testfall?
 
-### dataformat
+### Dataformat
 
 Lagras som markdown filer (ai-personas)
 
-### autentiseringsflöde
+### Projektets struktur
+**Lagerarkitektur** (`controller → service → repository`)
+
+### Autentiseringsflöde
 
 Systemet ska använda extern autentisering via Microsoft Entra ID för att verifiera användarens identitet vid inloggning. Efter lyckad inloggning ska systemet hämta användarens roll och behörigheter från den interna databasen.
 
