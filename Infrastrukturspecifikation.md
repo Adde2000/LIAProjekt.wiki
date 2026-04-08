@@ -200,7 +200,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
     * `request-id`
     * `user-id`
   * Åtkomst styrs enligt principen “least privilege”
----
 
 ## 🔍 Spårbarhet & loggning
 
