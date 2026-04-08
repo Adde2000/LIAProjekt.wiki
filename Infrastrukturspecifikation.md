@@ -433,16 +433,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 * Strukturerad loggning
 * Säker och effektiv databasåtkomst
 
-## Risker
-
-* Felaktig autentisering → blockerar hela systemet
-* Ineffektiv databasåtkomst → prestandaproblem
-* Felaktig AI-användning → höga kostnader
-* Felaktig filhantering → påverkar lagring/CDN
-* Bristande loggning → svår felsökning
-
----
-
 ## ✅ Sammanfattning
 
 * **Azure:** ansvarar för infrastruktur, drift, säkerhet, identitet, API-exponering, AI-stöd och e-post
