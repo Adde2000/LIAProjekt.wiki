@@ -288,7 +288,7 @@ Eftersom vi valde att köra App Service istället för containerbaserade tjänst
 ### Sammanfattning för serverkonfigurationen
 
 * Reverse Proxy: Inte nödvändig för MVP, App Service hanterar routing och TLS.
-* Infrastructure as Code: Använd Terraform för reproducerbarhet och framtida skalning.
+* Infrastructure as Code: Använd Terraform senare för reproducerbarhet och framtida skalning.
 * Managed Identity: Används mot SQL, Key Vault och Service Bus.
 * Azure Service Bus: Hanterar asynkrona e-postutskick och gör drift enklare och robust.
 * Azure Container Registry: Inte relevant för MVP, deploy sker via Azure DevOps/GitHub Actions.
