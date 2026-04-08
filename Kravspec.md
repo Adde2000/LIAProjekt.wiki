@@ -171,6 +171,62 @@ Rate limting ska användas på API och AI-anrop för att skydda mot överbelastn
 * Systemet ska hantera prompt-hantering och kontext kopplad till kursinnehåll.
 * Stateful chat-logik ska integreras med /aiconversation endpoint för att säkerställa korrekt AI-svar baserat på tidigare interaktioner.
 
+## Entra ID-struktur
+
+* **Syfte:** Säkerställa centraliserad och säker identitetshantering med autentisering och auktorisering via Entra ID, inklusive stöd för SSO, MFA och rollbaserad åtkomst till applikationens resurser.
+
+* **Tenant:** `företag.se`
+
+* **Roller (anpassade efter systemet):**
+
+  * `Admin`
+  * `CourseAdmin` (Kursansvarig)
+  * `Participant` (Deltagare)
+  * `External`
+
+* **Rollbeskrivningar:**
+
+  * **Admin:** Full åtkomst till systemet
+  * **CourseAdmin:** Hantera kurser, material och tester
+  * **Participant:** Delta i kurser och genomföra tester
+  * **External:** Begränsad åtkomst
+
+* **Övrigt:**
+
+  * App registrations för både frontend och backend i Entra ID för att hantera autentisering och åtkomst
+  * MFA (Multi-Factor Authentication) är obligatoriskt för alla användare
+  * Roller och behörigheter definieras i Entra ID och skickas som claims i token
+  * Tokens används för att identifiera användare och styra åtkomst till API:er
+  * Stöd för OAuth2 / OpenID Connect
+---
+
+## Exchange Online-konfiguration
+
+**Syfte:** Säkerställa tillförlitliga och skalbara e-postutskick genom asynkrona kö-baserade flöden med Azure Service Bus, samtidigt som säkerhet och spårbarhet upprätthålls.
+
+* **Systemkonton:**
+
+  * `no-reply@företag.se`
+  * `support@företag.se`
+
+* **Funktionalitet:**
+
+  * Automatiska e-postutskick vid:
+
+    * registrering
+    * avklarat test
+    * slutförd kurs
+
+* **Teknisk lösning:**
+
+  * Backend triggar e-post via SMTP eller API
+  * Rekommenderat: asynkrona utskick via Azure Service Bus-kö, för att undvika blockering av API och förbättra skalbarhet
+
+* **Säkerhet:**
+
+  * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
+  * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
+
 ### Infrastruktur & molnkomponenter
 
 * **Azure App Service** – Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, backup och integration med Managed Identity.
