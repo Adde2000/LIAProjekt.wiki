@@ -48,7 +48,7 @@ Eftersom vi använder:
 
 ---
 
-# 🧩 Nödvändiga tjänster (Azure-fokus, uppdaterad)
+# 🧩 Nödvändiga tjänster (Azure-fokus)
 
 ## 🖥 Azure App Service (hosting backend + frontend)
 
