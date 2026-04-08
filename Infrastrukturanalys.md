@@ -58,7 +58,7 @@ Eftersom vi använder:
 
 ---
 
-## 🗄 Azure SQL Database (databas)
+## 🗄 Azure SQL Database (relationsdatabas för applikationens data)
 
 * **Beskrivning:** Hanterad relationsdatabas för app-data. Backup, patchning och prestanda sköts av Azure.
 * **MVP-användning:** Basic
