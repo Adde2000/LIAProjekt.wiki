@@ -6,12 +6,6 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 
 # Azure vs AWS
 
-Absolut! Jag kan lägga till mer detaljerad information om styrkor och svagheter, exempel på användningsfall och varför man skulle välja respektive plattform. Här är en utökad version:
-
----
-
-# Azure vs AWS
-
 ## Azure
 
 **Styrkor:**
