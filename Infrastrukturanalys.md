@@ -180,13 +180,13 @@ Här är en konkret arkitektur:
 
 # 🚀 Rekommenderad MVP-setup
 
-* Hosting: App Service (S1)
+* Hosting: App Service
 * Databas: Azure SQL
 * SSO: Entra ID
 * Email: Exchange Online
 * AI: Azure OpenAI
 * Monitor: Azure Monitor
-* Nätverk/säkerhet: Virtual Network + DDoS (gratisnivå)
+* Nätverk & Säkerhet: Virtual Network + DDoS (gratisnivå)
 * CI/CD: Azure DevOps Pipelines
 * Samarbete: Teams + SharePoint
 
