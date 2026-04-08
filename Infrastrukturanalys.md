@@ -249,7 +249,10 @@ Eftersom vi använder:
 
 * Hosting: App Service
 * Databas: Azure SQL Database
-* SSO: Entra ID tillsammans med Managed Identity
+* SSO: Entra ID
+* Säker autentisering med: Managed Identity
+* Hantering av hemligheter och API-nycklar via: Azure Key Vault
+* API-exponering och säkerhet: Azure API Management
 * E-post: Exchange Online tillsammans med Azure Service Bus
 * AI: Azure OpenAI
 * Övervakning: Azure Monitor & Application Insights
