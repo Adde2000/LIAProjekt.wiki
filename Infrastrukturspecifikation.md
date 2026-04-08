@@ -336,7 +336,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Säker och effektiv databasaccess
   * Filhantering för upload och download
   * Integration med:
-
     * Microsoft Entra ID för autentisering och auktorisering
     * Exchange Online för e-posthantering
     * AI-tjänster för intelligent funktionalitet
