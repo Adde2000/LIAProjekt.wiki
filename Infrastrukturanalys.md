@@ -83,8 +83,17 @@ Här är en konkret arkitektur:
 
 ## 📧 E-post
 
-* Exchange Online
-  👉 Redan löst via 365-licens
+Absolut! Här är en uppdaterad version av sektionen **📧 E-post** med **Azure Service Bus** inkluderad:
+
+---
+
+## 📧 E-post
+
+* **Exchange Online**
+  👉 Redan löst via 365-licens.
+
+* **Azure Service Bus**
+  👉 Används för asynkrona e-postutskick och meddelandehantering. Applikationen skickar meddelanden till en kö, och Service Bus levererar dem till Exchange Online. Detta minskar risken för meddelanden att inte levereras och gör e-posthanteringen mer skalbar och robust.
 
 ---
 
