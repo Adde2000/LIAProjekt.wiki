@@ -186,7 +186,7 @@ Här är en konkret arkitektur:
 * E-post: Exchange Online
 * AI: Azure OpenAI
 * Övervakning: Azure Monitor & Application Insights
-* Nätverk & Säkerhet: Virtual Network + DDoS (gratisnivå)
+* Nätverk & Säkerhet: Virtual Network, WAF + DDoS (gratisnivå)
 * CI/CD: Azure DevOps Pipelines
 * Samarbete: Teams + SharePoint
 
