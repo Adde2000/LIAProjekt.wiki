@@ -90,7 +90,7 @@ Eftersom vi använder:
 
 ---
 
-## 📧 E-post och meddelandeflöden
+## 📧 E-post och meddelandeflöden (e-posthantering)
 
 * **Exchange Online**
 
