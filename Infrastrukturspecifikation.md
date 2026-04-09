@@ -518,7 +518,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-## 🤖 AI-integration
+## 🤖 Azure OpenAI
 
 * **Syfte:** Ge användarna interaktiva AI-funktioner och intelligenta svar via **Azure OpenAI**, samtidigt som säkerhet, kostnadskontroll och spårbarhet upprätthålls.
 
@@ -570,7 +570,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-## 🔄 CI/CD (Continuous Integration / Continuous Deployment)
+## 🔄 Azure DevOps Pipelines (CI/CD)
 
 * **Syfte:**
   Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för en snabb och säker leveransprocess.
