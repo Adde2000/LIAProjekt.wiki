@@ -293,33 +293,57 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   Övervaka loggar, köer, pipelines och incidenter. Traditionell serverdrift hanteras av Azure.
 ---
 
-## 🌐 API & kommunikation
+Ah, nu förstår jag! Du menar att meningen **“JSON som standardformat, Exponeras via Azure API Management och endast över HTTPS (TLS 1.2+)”** ska läggas in som en punkt under någon av sektionerna (t.ex. **Azure**), inte i Syfte. Då blir det logiskt placerat tillsammans med andra tekniska detaljer.
+
+Här är den tidigare fullständiga versionen med din mening infogad under **Azure**:
+
+---
+
+## 🌐 Azure API Management
 
 * **Syfte:**
-  Säker, standardiserad och kontrollerad kommunikation mellan klienter och backend via **Azure API Management**.
+  Säker, standardiserad och spårbar kommunikation mellan klienter och backend via **Azure API Management**, med stöd för versionering, throttling, analys och spårbarhet.
 
-* **API:**
-  Exponeras via **Azure API Management** och endast över **HTTPS (TLS 1.2+)**.
+* **Azure:**
 
-* **API-stöd:**
-
+  * Hosting och drift av API-gateway
+  * API exponeras via Azure API Management och endast över HTTPS (TLS 1.2+)
   * JSON som standardformat
-  * Versionshantering (t.ex. `/api/v1/course`)
+  * Rate limiting och throttling
+  * Versionshantering av API (t.ex. `/api/v1/course`)
+  * Analys och logging via **Application Insights** och **Azure Monitor**
 
-* **Säkerhetskrav:**
+* **Java:**
 
-  * OAuth2 / OpenID Connect via Entra ID
-  * Token-baserad autentisering
+  * Implementera API-endpoints enligt kontrakt
+  * Hantera request/response-logik
+  * Skicka `request-id` och `user-id` för spårbarhet
+  * Säkerställa kompatibilitet med versionering och throttling
+
+* **Säkerhet:**
+
+  * Token-baserad autentisering (OAuth2 / OpenID Connect via Entra ID)
+  * TLS 1.2+
+  * Least privilege-principen
+  * Skydd mot överbelastning via rate limiting och throttling
 
 * **Trafikhantering:**
 
-  * Rate limiting och throttling via API Management
+  * Rate limiting per API eller klient
+  * Throttling av samtidiga anrop
+  * Möjlighet till caching och optimerad routing
+  * Prioritering av kritiska endpoints
 
-* **Spårbarhet:**
+* **Spårbarhet & loggning:**
 
-  * Alla API-anrop ska inkludera:
+  * Alla API-anrop ska inkludera `request-id`
+  * Loggning och metrics samlas centralt i **Application Insights** för felsökning och kravverifiering
 
-    * `request-id` (för spårbarhet)
+* **Integration:**
+
+  * Frontend och externa klienter kommunicerar via API Management
+  * Backend-anrop går genom API Management för säkerhet och spårbarhet
+  * Loggar används för analys, felsökning och incidenthantering
 
 ---
 
