@@ -110,7 +110,7 @@ Eftersom vi använder:
 
 ---
 
-## 📧 Exchange Online & Azure Service Bus (e-posthantering och asynkrona meddelandeflöden)
+## 📧 E-posthantering och meddelandeflöden
 
 * **Exchange Online**
 
