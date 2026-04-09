@@ -42,6 +42,7 @@ Entra ID används för autentisering, HTTPS
 * Kursadministration: skapa och redigera kurser, avsnitt och material
 * Stöd för textbaserat material och inbäddade videofilmer
 * Test efter varje avsnitt – deltagaren måste klara testet före upplåsning av nästa avsnitt
+* Om test avbryts så ska svarade frågor sparas
 * Progressionsspårning per deltagare och kurs
 * E-postnotifieringar vid registrering, avklarat test och slutförd kurs
 
