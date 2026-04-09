@@ -213,6 +213,52 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
 
+## 🌐 Azure API Management
+
+* **Syfte:**
+  Säker, standardiserad och spårbar kommunikation mellan klienter och backend via **Azure API Management**, med stöd för versionering, throttling, analys och spårbarhet.
+
+* **Azure:**
+
+  * Hosting och drift av API-gateway
+  * API exponeras via Azure API Management och endast över HTTPS (TLS 1.2+)
+  * JSON som standardformat
+  * Rate limiting och throttling
+  * Versionshantering av API (t.ex. `/api/v1/course`)
+  * Analys och logging via **Application Insights** och **Azure Monitor**
+
+* **Java:**
+
+  * Implementera API-endpoints enligt kontrakt
+  * Hantera request/response-logik
+  * Skicka `request-id` och `user-id` för spårbarhet
+  * Säkerställa kompatibilitet med versionering och throttling
+
+* **Säkerhet:**
+
+  * Token-baserad autentisering (OAuth2 / OpenID Connect via Entra ID)
+  * TLS 1.2+
+  * Least privilege-principen
+  * Skydd mot överbelastning via rate limiting och throttling
+
+* **Trafikhantering:**
+
+  * Rate limiting per API eller klient
+  * Throttling av samtidiga anrop
+  * Möjlighet till caching och optimerad routing
+  * Prioritering av kritiska endpoints
+
+* **Spårbarhet & loggning:**
+
+  * Alla API-anrop ska inkludera `request-id`
+  * Loggning och metrics samlas centralt i **Application Insights** för felsökning och kravverifiering
+
+* **Integration:**
+
+  * Frontend och externa klienter kommunicerar via API Management
+  * Backend-anrop går genom API Management för säkerhet och spårbarhet
+  * Loggar används för analys, felsökning och incidenthantering
+
 ## 📨 Azure Service Bus
 
 * **Syfte:**
@@ -310,53 +356,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 * **MOV-teamets ansvar:**
   Övervaka loggar, köer, pipelines och incidenter. Traditionell serverdrift hanteras av Azure.
----
-
-## 🌐 Azure API Management
-
-* **Syfte:**
-  Säker, standardiserad och spårbar kommunikation mellan klienter och backend via **Azure API Management**, med stöd för versionering, throttling, analys och spårbarhet.
-
-* **Azure:**
-
-  * Hosting och drift av API-gateway
-  * API exponeras via Azure API Management och endast över HTTPS (TLS 1.2+)
-  * JSON som standardformat
-  * Rate limiting och throttling
-  * Versionshantering av API (t.ex. `/api/v1/course`)
-  * Analys och logging via **Application Insights** och **Azure Monitor**
-
-* **Java:**
-
-  * Implementera API-endpoints enligt kontrakt
-  * Hantera request/response-logik
-  * Skicka `request-id` och `user-id` för spårbarhet
-  * Säkerställa kompatibilitet med versionering och throttling
-
-* **Säkerhet:**
-
-  * Token-baserad autentisering (OAuth2 / OpenID Connect via Entra ID)
-  * TLS 1.2+
-  * Least privilege-principen
-  * Skydd mot överbelastning via rate limiting och throttling
-
-* **Trafikhantering:**
-
-  * Rate limiting per API eller klient
-  * Throttling av samtidiga anrop
-  * Möjlighet till caching och optimerad routing
-  * Prioritering av kritiska endpoints
-
-* **Spårbarhet & loggning:**
-
-  * Alla API-anrop ska inkludera `request-id`
-  * Loggning och metrics samlas centralt i **Application Insights** för felsökning och kravverifiering
-
-* **Integration:**
-
-  * Frontend och externa klienter kommunicerar via API Management
-  * Backend-anrop går genom API Management för säkerhet och spårbarhet
-  * Loggar används för analys, felsökning och incidenthantering
 
 ---
 
