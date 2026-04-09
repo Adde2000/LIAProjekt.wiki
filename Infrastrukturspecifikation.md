@@ -151,40 +151,35 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
 
-## 📨 Azure Service Bus
+## Managed Identity
 
 * **Syfte:**
-  Hantera asynkrona meddelandeflöden för att avlasta backend och möjliggöra skalbar och robust kommunikation (t.ex. e-postutskick och notifieringar, samt ifall ett mail inte lyckas att levereras påverkar det inte användarupplevelsen).
+  Möjliggöra säker autentisering mellan Azure-tjänster utan hantering av credentials.
 
 * **Azure:**
 
-  * Drift, patchning och hög tillgänglighet (SLA)
-  * Kö-baserad meddelandehantering
-  * Inbyggd retry och dead-letter queue
-  * Skalbar hantering av meddelandeflöden
+  * Automatisk identitet kopplad till resurser (t.ex. App Service)
+  * Hantering av autentisering mot andra Azure-tjänster
+  * Rotation av credentials hanteras automatiskt
   * Övervakning via Azure Monitor och Application Insights
 
 * **Java:**
 
-  * Skicka meddelanden till köer
-  * Konsumera och processa meddelanden
-  * Hantera fel, retries och idempotens
+  * Använda Managed Identity för åtkomst till Azure-resurser
+  * Ingen hantering av hemligheter i kod
+  * Implementera autentisering via Azure SDK
 
 * **Säkerhet:**
 
-  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
-  * Azure AD-autentisering (Entra ID)
-  * TLS 1.2+ för all kommunikation
-  * Least privilege för åtkomst till köer
+  * Ingen exponering av credentials
+  * Åtkomst styrs via Entra ID och RBAC
+  * Least privilege-principen
 
 * **Integration:**
 
-  * Används för e-postflöden via Exchange Online
-  * Integrerad med backend via Azure App Service
+  * Används för åtkomst till Azure SQL Database, Key Vault, Service Bus och Blob Storage
+  * Integrerad med Azure App Service
   * Loggning via Application Insights
-  * Säker åtkomst via Managed Identity
-
----
 
 ## Azure Key Vault
 
@@ -218,37 +213,38 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
 
----
-
-## Managed Identity
+## 📨 Azure Service Bus
 
 * **Syfte:**
-  Möjliggöra säker autentisering mellan Azure-tjänster utan hantering av credentials.
+  Hantera asynkrona meddelandeflöden för att avlasta backend och möjliggöra skalbar och robust kommunikation (t.ex. e-postutskick och notifieringar, samt ifall ett mail inte lyckas att levereras påverkar det inte användarupplevelsen).
 
 * **Azure:**
 
-  * Automatisk identitet kopplad till resurser (t.ex. App Service)
-  * Hantering av autentisering mot andra Azure-tjänster
-  * Rotation av credentials hanteras automatiskt
+  * Drift, patchning och hög tillgänglighet (SLA)
+  * Kö-baserad meddelandehantering
+  * Inbyggd retry och dead-letter queue
+  * Skalbar hantering av meddelandeflöden
   * Övervakning via Azure Monitor och Application Insights
 
 * **Java:**
 
-  * Använda Managed Identity för åtkomst till Azure-resurser
-  * Ingen hantering av hemligheter i kod
-  * Implementera autentisering via Azure SDK
+  * Skicka meddelanden till köer
+  * Konsumera och processa meddelanden
+  * Hantera fel, retries och idempotens
 
 * **Säkerhet:**
 
-  * Ingen exponering av credentials
-  * Åtkomst styrs via Entra ID och RBAC
-  * Least privilege-principen
+  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
+  * Azure AD-autentisering (Entra ID)
+  * TLS 1.2+ för all kommunikation
+  * Least privilege för åtkomst till köer
 
 * **Integration:**
 
-  * Används för åtkomst till Azure SQL Database, Key Vault, Service Bus och Blob Storage
-  * Integrerad med Azure App Service
+  * Används för e-postflöden via Exchange Online
+  * Integrerad med backend via Azure App Service
   * Loggning via Application Insights
+  * Säker åtkomst via Managed Identity
 
 ---
 
