@@ -293,12 +293,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   Övervaka loggar, köer, pipelines och incidenter. Traditionell serverdrift hanteras av Azure.
 ---
 
-Ah, nu förstår jag! Du menar att meningen **“JSON som standardformat, Exponeras via Azure API Management och endast över HTTPS (TLS 1.2+)”** ska läggas in som en punkt under någon av sektionerna (t.ex. **Azure**), inte i Syfte. Då blir det logiskt placerat tillsammans med andra tekniska detaljer.
-
-Här är den tidigare fullständiga versionen med din mening infogad under **Azure**:
-
----
-
 ## 🌐 Azure API Management
 
 * **Syfte:**
