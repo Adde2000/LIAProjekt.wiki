@@ -131,7 +131,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-## 🔐 Azure Key Vault
+## Azure Key Vault
 
 * **Syfte:**
 
@@ -165,7 +165,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-## 🆔 Managed Identity
+## Managed Identity
 
 * **Syfte:**
   Möjliggöra säker autentisering mellan Azure-tjänster utan hantering av credentials.
@@ -442,7 +442,7 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-## 🧱 Entra ID-struktur
+## Entra ID-struktur
 
 * **Syfte:** Säkerställa centraliserad och säker identitetshantering med autentisering och auktorisering via Entra ID, inklusive stöd för SSO, MFA och rollbaserad åtkomst till applikationens resurser.
 
