@@ -96,6 +96,29 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
+## 💾 Backup
+
+* **Syfte:**
+  Säkerställa att applikation och data kan återställas snabbt och säkert vid fel, dataförlust eller incidenter.
+
+* **Azure:**
+
+  * Databaser i **Azure SQL Database** skyddas via inbyggda säkerhetskopior
+  * **Azure App Service** och tillhörande filer säkerhetskopieras regelbundet via inbyggd backupfunktion
+  * Backupdata lagras krypterat i **Blob Storage** för redundans
+  * Säker och krypterad lagring av all backupdata och filer
+
+* **Java:**
+
+  * Transaktionshantering för att undvika inkonsistent data
+  * Säker dataskrivning och felhantering
+
+* **Återställning:**
+
+  * Restore ska kunna utföras snabbt vid behov
+  * Point-in-time restore för databasen
+  * Återställning av App Service via backup eller deployment pipeline
+
 ## 📨 Azure Service Bus
 
 * **Syfte:**
@@ -363,31 +386,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Videoinnehåll → lagras i Blob Storage (App Service kan hantera små mängder video initialt, CDN/Front Door behövs inte för MVP)
   * Tester → många samtidiga användare
 
-
----
-
-## 💾 Backup
-
-* **Syfte:**
-  Säkerställa att applikation och data kan återställas snabbt och säkert vid fel, dataförlust eller incidenter.
-
-* **Azure:**
-
-  * Databaser i **Azure SQL Database** skyddas via inbyggda säkerhetskopior
-  * **Azure App Service** och tillhörande filer säkerhetskopieras regelbundet via inbyggd backupfunktion
-  * Backupdata lagras krypterat i **Blob Storage** för redundans
-  * Säker och krypterad lagring av all backupdata och filer
-
-* **Java:**
-
-  * Transaktionshantering för att undvika inkonsistent data
-  * Säker dataskrivning och felhantering
-
-* **Återställning:**
-
-  * Restore ska kunna utföras snabbt vid behov
-  * Point-in-time restore för databasen
-  * Återställning av App Service via backup eller deployment pipeline
 
 ---
 
