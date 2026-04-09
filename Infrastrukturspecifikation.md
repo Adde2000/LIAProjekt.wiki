@@ -291,6 +291,34 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Backend-anrop går genom API Management för säkerhet och spårbarhet
   * Loggar används för analys, felsökning och incidenthantering
 
+## Entra ID-struktur
+
+* **Syfte:** Säkerställa centraliserad och säker identitetshantering med autentisering och auktorisering via Entra ID, inklusive stöd för SSO, MFA och rollbaserad åtkomst till applikationens resurser.
+
+* **Tenant:** `företag.se`
+
+* **Roller (anpassade efter systemet):**
+
+  * `Admin`
+  * `CourseAdmin` (Kursansvarig)
+  * `Participant` (Deltagare)
+  * `External`
+
+* **Rollbeskrivningar:**
+
+  * **Admin:** Full åtkomst till systemet
+  * **CourseAdmin:** Hantera kurser, material och tester
+  * **Participant:** Delta i kurser och genomföra tester
+  * **External:** Begränsad åtkomst
+
+* **Övrigt:**
+
+  * App registrations för både frontend och backend i Entra ID för att hantera autentisering och åtkomst
+  * MFA (Multi-Factor Authentication) är obligatoriskt för alla användare
+  * Roller och behörigheter definieras i Entra ID och skickas som claims i token
+  * Tokens används för att identifiera användare och styra åtkomst till API:er
+  * Stöd för OAuth2 / OpenID Connect
+
 ## 📨 Azure Service Bus
 
 * **Syfte:**
@@ -450,36 +478,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Felsökning och incidentanalys
   * Verifiering av krav (krav → API → utfall)
   * Testning och uppföljning av systembeteende
-
----
-
-## Entra ID-struktur
-
-* **Syfte:** Säkerställa centraliserad och säker identitetshantering med autentisering och auktorisering via Entra ID, inklusive stöd för SSO, MFA och rollbaserad åtkomst till applikationens resurser.
-
-* **Tenant:** `företag.se`
-
-* **Roller (anpassade efter systemet):**
-
-  * `Admin`
-  * `CourseAdmin` (Kursansvarig)
-  * `Participant` (Deltagare)
-  * `External`
-
-* **Rollbeskrivningar:**
-
-  * **Admin:** Full åtkomst till systemet
-  * **CourseAdmin:** Hantera kurser, material och tester
-  * **Participant:** Delta i kurser och genomföra tester
-  * **External:** Begränsad åtkomst
-
-* **Övrigt:**
-
-  * App registrations för både frontend och backend i Entra ID för att hantera autentisering och åtkomst
-  * MFA (Multi-Factor Authentication) är obligatoriskt för alla användare
-  * Roller och behörigheter definieras i Entra ID och skickas som claims i token
-  * Tokens används för att identifiera användare och styra åtkomst till API:er
-  * Stöd för OAuth2 / OpenID Connect
 ---
 
 ## 📧 Exchange Online-konfiguration
