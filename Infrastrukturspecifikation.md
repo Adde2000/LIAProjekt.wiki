@@ -151,6 +151,38 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
 
+## 🛡 Säkerhet
+
+* **Syfte:**
+  Skydda system, data och användare genom stark autentisering, säker kommunikation och skydd mot attacker.
+
+* **Azure:**
+
+  * SSO och MFA via **Entra ID** (obligatoriskt)
+  * Conditional Access för betrodda regioner och blockering av riskinloggningar
+  * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints
+  * Hemligheter (API-nycklar) lagras säkert i **Azure Key Vault**
+  * **Managed Identity** används för säker autentisering mot Azure-tjänster (Service Bus, SQL Database, Key Vault, Blob Storage) utan hårdkodade credentials
+  * Loggning och övervakning via **Azure Monitor & Application Insights**
+
+* **Java:**
+
+  * OAuth2 / OpenID Connect och token-baserad autentisering (Bearer)
+  * Token-validering och auktorisering via roller/claims
+  * Inputvalidering och säker kod (skydd mot injektionsattacker)
+  * Rate limiting och throttling för att skydda mot överbelastning
+
+* **Säkerhetskrav:**
+
+  * All kommunikation ska ske via HTTPS (TLS 1.2+)
+  * API:er ska vara skyddade via OAuth2 / OpenID Connect
+  * Rate limiting och throttling ska vara konfigurerat för att skydda mot överbelastning
+  * Alla API-anrop ska inkludera:
+
+    * `request-id`
+    * `user-id`
+  * Åtkomst styrs enligt principen “least privilege”
+
 ## Managed Identity
 
 * **Syfte:**
@@ -383,38 +415,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 
 ---
-
-## 🛡 Säkerhet
-
-* **Syfte:**
-  Skydda system, data och användare genom stark autentisering, säker kommunikation och skydd mot attacker.
-
-* **Azure:**
-
-  * SSO och MFA via **Entra ID** (obligatoriskt)
-  * Conditional Access för betrodda regioner och blockering av riskinloggningar
-  * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints
-  * Hemligheter (API-nycklar) lagras säkert i **Azure Key Vault**
-  * **Managed Identity** används för säker autentisering mot Azure-tjänster (Service Bus, SQL Database, Key Vault, Blob Storage) utan hårdkodade credentials
-  * Loggning och övervakning via **Azure Monitor & Application Insights**
-
-* **Java:**
-
-  * OAuth2 / OpenID Connect och token-baserad autentisering (Bearer)
-  * Token-validering och auktorisering via roller/claims
-  * Inputvalidering och säker kod (skydd mot injektionsattacker)
-  * Rate limiting och throttling för att skydda mot överbelastning
-
-* **Säkerhetskrav:**
-
-  * All kommunikation ska ske via HTTPS (TLS 1.2+)
-  * API:er ska vara skyddade via OAuth2 / OpenID Connect
-  * Rate limiting och throttling ska vara konfigurerat för att skydda mot överbelastning
-  * Alla API-anrop ska inkludera:
-
-    * `request-id`
-    * `user-id`
-  * Åtkomst styrs enligt principen “least privilege”
 
 ## 🔍 Spårbarhet & loggning
 
