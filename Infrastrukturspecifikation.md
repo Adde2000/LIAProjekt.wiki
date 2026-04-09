@@ -183,6 +183,37 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
     * `user-id`
   * Åtkomst styrs enligt principen “least privilege”
 
+## Backend & integrationer
+
+* **Syfte:**
+  Tillhandahålla stabil backend-logik samt säkra och skalbara integrationer med externa och interna tjänster.
+
+* **Azure:**
+
+  * Databashantering via Azure SQL Database
+  * Fillagring och mediahantering via Azure Blob Storage
+  * Hosting av backend via Azure App Service
+  * API-exponering och hantering via Azure API Management
+
+* **Java:**
+
+  * Implementation av API-logik och affärsregler
+  * Säker och effektiv databasaccess
+  * Filhantering för upload och download
+
+  * Integration med:
+
+    * Microsoft Entra ID för autentisering och auktorisering
+    * Exchange Online för e-posthantering
+    * AI-tjänster för intelligent funktionalitet
+
+* **Integrationer & flöden:**
+
+  * Säker kommunikation mellan tjänster via API:er
+  * Autentisering och behörighetskontroll via Entra ID
+  * Datautbyte med externa system och tjänster
+  * Skalbar arkitektur för att möjliggöra framtida integrationer
+
 ## Managed Identity
 
 * **Syfte:**
@@ -397,37 +428,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Prompt-hantering, AI-konversationer och persona-konfigurationer via administrationspanelen
   * Kontextuell koppling till kursinnehåll
   * Stateful chat-logik via `/aiconversation`-endpoint för att säkerställa korrekt AI-svar baserat på tidigare interaktioner
-
-## Backend & integrationer
-
-* **Syfte:**
-  Tillhandahålla stabil backend-logik samt säkra och skalbara integrationer med externa och interna tjänster.
-
-* **Azure:**
-
-  * Databashantering via Azure SQL Database
-  * Fillagring och mediahantering via Azure Blob Storage
-  * Hosting av backend via Azure App Service
-  * API-exponering och hantering via Azure API Management
-
-* **Java:**
-
-  * Implementation av API-logik och affärsregler
-  * Säker och effektiv databasaccess
-  * Filhantering för upload och download
-
-  * Integration med:
-
-    * Microsoft Entra ID för autentisering och auktorisering
-    * Exchange Online för e-posthantering
-    * AI-tjänster för intelligent funktionalitet
-
-* **Integrationer & flöden:**
-
-  * Säker kommunikation mellan tjänster via API:er
-  * Autentisering och behörighetskontroll via Entra ID
-  * Datautbyte med externa system och tjänster
-  * Skalbar arkitektur för att möjliggöra framtida integrationer
 
 ---
 
