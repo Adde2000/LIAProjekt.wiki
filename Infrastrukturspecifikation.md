@@ -119,6 +119,38 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Point-in-time restore för databasen
   * Återställning av App Service via backup eller deployment pipeline
 
+## 📦 Azure Blob Storage
+
+* **Syfte:**
+  Lagra och hantera filer och media (t.ex. dokument, bilder och video) på ett skalbart och kostnadseffektivt sätt.
+
+* **Azure:**
+
+  * Skalbar lagring av ostrukturerad data
+  * Hög tillgänglighet och redundans
+  * Kryptering av data i vila och under transport
+  * Övervakning via Azure Monitor och Application Insights
+
+* **Java:**
+
+  * Hantera uppladdning och nedladdning av filer
+  * Generera säkra åtkomstlänkar (t.ex. SAS tokens)
+  * Hantera metadata kopplat till filer
+
+* **Säkerhet:**
+
+  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
+  * Azure AD-autentisering (Entra ID)
+  * TLS 1.2+ för all kommunikation
+  * Begränsad åtkomst via roller och policies
+
+* **Integration:**
+
+  * Används av backend via Azure App Service
+  * Lagring av video och filer kopplade till kurser
+  * Loggning via Application Insights
+  * Säker åtkomst via Managed Identity
+
 ## 📨 Azure Service Bus
 
 * **Syfte:**
@@ -251,38 +283,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Används för felsökning, övervakning och incidenthantering
 
 ---
-
-## 📦 Azure Blob Storage
-
-* **Syfte:**
-  Lagra och hantera filer och media (t.ex. dokument, bilder och video) på ett skalbart och kostnadseffektivt sätt.
-
-* **Azure:**
-
-  * Skalbar lagring av ostrukturerad data
-  * Hög tillgänglighet och redundans
-  * Kryptering av data i vila och under transport
-  * Övervakning via Azure Monitor och Application Insights
-
-* **Java:**
-
-  * Hantera uppladdning och nedladdning av filer
-  * Generera säkra åtkomstlänkar (t.ex. SAS tokens)
-  * Hantera metadata kopplat till filer
-
-* **Säkerhet:**
-
-  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
-  * Azure AD-autentisering (Entra ID)
-  * TLS 1.2+ för all kommunikation
-  * Begränsad åtkomst via roller och policies
-
-* **Integration:**
-
-  * Används av backend via Azure App Service
-  * Lagring av video och filer kopplade till kurser
-  * Loggning via Application Insights
-  * Säker åtkomst via Managed Identity
 
 ## 📊 SLA & tillgänglighet
 
