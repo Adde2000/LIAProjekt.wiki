@@ -110,7 +110,7 @@ Eftersom vi använder:
 
 ---
 
-## 📧 E-posthantering och meddelandeflöden
+## 📧 E-posthantering och meddelandehantering
 
 * **Exchange Online**
 
