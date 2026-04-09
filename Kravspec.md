@@ -105,7 +105,6 @@ Systemet ska möjliggöra att roller kan ändras och administreras via systemets
 * /course/section/test
 * /aicharacters
 * /aiconversation - stateful API för chattbot
-* /login - ??? kommer man via redirect direkt till entra id login eller ska man ha access utan auth för att kunna logga in här?
 
 ### Infrastrukturkrav
 
