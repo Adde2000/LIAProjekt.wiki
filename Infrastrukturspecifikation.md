@@ -319,6 +319,33 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Tokens används för att identifiera användare och styra åtkomst till API:er
   * Stöd för OAuth2 / OpenID Connect
 
+## 📧 Exchange Online-konfiguration
+
+**Syfte:** Säkerställa tillförlitliga och skalbara e-postutskick genom asynkrona kö-baserade flöden med Azure Service Bus, samtidigt som säkerhet och spårbarhet upprätthålls.
+
+* **Systemkonton:**
+
+  * `no-reply@företag.se`
+  * `support@företag.se`
+
+* **Funktionalitet:**
+
+  * Automatiska e-postutskick vid:
+
+    * registrering
+    * avklarat test
+    * slutförd kurs
+
+* **Teknisk lösning:**
+
+  * Backend triggar e-post via SMTP eller API
+  * Backend skickar e-postjobb till Azure Service Bus
+
+* **Säkerhet:**
+
+  * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
+  * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
+
 ## 📨 Azure Service Bus
 
 * **Syfte:**
@@ -351,6 +378,86 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Integrerad med backend via Azure App Service
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
+
+## 🤖 Azure OpenAI
+
+* **Syfte:** Ge användarna interaktiva AI-funktioner och intelligenta svar via **Azure OpenAI**, samtidigt som säkerhet, kostnadskontroll och spårbarhet upprätthålls.
+
+* **Infrastruktur & Azure:**
+
+  * AI-tjänster hanteras via **Azure OpenAI**
+  * API-nycklar lagras säkert i **Azure Key Vault**
+  * API:er ska vara stateful för att komma ihåg historik mellan anrop
+  * Loggning av AI-anrop utan att lagra känslig användardata
+  * Rate limiting för att kontrollera kostnader
+  * Möjlighet att i framtiden lägga till text-to-speech / speech-to-text
+
+* **Java-ansvar:**
+
+  * Prompt-hantering, AI-konversationer och persona-konfigurationer via administrationspanelen
+  * Kontextuell koppling till kursinnehåll
+  * Stateful chat-logik via `/aiconversation`-endpoint för att säkerställa korrekt AI-svar baserat på tidigare interaktioner
+
+## Backend & integrationer
+
+* **Syfte:**
+  Tillhandahålla stabil backend-logik samt säkra och skalbara integrationer med externa och interna tjänster.
+
+* **Azure:**
+
+  * Databashantering via Azure SQL Database
+  * Fillagring och mediahantering via Azure Blob Storage
+  * Hosting av backend via Azure App Service
+  * API-exponering och hantering via Azure API Management
+
+* **Java:**
+
+  * Implementation av API-logik och affärsregler
+  * Säker och effektiv databasaccess
+  * Filhantering för upload och download
+
+  * Integration med:
+
+    * Microsoft Entra ID för autentisering och auktorisering
+    * Exchange Online för e-posthantering
+    * AI-tjänster för intelligent funktionalitet
+
+* **Integrationer & flöden:**
+
+  * Säker kommunikation mellan tjänster via API:er
+  * Autentisering och behörighetskontroll via Entra ID
+  * Datautbyte med externa system och tjänster
+  * Skalbar arkitektur för att möjliggöra framtida integrationer
+
+---
+
+## 🔄 Azure DevOps Pipelines (CI/CD)
+
+* **Syfte:**
+  Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för en snabb och säker leveransprocess.
+
+* **Plattform:**
+
+  * CI/CD-pipelines via Azure DevOps Pipelines
+
+* **Azure:**
+
+  * Tillhandahåller pipelines, miljöer och deployments
+  * Deployment-mål inkluderar Azure App Service, Azure SQL Database och Azure Blob Storage
+  * Säker hantering av hemligheter via Azure Key Vault
+
+* **Java:**
+
+  * Strukturera projekt för modulär bygg och test
+  * Implementera automatiska tester (enhetstester och integrationstester)
+  * Säkerställa att kod som pushas till repository är redo för deployment utan manuella steg
+
+* **Process & flöde:**
+
+  * Automatisk build och test vid varje kodändring
+  * Kontinuerlig integration för att tidigt upptäcka fel
+  * Kontinuerlig deployment till test- och produktionsmiljöer
+  * Tydlig koppling mellan kodändringar och driftsatt version
 
 ---
 
@@ -478,127 +585,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
   * Felsökning och incidentanalys
   * Verifiering av krav (krav → API → utfall)
   * Testning och uppföljning av systembeteende
----
-
-## 📧 Exchange Online-konfiguration
-
-**Syfte:** Säkerställa tillförlitliga och skalbara e-postutskick genom asynkrona kö-baserade flöden med Azure Service Bus, samtidigt som säkerhet och spårbarhet upprätthålls.
-
-* **Systemkonton:**
-
-  * `no-reply@företag.se`
-  * `support@företag.se`
-
-* **Funktionalitet:**
-
-  * Automatiska e-postutskick vid:
-
-    * registrering
-    * avklarat test
-    * slutförd kurs
-
-* **Teknisk lösning:**
-
-  * Backend triggar e-post via SMTP eller API
-  * Backend skickar e-postjobb till Azure Service Bus
-
-* **Säkerhet:**
-
-  * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
-  * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
-
----
-
-## 🤖 Azure OpenAI
-
-* **Syfte:** Ge användarna interaktiva AI-funktioner och intelligenta svar via **Azure OpenAI**, samtidigt som säkerhet, kostnadskontroll och spårbarhet upprätthålls.
-
-* **Infrastruktur & Azure:**
-
-  * AI-tjänster hanteras via **Azure OpenAI**
-  * API-nycklar lagras säkert i **Azure Key Vault**
-  * API:er ska vara stateful för att komma ihåg historik mellan anrop
-  * Loggning av AI-anrop utan att lagra känslig användardata
-  * Rate limiting för att kontrollera kostnader
-  * Möjlighet att i framtiden lägga till text-to-speech / speech-to-text
-
-* **Java-ansvar:**
-
-  * Prompt-hantering, AI-konversationer och persona-konfigurationer via administrationspanelen
-  * Kontextuell koppling till kursinnehåll
-  * Stateful chat-logik via `/aiconversation`-endpoint för att säkerställa korrekt AI-svar baserat på tidigare interaktioner
-
-## Backend & integrationer
-
-* **Syfte:**
-  Tillhandahålla stabil backend-logik samt säkra och skalbara integrationer med externa och interna tjänster.
-
-* **Azure:**
-
-  * Databashantering via Azure SQL Database
-  * Fillagring och mediahantering via Azure Blob Storage
-  * Hosting av backend via Azure App Service
-  * API-exponering och hantering via Azure API Management
-
-* **Java:**
-
-  * Implementation av API-logik och affärsregler
-  * Säker och effektiv databasaccess
-  * Filhantering för upload och download
-
-  * Integration med:
-
-    * Microsoft Entra ID för autentisering och auktorisering
-    * Exchange Online för e-posthantering
-    * AI-tjänster för intelligent funktionalitet
-
-* **Integrationer & flöden:**
-
-  * Säker kommunikation mellan tjänster via API:er
-  * Autentisering och behörighetskontroll via Entra ID
-  * Datautbyte med externa system och tjänster
-  * Skalbar arkitektur för att möjliggöra framtida integrationer
-
----
-
-## 🔄 Azure DevOps Pipelines (CI/CD)
-
-* **Syfte:**
-  Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för en snabb och säker leveransprocess.
-
-* **Plattform:**
-
-  * CI/CD-pipelines via Azure DevOps Pipelines
-
-* **Azure:**
-
-  * Tillhandahåller pipelines, miljöer och deployments
-  * Deployment-mål inkluderar Azure App Service, Azure SQL Database och Azure Blob Storage
-  * Säker hantering av hemligheter via Azure Key Vault
-
-* **Java:**
-
-  * Strukturera projekt för modulär bygg och test
-  * Implementera automatiska tester (enhetstester och integrationstester)
-  * Säkerställa att kod som pushas till repository är redo för deployment utan manuella steg
-
-* **Process & flöde:**
-
-  * Automatisk build och test vid varje kodändring
-  * Kontinuerlig integration för att tidigt upptäcka fel
-  * Kontinuerlig deployment till test- och produktionsmiljöer
-  * Tydlig koppling mellan kodändringar och driftsatt version
-
----
-
-Ja! Just nu är “Beroenden till Javagruppen” tydligt fokuserade på tjänster och funktioner, men några tillägg kan göra det ännu mer komplett utan att ändra strukturen. Jag föreslår att lägga till:
-
-1. **CI/CD** – Java är beroende av pipelines för deployment och test.
-2. **Loggning och övervakning** – Java behöver Azure Monitor/Application Insights för analys av loggar och prestanda.
-3. **Säkerhet / hemligheter** – Java behöver Key Vault och Managed Identity för korrekt hantering.
-4. **Skalning och belastning** – Java behöver autoskalning och rate-limiting via Azure-tjänster.
-
-Det skulle kunna formuleras så här i samma stil:
 
 ---
 
