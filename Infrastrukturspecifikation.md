@@ -600,7 +600,18 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
-## 🔗 Beroenden till Javagruppen
+Ja! Just nu är “Beroenden till Javagruppen” tydligt fokuserade på tjänster och funktioner, men några tillägg kan göra det ännu mer komplett utan att ändra strukturen. Jag föreslår att lägga till:
+
+1. **CI/CD** – Java är beroende av pipelines för deployment och test.
+2. **Loggning och övervakning** – Java behöver Azure Monitor/Application Insights för analys av loggar och prestanda.
+3. **Säkerhet / hemligheter** – Java behöver Key Vault och Managed Identity för korrekt hantering.
+4. **Skalning och belastning** – Java behöver autoskalning och rate-limiting via Azure-tjänster.
+
+Det skulle kunna formuleras så här i samma stil:
+
+---
+
+### Beroenden till Javagruppen
 
 ### Autentisering
 
@@ -636,6 +647,21 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 * Azure tillhandahåller Exchange Online
 * Java triggar utskick baserat på händelser
+
+### CI/CD & deployment
+
+* Azure tillhandahåller pipelines, miljöer och säker hantering av hemligheter
+* Java bygger, testar och deployar kod via pipelines
+
+### Säkerhet & hemligheter
+
+* Azure hanterar Key Vault och Managed Identity
+* Java använder dessa för säker åtkomst till resurser
+
+### Skalning & belastning
+
+* Azure hanterar autoskalning och rate-limiting
+* Java implementerar stateful logik och hanterar samtidiga användare
 
 ---
 
