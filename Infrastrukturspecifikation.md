@@ -62,6 +62,272 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 
 ---
 
+Här är din **fullständiga text** med alla tillagda tjänster (**Azure SQL Database, Service Bus, Key Vault, Managed Identity, Monitor & App Insights, Blob Storage**) inkluderade. All övrig text är oförändrad:
+
+---
+
+# Infrastrukturspecifikaktion
+
+## 🧩 Plattform
+
+* **Azure:** Microsoft Azure (hosting, databas, nätverk)
+* **Azure App Service:** Hosting av backend-API och frontend, autoskalning, TLS/HTTPS, routing, backup av applikationskod
+* **Azure:** Azure SQL Database (relationsdatabas för applikationens data)
+* **Azure:** Microsoft Entra ID (SSO och identitetshantering)
+* **Azure:** Exchange Online (e-posthantering)
+* **Azure:** Azure Service Bus (asynkrona köer för e-post och andra meddelandeflöden)
+* **Azure:** Azure API Management (API-exponering och säkerhet)
+* **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
+* **Azure:** Managed Identity (säker autentisering mellan tjänster utan hårdkodade credentials)
+* **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
+* **Azure:** Blob Storage (filer och video)
+* **Azure:** Azure OpenAI (AI-integration för chat, personas och intelligenta funktioner)
+* **Azure:** CI/CD via Azure DevOps eller GitHub Actions (bygg, test och deployment)
+* **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
+
+---
+
+### 🖥 Azure App Service
+
+* **Syfte:** Hosting av backend-API och frontend som tillhandahåller användargränssnittet (kurser, tester, AI-interaktion)
+  App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker åtkomst via Managed Identity mot Azure SQL Database och Key Vault.
+
+* **Ansvarsområden:**
+
+  * **Azure:**
+
+    * Drift och patchning av OS
+    * Autoskalning baserat på belastning
+    * Inbyggd backup och återställning av app-kod
+    * Hantering av TLS/HTTPS och routing
+
+  * **Java:**
+
+    * Implementera API-logik och endpoints
+    * Hantera stateful sessioner och applikationslogik
+    * Optimera resursanvändning för prestanda och kostnad
+
+* **Säkerhet:**
+
+  * Managed Identity för säker åtkomst mot Azure SQL Database och Azure Key Vault
+  * TLS 1.2+
+  * API-autentisering via Entra ID / OAuth2
+  * Loggning av `request-id` och `user-id`
+
+* **Skalning & belastning:**
+
+  * Horisontell skalning med flera instanser vid hög trafik
+  * Kan hantera initial MVP-trafik och små videofiler utan CDN
+  * Front Door/CDN kan läggas till senare vid behov
+
+* **Integrationer:**
+
+  * Kopplad till Azure SQL Database
+  * Integrerad med Application Insights och Azure Monitor
+  * Använder Blob Storage för filer och video
+  * Integreras med AI-tjänster via Azure OpenAI
+
+---
+
+## 🗄 Azure SQL Database
+
+* **Syfte:**
+  Tillhandahålla en skalbar, säker och högtillgänglig relationsdatabas för lagring av applikationens data (kurser, användare, testresultat, AI-interaktioner m.m.).
+
+* **Azure:**
+
+  * Drift, patchning och hög tillgänglighet (SLA)
+  * Automatisk backup och point-in-time restore
+  * Kryptering av data i vila och under transport
+  * Skalning av prestanda vid behov
+  * Övervakning via Azure Monitor och Application Insights
+
+* **Java:**
+
+  * Databasaccess (queries och transaktioner)
+  * Datamodell och struktur
+  * Optimering av prestanda
+
+* **Säkerhet:**
+
+  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
+  * Azure AD-autentisering (Entra ID)
+  * TLS 1.2+ för all kommunikation
+  * Least privilege för databasanvändare
+
+* **Integration:**
+
+  * Används av backend via Azure App Service
+  * Loggning via Application Insights
+  * Säker åtkomst via Managed Identity
+
+---
+
+## 📨 Azure Service Bus
+
+* **Syfte:**
+  Hantera asynkrona meddelandeflöden för att avlasta backend och möjliggöra skalbar och robust kommunikation (t.ex. e-postutskick och notifieringar).
+
+* **Azure:**
+
+  * Drift, patchning och hög tillgänglighet (SLA)
+  * Kö- och topic-baserad meddelandehantering
+  * Inbyggd retry och dead-letter queue
+  * Skalbar hantering av meddelandeflöden
+  * Övervakning via Azure Monitor och Application Insights
+
+* **Java:**
+
+  * Skicka meddelanden till köer/topics
+  * Konsumera och processa meddelanden
+  * Hantera fel, retries och idempotens
+
+* **Säkerhet:**
+
+  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
+  * Azure AD-autentisering (Entra ID)
+  * TLS 1.2+ för all kommunikation
+  * Least privilege för åtkomst till köer
+
+* **Integration:**
+
+  * Används för e-postflöden via Exchange Online
+  * Integrerad med backend via Azure App Service
+  * Loggning via Application Insights
+  * Säker åtkomst via Managed Identity
+
+---
+
+## 🔐 Azure Key Vault
+
+* **Syfte:**
+  Säker lagring och hantering av hemligheter såsom API-nycklar, certifikat och anslutningssträngar.
+
+* **Azure:**
+
+  * Säker lagring av secrets och certifikat
+  * Kryptering och åtkomstkontroll
+  * Versionshantering av hemligheter
+  * Övervakning via Azure Monitor och Application Insights
+
+* **Java:**
+
+  * Hämta hemligheter vid behov (runtime)
+  * Ingen lagring av credentials i kod eller konfiguration
+  * Hantera fallback och fel vid åtkomst
+
+* **Säkerhet:**
+
+  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
+  * Azure AD-autentisering (Entra ID)
+  * Least privilege för åtkomst till secrets
+
+* **Integration:**
+
+  * Används av backend via Azure App Service
+  * Integrerad med alla tjänster som kräver hemligheter (t.ex. SQL Database, Service Bus, OpenAI)
+  * Loggning via Application Insights
+  * Säker åtkomst via Managed Identity
+
+---
+
+## 🆔 Managed Identity
+
+* **Syfte:**
+  Möjliggöra säker autentisering mellan Azure-tjänster utan hantering av credentials.
+
+* **Azure:**
+
+  * Automatisk identitet kopplad till resurser (t.ex. App Service)
+  * Hantering av autentisering mot andra Azure-tjänster
+  * Rotation av credentials hanteras automatiskt
+  * Övervakning via Azure Monitor och Application Insights
+
+* **Java:**
+
+  * Använda Managed Identity för åtkomst till Azure-resurser
+  * Ingen hantering av hemligheter i kod
+  * Implementera autentisering via Azure SDK
+
+* **Säkerhet:**
+
+  * Ingen exponering av credentials
+  * Åtkomst styrs via Entra ID och RBAC
+  * Least privilege-principen
+
+* **Integration:**
+
+  * Används för åtkomst till Azure SQL Database, Key Vault, Service Bus och Blob Storage
+  * Integrerad med Azure App Service
+  * Loggning via Application Insights
+
+---
+
+## 📊 Azure Monitor & Application Insights
+
+* **Syfte:**
+  Möjliggöra centraliserad loggning, övervakning och analys av applikationens hälsa, prestanda och användning.
+
+* **Azure:**
+
+  * Insamling av metrics och loggar (applikation, infrastruktur)
+  * Realtidsövervakning och dashboards
+  * Larm och notifieringar vid incidenter
+  * Distribuerad tracing och prestandaanalys
+
+* **Java:**
+
+  * Skicka loggar, metrics och traces (t.ex. request-id, user-id)
+  * Instrumentera applikationen för prestanda och felspårning
+  * Logga API-anrop, fel och användarhändelser
+
+* **Säkerhet:**
+
+  * Åtkomst via Entra ID och RBAC
+  * Ingen loggning av känslig data
+  * Säker hantering av loggdata
+
+* **Integration:**
+
+  * Integrerad med Azure App Service, SQL Database, Service Bus och övriga tjänster
+  * Central loggning via Application Insights
+  * Används för felsökning, övervakning och incidenthantering
+
+---
+
+## 📦 Azure Blob Storage
+
+* **Syfte:**
+  Lagra och hantera filer och media (t.ex. dokument, bilder och video) på ett skalbart och kostnadseffektivt sätt.
+
+* **Azure:**
+
+  * Skalbar lagring av ostrukturerad data
+  * Hög tillgänglighet och redundans (LRS/GRS)
+  * Kryptering av data i vila och under transport
+  * Lifecycle management för kostnadsoptimering
+  * Övervakning via Azure Monitor och Application Insights
+
+* **Java:**
+
+  * Hantera uppladdning och nedladdning av filer
+  * Generera säkra åtkomstlänkar (t.ex. SAS tokens)
+  * Hantera metadata kopplat till filer
+
+* **Säkerhet:**
+
+  * Åtkomst via Managed Identity (ingen hårdkodad credentials)
+  * Azure AD-autentisering (Entra ID)
+  * TLS 1.2+ för all kommunikation
+  * Begränsad åtkomst via roller och policies
+
+* **Integration:**
+
+  * Används av backend via Azure App Service
+  * Lagring av video och filer kopplade till kurser
+  * Loggning via Application Insights
+  * Säker åtkomst via Managed Identity
+
 ## 📊 SLA & tillgänglighet
 
 * **Syfte:** Säkerställa hög tillgänglighet och stabil drift av applikationen via **Azure App Service** och **Azure SQL Database**, med snabba API-svar och robust felhantering.
