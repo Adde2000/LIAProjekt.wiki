@@ -216,7 +216,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 ## Azure Key Vault
 
 * **Syfte:**
-
    Säker lagring och hantering av hemligheter såsom API-nycklar och certifikat, inklusive anslutningssträngar, autentiseringsuppgifter och andra känsliga konfigurationsvärden.
 
 * **Azure:**
