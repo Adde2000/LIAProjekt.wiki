@@ -99,19 +99,19 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 ## 📨 Azure Service Bus
 
 * **Syfte:**
-  Hantera asynkrona meddelandeflöden för att avlasta backend och möjliggöra skalbar och robust kommunikation (t.ex. e-postutskick och notifieringar).
+  Hantera asynkrona meddelandeflöden för att avlasta backend och möjliggöra skalbar och robust kommunikation (t.ex. e-postutskick och notifieringar, samt ifall ett mail inte lyckas att levereras påverkar det inte användarupplevelsen).
 
 * **Azure:**
 
   * Drift, patchning och hög tillgänglighet (SLA)
-  * Kö- och topic-baserad meddelandehantering
+  * Kö-baserad meddelandehantering
   * Inbyggd retry och dead-letter queue
   * Skalbar hantering av meddelandeflöden
   * Övervakning via Azure Monitor och Application Insights
 
 * **Java:**
 
-  * Skicka meddelanden till köer/topics
+  * Skicka meddelanden till köer
   * Konsumera och processa meddelanden
   * Hantera fel, retries och idempotens
 
@@ -134,11 +134,12 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 ## 🔐 Azure Key Vault
 
 * **Syfte:**
-  Säker lagring och hantering av hemligheter såsom API-nycklar, certifikat och anslutningssträngar.
+
+   Säker lagring och hantering av hemligheter såsom API-nycklar och certifikat, inklusive anslutningssträngar, autentiseringsuppgifter och andra känsliga konfigurationsvärden.
 
 * **Azure:**
 
-  * Säker lagring av secrets och certifikat
+  * Säker lagring av hemligheter, certifikat och API-nycklar
   * Kryptering och åtkomstkontroll
   * Versionshantering av hemligheter
   * Övervakning via Azure Monitor och Application Insights
@@ -236,9 +237,8 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 * **Azure:**
 
   * Skalbar lagring av ostrukturerad data
-  * Hög tillgänglighet och redundans (LRS/GRS)
+  * Hög tillgänglighet och redundans
   * Kryptering av data i vila och under transport
-  * Lifecycle management för kostnadsoptimering
   * Övervakning via Azure Monitor och Application Insights
 
 * **Java:**
