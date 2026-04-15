@@ -6,10 +6,10 @@
 
 ## 1. Översikt
 
-| Segment         | Innehåll                                           | Roll                           |
-| --------------- | -------------------------------------------------- | ------------------------------ |
-| Publikt segment | App Service                                        | Tar emot trafik från användare |
-| Privat segment  | SQL Database, Blob Storage, Key Vault, Service Bus | Skyddade backend-resurser      |
+| Segment         | Innehåll                                           | Roll                                                                         |
+| --------------- | -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Publikt segment | App Service                                        | Tar emot trafik från användare och exponerar API och frontend till användare |
+| Privat segment  | SQL Database, Blob Storage, Key Vault, Service Bus | Skyddar backend-resurser samt data och interna tjänster                      |
 
 ---
 
@@ -23,10 +23,10 @@
 
 ## 3. Subnät
 
-| Subnät         | Adressrymd  | Innehåll                | Syfte                           |
-| -------------- | ----------- | ----------------------- | ------------------------------- |
-| `snet-app`     | 10.0.1.0/24 | App Service integration | Låter appen nå privata resurser |
-| `snet-private` | 10.0.2.0/24 | Private Endpoints       | Skyddar databaser och tjänster  |
+| Subnät         | Adressrymd  | Innehåll                | Syfte                                                                                             |
+| -------------- | ----------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
+| `snet-app`     | 10.0.1.0/24 | App Service integration | Gör det möjligt för appen att kommunicera med och nå privata resurser                             |
+| `snet-private` | 10.0.2.0/24 | Private Endpoints       | Skyddar backend-resurser samt data och interna tjänster genom att isolera dem från direkt åtkomst |
 
 ---
 
