@@ -114,3 +114,61 @@
 * App Service får endast prata med privata resurser via tillåtna portar
 * Alla privata resurser är helt isolerade från internet
 * Default deny överallt för maximal säkerhet
+
+Här är hela strukturen igen, med alla tidigare delar och med de senaste ändringarna inkluderade (utan ansvarsfördelnings- och CI/CD-flödestabeller samt utan siffror i SharePoint).
+
+---
+
+# Teams-struktur
+
+## 1. Översikt
+
+| Team                  | Syfte                                    |
+| --------------------- | ---------------------------------------- |
+| Projekt JIN24 / MOV24 | Gemensamt projektteam för hela lösningen |
+
+---
+
+## 2. Kanaler
+
+| Kanal                         | Syfte                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| General                       | Övergripande kommunikation, beslut och samordning mellan JIN24 och MOV24 |
+| JIN24 – Backend (Java)        | API, affärslogik, integrationer och kodleverans                          |
+| JIN24 – Frontend              | UI och användarflöden                                                    |
+| MOV24 – Azure & Infrastruktur | App Service, nätverk, SQL, Storage, Key Vault                            |
+| MOV24 – CI/CD                 | Uppsättning, drift och underhåll av pipelines och releaseflöden          |
+| MOV24 – Säkerhet              | Entra ID, RBAC, NSG, policies och säkerhetsdesign                        |
+| MOV24 – Drift & Monitoring    | Azure Monitor, Application Insights, loggar och incidenter               |
+| Integrationer                 | Service Bus, API Management, Exchange Online, OpenAI                     |
+| Dokumentation                 | Arkitektur, krav och gemensam teknisk dokumentation                      |
+
+---
+
+# SharePoint – dokumentlager
+
+## Struktur
+
+| Bibliotek                   | Innehåll                                               |
+| --------------------------- | ------------------------------------------------------ |
+| Projektstyrning             | Planering, tidslinjer, status och rapporter            |
+| Arkitektur                  | Systemdesign och helhetsarkitektur                     |
+| Krav                        | Funktionskrav och tekniska krav                        |
+| JIN24 - Backend             | Java, API, databas och affärslogik                     |
+| JIN24 - Frontend            | UI och klientlogik                                     |
+| MOV24 - Azure Infrastruktur | App Service, nätverk, Storage, SQL, Key Vault          |
+| MOV24 - Säkerhet            | Entra ID, NSG, RBAC och policies                       |
+| MOV24 - CI/CD               | Pipelines, build, release och underhåll                |
+| Integrationer               | Service Bus, OpenAI, API Management, Exchange Online   |
+| Drift & Monitoring          | Azure Monitor, Application Insights, incidenthantering |
+| Möten & beslut              | Protokoll och beslut                                   |
+
+---
+
+## Sammanfattning
+
+* 1 gemensamt Teams för JIN24 och MOV24
+* Tydlig uppdelning mellan utveckling, infrastruktur, säkerhet och drift
+* MOV24 ansvarar för Azure, säkerhet, drift och CI/CD
+* JIN24 ansvarar för applikationsutveckling och kodleverans
+* Fokus på enkelhet, spårbarhet och tydligt samarbete
