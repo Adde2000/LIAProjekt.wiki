@@ -63,3 +63,54 @@
   * Private endpoints: `10.0.2.0/24`
 * Endast App Service är publik
 * All data och backend är privat och skyddad
+
+# Säkerhetsgrupper (NSG)
+
+## 1. Översikt
+
+| NSG           | Kopplad till | Syfte                                                     |
+| ------------- | ------------ | --------------------------------------------------------- |
+| `nsg-app`     | snet-app     | Skyddar App Service-nätverk och styr trafik in/ut         |
+| `nsg-private` | snet-private | Skyddar privata resurser och blockerar all direkt åtkomst |
+
+---
+
+## 2. NSG – snet-app (`nsg-app`)
+
+| Regel             | Riktning | Källa       | Destination  | Port | Tillåt | Syfte                                 |
+| ----------------- | -------- | ----------- | ------------ | ---- | ------ | ------------------------------------- |
+| Allow-HTTPS-In    | Inbound  | Internet    | App Service  | 443  | Ja     | Tillåter användare att nå appen       |
+| Allow-Private-Out | Outbound | App Service | snet-private | 443  | Ja     | Låter appen nå privata resurser       |
+| Deny-All-In       | Inbound  | Any         | Any          | Any  | Nej    | Blockerar all annan inkommande trafik |
+| Deny-All-Out      | Outbound | Any         | Any          | Any  | Nej    | Blockerar all annan utgående trafik   |
+
+---
+
+## 3. NSG – snet-private (`nsg-private`)
+
+| Regel        | Riktning | Källa    | Destination       | Port       | Tillåt | Syfte                              |
+| ------------ | -------- | -------- | ----------------- | ---------- | ------ | ---------------------------------- |
+| Allow-App-In | Inbound  | snet-app | Private Endpoints | 443 / 1433 | Ja     | Endast app får nå privata resurser |
+| Deny-All-In  | Inbound  | Any      | Any               | Any        | Nej    | Blockerar all direkt åtkomst       |
+| Deny-All-Out | Outbound | Any      | Any               | Any        | Nej    | Förhindrar all utgående trafik     |
+
+---
+
+## 4. Trafikprinciper
+
+| Princip                      | Förklaring                                            |
+| ---------------------------- | ----------------------------------------------------- |
+| Endast App Service är publik | All annan trafik blockeras                            |
+| Privat åtkomst via VNet      | Datatjänster nås endast internt                       |
+| Default deny                 | All trafik blockeras om den inte är explicit tillåten |
+| Minsta möjliga åtkomst       | Endast nödvändiga portar öppnas                       |
+
+---
+
+## 5. Sammanfattning
+
+* 2 NSG: `nsg-app` och `nsg-private`
+* Endast HTTPS (443) från internet till App Service
+* App Service får endast prata med privata resurser via tillåtna portar
+* Alla privata resurser är helt isolerade från internet
+* Default deny överallt för maximal säkerhet
