@@ -1,12 +1,17 @@
+> [!NOTE]
+> Detta dokument är under uppbyggnad och bör ej refereras till än. 
+
 ## Tjänster
 
 ### Azure App Services
 
+Kör koden som pushas från GitHub...
+
 ### Azure SQL Database
 
-### Azure Backup
-
 ### Azure Monitor
+
+Övervakar App Services automatiskt...
 
 ### Azure DDoS Protection
 
