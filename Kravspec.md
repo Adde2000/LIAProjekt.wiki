@@ -99,6 +99,7 @@ Systemet ska möjliggöra att roller kan ändras och administreras via systemets
 ### Endpoints
 
 * /
+* /health
 * /user
 * /course
 * /course/section
