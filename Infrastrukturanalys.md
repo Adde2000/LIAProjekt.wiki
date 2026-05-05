@@ -20,7 +20,7 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 **Svagheter:**
 
 * Kan bli dyrare vid skalning, särskilt om man använder många premiumtjänster
-* Mindre flexibelt än AWS i vissa avancerade scenarier och specialiserade tjänster
+* Mindre flexibelt än AWS i vissa avancerade scenarion och specialiserade tjänster
 * Vissa tredjepartsverktyg och open source-tjänster kan ha mindre stöd än på AWS
 * Dokumentation kan vara mindre detaljerad för vissa avancerade integrationsscenarion
 
@@ -54,6 +54,7 @@ Här är en strukturerad utvärdering av **Azure vs AWS**, vilka tjänster som b
 * Projekt som kräver avancerad skalning, AI, eller omfattande CDN/video
 * Företag som prioriterar flexibilitet och låga infrastrukturkostnader
 * Organisationer med DevOps-kompetens och behov av specialiserade tjänster
+
 ---
 
 ## 🧠 Rekommendation (baserat på vår setup)
@@ -70,11 +71,19 @@ Eftersom vi använder:
 
 # 🧩 Nödvändiga tjänster (Azure-fokus)
 
-## 🖥 Azure App Service (hosting backend + frontend)
+## 🖥 Azure App Service (hosting backend)
 
-* **Beskrivning:** PaaS-tjänst för att köra webbappar och API:er. Hanterar OS, TLS/HTTPS, autoskalning och backup.
-* **MVP-användning:** S1-plan (1 vCPU, 1.75 GB RAM)
+* **Beskrivning:** PaaS-tjänst för att köra backend-API:er. Hanterar OS, TLS/HTTPS, autoskalning och backup.
+* **MVP-användning:** Basic-plan
 * **Kostnad:** 150 – 300 kr/mån
+
+---
+
+## 🌐 Azure Static Web Apps (frontend hosting)
+
+* **Beskrivning:** Hostar frontend-applikationen som statisk webbapp med global distribution och CI/CD-integration.
+* **MVP-användning:** Frontend (React/Angular/Vue)
+* **Kostnad:** 0 – 50 kr/mån
 
 ---
 
@@ -120,24 +129,31 @@ Eftersom vi använder:
 
 * **Azure Service Bus**
 
-  * Hanterar asynkrona e-postutskick och andra meddelandeflöden
-  * Skapar köer för retry och fail-safe
+  * Hanterar asynkrona meddelandeflöden och köer
+  * Skapar buffert mellan system och bakgrundsjobb
   * **MVP-användning:** Basic / liten usage
   * **Kostnad:** 20 – 50 kr/mån
 
+* **Azure Functions (worker för Service Bus)**
+
+  * Serverless worker som processar köade jobb och bakgrundsflöden
+  * Hanterar t.ex. e-postutskick och asynkrona tasks
+  * **MVP-användning:** Consumption plan
+  * **Kostnad:** 0 – 30 kr/mån
+
 ---
 
-## 🌐 Azure API Management (API-exponering och säkerhet)
+## 🌐 Azure Front Door (CDN + ingress)
 
-* **Beskrivning:** Exponerar backend-API:er, hanterar säkerhet, rate-limiting och logging av API-trafik.
-* **MVP-användning:** Developer SKU
-* **Kostnad:** 30 – 60 kr/mån
+* **Beskrivning:** Global ingresspunkt för all trafik till systemet. Hanterar routing, TLS-terminering, CDN och WAF-skydd.
+* **MVP-användning:** Single entry point för frontend och backend
+* **Kostnad:** 50 – 150 kr/mån
 
 ---
 
 ## 📦 Azure Blob Storage (filer och video)
 
-* **Beskrivning:** Lagring av filer, dokument och video med möjlighet till direktåtkomst från App Service eller CDN.
+* **Beskrivning:** Lagring av filer, dokument och video med möjlighet till direktåtkomst från systemet.
 * **MVP-användning:** 10–50 GB
 * **Kostnad:** 10 – 50 kr/mån
 
@@ -161,8 +177,8 @@ Eftersom vi använder:
 * **Web Application Firewall (WAF)**
 
   * Skyddar mot vanliga webbattacker
-  * **MVP-användning:** Liten SKU
-  * **Kostnad:** Ingår
+  * **MVP-användning:** via Azure Front Door
+  * **Kostnad:** ingår i Front Door
 
 ---
 
@@ -170,15 +186,15 @@ Eftersom vi använder:
 
 * **Azure Monitor + Application Insights**
 
-  * Samlar loggar, metrics och larm för app, databaser, Service Bus och nätverk
+  * Samlar loggar, metrics och larm för applikation och tjänster
   * **MVP-användning:** Basic / liten usage
   * **Kostnad:** 5 – 10 kr/mån
 
 ---
 
-## 🔄 Azure DevOps Pipelines (CI/CD)
+## 🔄 GitHub Actions (CI/CD)
 
-* **Beskrivning:** Automatiserad bygg, test och deployment av backend, frontend och AI-komponenter.
+* **Beskrivning:** Automatiserad bygg, test och deployment av frontend, backend och worker-flöden via GitHub Actions.
 * **MVP-användning:** Gratisnivå räcker
 * **Kostnad:** Ingår
 
@@ -196,75 +212,70 @@ Eftersom vi använder:
 
 # 💰 MVP Kostnadstabell – Azure
 
-| Tjänst / Funktion                        | Beskrivning / MVP-användning                | Kostnad/mån (ca) |
-| ---------------------------------------- | ------------------------------------------- | ---------------- |
-| **Azure App Service**                    | Hosting backend + frontend, autoskalning    | 150 – 300 kr     |
-| **Azure SQL Database**                   | Relationsdatabas, hanterad                  | 132 kr           |
-| **Microsoft Entra ID**                   | SSO och identitetshantering, via 365        | Ingår            |
-| **Managed Identity**                     | Säker app-till-tjänst autentisering         | Ingår            |
-| **Azure Key Vault**                      | Lagring av hemligheter och API-nycklar      | 10 – 30 kr       |
-| **Exchange Online**                      | Traditionell e-post, kalender och kontakter | Ingår            |
-| **Azure Service Bus**                    | Asynkrona e-postutskick och köhantering     | 20 – 50 kr       |
-| **Azure API Management**                 | API-exponering, säkerhet och logging        | 30 – 60 kr       |
-| **Azure Blob Storage**                   | Lagring av filer och video                  | 10 – 50 kr       |
-| **Azure OpenAI**                         | Textgenerering, AI-komponenter              | 50 – 150 kr      |
-| **Azure Monitor + Application Insights** | Loggar, metrics och larm                    | 5 – 10 kr        |
-| **Azure Virtual Network + DDoS**         | Nätverksskydd, isolering                    | 36 kr            |
-| **Web Application Firewall (WAF)**       | Skydd mot webbattacker                      | Ingår            |
+| Tjänst / Funktion     | Beskrivning / MVP-användning | Kostnad/mån (ca) |
+| --------------------- | ---------------------------- | ---------------- |
+| Azure App Service     | Backend API                  | 150 – 300 kr     |
+| Azure Static Web Apps | Frontend hosting             | 0 – 50 kr        |
+| Azure SQL Database    | Relationsdatabas             | 132 kr           |
+| Microsoft Entra ID    | SSO                          | Ingår            |
+| Managed Identity      | Säker auth mellan tjänster   | Ingår            |
+| Azure Key Vault       | Secrets & API-nycklar        | 10 – 30 kr       |
+| Exchange Online       | E-post                       | Ingår            |
+| Azure Service Bus     | Köhantering                  | 20 – 50 kr       |
+| Azure Functions       | Background workers           | 0 – 30 kr        |
+| Azure Front Door      | CDN + ingress                | 50 – 150 kr      |
+| Azure Blob Storage    | Filer & video                | 10 – 50 kr       |
+| Azure OpenAI          | AI-funktioner                | 50 – 150 kr      |
+| Azure Monitor         | Logging & monitoring         | 5 – 10 kr        |
+| Azure Virtual Network | Nätverk                      | 36 kr            |
+| GitHub Actions        | CI/CD                        | Ingår            |
 
-**Totalt:** 443 – 838 kr/mån ✅
+**Totalt:** 433 – 958 kr/mån
 
 ---
 
 ## 🧾 AWS motsvarighet (för jämförelse)
 
-| Funktion | AWS-tjänst                         |
-| -------- | ---------------------------------- |
-| Hosting  | AWS Elastic Beanstalk / Amazon EC2 |
-| Databas  | Amazon RDS                         |
-| CDN      | Amazon CloudFront                  |
-| SSO      | AWS IAM Identity Center            |
+| Funktion | AWS-tjänst                  |
+| -------- | --------------------------- |
+| Hosting  | AWS Elastic Beanstalk / EC2 |
+| Databas  | Amazon RDS                  |
+| CDN      | Amazon CloudFront           |
+| SSO      | AWS IAM Identity Center     |
 
-👉 Kostnad: **~100 – 400 kr / månad** (lite billigare men mer komplex setup)
+👉 Kostnad: **~100 – 400 kr / månad** (men mer komplex setup)
 
 ---
 
 # 🧠 Slutsats
 
-## ✅ Välj Azure om:
+## Azure är bäst om:
 
-* Ni kör Microsoft 365 (vi gör det)
+* Ni kör Microsoft 365
 * Ni vill bygga snabbt MVP
-* Ni vill minimera integrationsarbete
+* Ni vill ha enkel integration och låg driftbörda
 
-## ✅ Välj AWS om:
+## AWS är bäst om:
 
-* Ni prioriterar lägsta möjliga infra-kostnad
-* Ni har DevOps-kompetens
-* Ni planerar avancerad skalning/video
+* Ni prioriterar lägsta infrastrukturkostnad
+* Ni har stark DevOps-kompetens
+* Ni bygger extremt skalbara system
 
 ---
 
 # 🚀 Rekommenderad MVP-setup
 
-* Hosting: App Service
-* Databas: Azure SQL Database
-* SSO: Entra ID
-* Säker autentisering med: Managed Identity
-* Hantering av hemligheter och API-nycklar via: Azure Key Vault
-* API-exponering och säkerhet: Azure API Management
-* Filer och video: Azure Blob Storage
-* E-post: Exchange Online tillsammans med Azure Service Bus
+* Frontend: Static Web Apps
+* Backend: App Service
+* Ingress: Front Door
+* Identity: Entra ID
+* Async: Service Bus + Azure Functions
+* Data: Azure SQL + Blob Storage
+* Secrets: Key Vault
 * AI: Azure OpenAI
-* Övervakning: Azure Monitor & Application Insights
-* Nätverk & Säkerhet: Virtual Network, WAF + DDoS (gratisnivå)
-* CI/CD: Azure DevOps Pipelines
+* Monitoring: Azure Monitor
+* CI/CD: GitHub Actions
 * Samarbete: Teams + SharePoint
-
-**Notering om Front Door/CDN:**
-
-* **Front Door/CDN behövs inte för MVP**, eftersom trafiken initialt är begränsad och App Service kan hantera både backend och videofiler.
-* Kan läggas till **i nästa fas** om trafik, videostorlek eller global distribution ökar.
 
 # Frågor / Svar – drift och serverkonfiguration
 
