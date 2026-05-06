@@ -17,6 +17,7 @@
 * **Azure:** CI/CD via Azure DevOps eller GitHub Actions (bygg, test och deployment)
 * **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
 
+---
 
 ### 🌐 Azure Static Web Apps
 
