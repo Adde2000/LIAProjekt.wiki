@@ -425,17 +425,13 @@
 
 * **Teknisk lösning:**
 
-  * Backend triggar e-post via SMTP eller API
+  * Backend triggar e-post via API
   * Backend skickar e-postjobb till Azure Service Bus
 
 * **Säkerhet:**
 
   * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
   * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
-
-Absolut — här är **endast den tillagda delen**, insatt i rätt sektion utan att ändra något annat i din ursprungliga text.
-
----
 
 ## 📨 Azure Service Bus
 
