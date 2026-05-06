@@ -4,7 +4,7 @@
 
 * **Azure:** Microsoft Azure (hosting, databas, nätverk)
 * **Azure:** Azure Static Web Apps (hosting av frontend med UI för kurser, tester och AI-interaktion, global distribution och CI/CD)
-* **Azure:** Azure CDN / Azure Front Door (global distribution och caching av frontend och videoinnehåll, samt skydd som enda publika ingresspunkt)
+* **Azure:** Azure Front Door (global distribution och caching av frontend och videoinnehåll, samt skydd som enda publika ingresspunkt)
 * **Azure:** Azure App Service (hosting av backend sker i Azure App Service med ansvar för drift, patchning, autoskalning och säker åtkomst via HTTPS, inklusive Managed Identity-integration)
 * **Azure:** Azure Functions (serverless workers för Service Bus och bakgrundsjobb såsom e-post och notifieringar)
 * **Azure:** Azure API Management (API-exponering och säkerhet)
@@ -727,7 +727,7 @@
 
 ## ✅ Sammanfattning
 
-* **Azure:** Ansvarar för hela molnplattformen inklusive infrastruktur, säkerhet, drift och övervakning via **Azure Monitor** och **Application Insights**. Frontend hostas i **Azure Static Web Apps** med global distribution och CI/CD, medan backend körs i **Azure App Service** med autoskalning, HTTPS och Managed Identity. **Azure Front Door / Azure CDN** används som global leverans- och cachelager samt som enda publika ingresspunkt för frontend och videoinnehåll.
+* **Azure:** Ansvarar för hela molnplattformen inklusive infrastruktur, säkerhet, drift och övervakning via **Azure Monitor** och **Application Insights**. Frontend hostas i **Azure Static Web Apps** med global distribution och CI/CD, medan backend körs i **Azure App Service** med autoskalning, HTTPS och Managed Identity. **Azure Front Door** används som global leverans- och cachelager samt som enda publika ingresspunkt för frontend och videoinnehåll.
   Plattformen omfattar även **Azure API Management** för säker API-exponering, **Azure SQL Database** för relationsdata, **Azure Blob Storage** för filer och media, **Azure Service Bus** och **Azure Functions** för asynkrona jobb (t.ex. e-post och notifieringar via **Exchange Online**), **Azure OpenAI** för AI-funktioner, **Microsoft Entra ID** för identitet och SSO/MFA, samt **Azure Key Vault** för hemlighetshantering.
   Nätverkssäkerhet hanteras via **Azure Virtual Network (VNet)** och **Private Endpoints**, och säkerhetsnivå förstärks med **Azure DDoS Protection**. Deployment och pipelines sker via **GitHub Actions (CI/CD)** för automatiserad build, test och release till test- och produktionsmiljöer.
 
