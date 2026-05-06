@@ -20,7 +20,7 @@
 
 ---
 
-### 🌐 Azure Static Web Apps
+## 🌐 Azure Static Web Apps
 
 * **Syfte:**
   Hosting av frontend (UI för kurser, tester och AI-interaktion) med global distribution och integrerad CI/CD.
@@ -32,6 +32,8 @@
   * Automatisk deployment via CI/CD (GitHub Actions)
   * HTTPS (TLS 1.2+) som standard
   * Routing för SPA (Single Page Application)
+  * CDN används som primär leveranskanal för frontend och videofiler för att säkerställa global prestanda och effektiv distribution av media
+  * CDN utgör även den enda publika ingresspunkten för frontend-applikationen, vilket innebär att all användartrafik till applikationen sker via CDN-lagret
 
 * **Frontend (JavaScript):**
 
@@ -197,14 +199,10 @@
 
   * Används av backend via Azure App Service
   * Lagring av video och filer kopplade till kurser
+  * Videoinnehåll levereras via CDN för frontend
+  * Blob Storage exponeras inte direkt mot klient, utan nås via CDN eller backend
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
-
-Ja — jag lägger in det på ett sätt som matchar din befintliga struktur och ton, utan att ändra något annat i din text.
-
-Här är **endast tillägget/uppdateringen i Säkerhet-sektionen**, där det passar naturligt:
-
----
 
 ## 🛡 Säkerhet
 
