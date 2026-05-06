@@ -425,6 +425,10 @@
   * SPF, DKIM och DMARC konfigurerade för att verifiera avsändare
   * Säker hantering av autentiseringsuppgifter (t.ex. API-nycklar via Azure Key Vault)
 
+Absolut — här är **endast den tillagda delen**, insatt i rätt sektion utan att ändra något annat i din ursprungliga text.
+
+---
+
 ## 📨 Azure Service Bus
 
 * **Syfte:**
@@ -444,6 +448,18 @@
   * Konsumera och processa meddelanden
   * Hantera fel, retries och idempotens
 
+* **Azure Functions (Worker):**
+
+  * Azure Functions används som **worker för Azure Service Bus**
+  * Konsumerar meddelanden asynkront från köer
+  * Kör bakgrundsprocesser utan att belasta backend
+  * Hanterar exempelvis:
+
+    * e-postutskick via Exchange Online
+    * notifieringar
+    * andra asynkrona jobb och bearbetningar
+  * Möjliggör serverless skalning baserat på kö-belastning
+
 * **Säkerhet:**
 
   * Åtkomst via Managed Identity (ingen hårdkodad credentials)
@@ -454,9 +470,11 @@
 * **Integration:**
 
   * Används för e-postflöden via Exchange Online
+  * Azure Functions agerar worker för att processa Service Bus-meddelanden
   * Integrerad med backend via Azure App Service
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
+
 
 ## 🤖 Azure OpenAI
 
