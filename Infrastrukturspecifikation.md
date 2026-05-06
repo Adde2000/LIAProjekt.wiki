@@ -105,6 +105,8 @@
   * Integrerad med Application Insights och Azure Monitor
   * Använder Blob Storage för filer och video
   * Integreras med AI-tjänster via Azure OpenAI
+  * Service Bus
+  * Azure Key Vault
 
 ---
 
