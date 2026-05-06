@@ -727,10 +727,23 @@
 
 ## ✅ Sammanfattning
 
-* **Azure:** Ansvarar för infrastruktur, drift och övervakning av plattformen via **Azure Monitor** och **Application Insights**, hosting av backend och frontend via **Azure App Service**, säkerhet inklusive autentisering och auktorisering via **Managed Identity**, hantering av hemligheter via **Azure Key Vault**, lagring och hantering av applikationsdata via **Azure SQL Database**, hantering av asynkrona meddelandeflöden och skalbar e-posthantering via **Exchange Online** och **Azure Service Bus**, identitetshantering via **Entra ID** och MFA, exponering och styrning av API:er via **Azure API Management**, stöd för AI-tjänster via **Azure OpenAI**, lagring och hantering av filer och media i **Blob Storage**, samt konfiguration och drift av **CI/CD** via **Azure DevOps Pipelines** för automatiserad bygg, test och deployment till test- och produktionsmiljöer av applikation och AI-komponenter.
-* **Java:** Ansvarar för applikationens backend och frontend, implementering av affärslogik, stateful API och endpoints enligt API-kontrakt, integrationer med **Azure-tjänster** inklusive **Azure SQL Database** för datahantering, **Blob Storage** för filer och media, **Azure Key Vault** för hemligheter, **Azure Service Bus** och **Exchange Online** för asynkrona meddelandeflöden och e-post, samt **Azure OpenAI** för AI-konversationer och personas. Hantering av autentisering och token-baserad auktorisering via **Entra ID** (OAuth2/OIDC, access/refresh tokens), säker databasåtkomst, fil- och mediabehandling, loggning och spårbarhet (`request-id` och `user-id`) för felsökning och kravuppföljning, robust felhantering med retry- och timeout-logik, optimering för samtidiga användare och hög belastning, samt utnyttjande av **CI/CD** via **Azure DevOps Pipelines** för automatiserad build, test och deployment till **test- och produktionsmiljöer**.
-* **CDN:** App Service kan hantera initial trafik och videofiler; CDN kan läggas till i nästa fas om belastning ökar
-* **Beroenden:** korrekt integration mellan Java och Azure-tjänster är kritisk
+* **Azure:** Ansvarar för hela molnplattformen inklusive infrastruktur, säkerhet, drift och övervakning via **Azure Monitor** och **Application Insights**. Frontend hostas i **Azure Static Web Apps** med global distribution och CI/CD, medan backend körs i **Azure App Service** med autoskalning, HTTPS och Managed Identity. **Azure Front Door / Azure CDN** används som global leverans- och cachelager samt som enda publika ingresspunkt för frontend och videoinnehåll.
+  Plattformen omfattar även **Azure API Management** för säker API-exponering, **Azure SQL Database** för relationsdata, **Azure Blob Storage** för filer och media, **Azure Service Bus** och **Azure Functions** för asynkrona jobb (t.ex. e-post och notifieringar via **Exchange Online**), **Azure OpenAI** för AI-funktioner, **Microsoft Entra ID** för identitet och SSO/MFA, samt **Azure Key Vault** för hemlighetshantering.
+  Nätverkssäkerhet hanteras via **Azure Virtual Network (VNet)** och **Private Endpoints**, och säkerhetsnivå förstärks med **Azure DDoS Protection**. Deployment och pipelines sker via **GitHub Actions (CI/CD)** för automatiserad build, test och release till test- och produktionsmiljöer.
+
+* **Java:** Ansvarar enbart för backend-applikationen i **Azure App Service**, inklusive affärslogik, stateful API:er och implementation av endpoints enligt API-kontrakt. Java hanterar integrationer mot Azure-tjänster såsom **Azure SQL Database** (data och transaktioner), **Blob Storage** (filer och media via säkra åtkomstlänkar), **Service Bus** (meddelandeflöden), **Azure OpenAI** (AI-konversationer och personas), samt **Exchange Online** (e-postflöden via backend-triggerade events).
+  Java ansvarar även för autentisering och auktorisering via **Entra ID (OAuth2/OIDC, access/refresh tokens)**, säker API-kommunikation via **Azure API Management**, samt strikt hantering av `request-id` och `user-id` för spårbarhet. Vidare implementeras robust felhantering (retry/timeout), rate limiting-stöd, samt optimering för hög samtidighet och belastning. All kod instrumenteras för loggning och telemetri till **Application Insights**.
+
+* **Frontend:** Byggs i **JavaScript** och hostas i **Azure Static Web Apps**. Den hanterar UI för kurser, tester och AI-interaktion, applikationsstate samt autentiseringstokens från Entra ID. All kommunikation sker via backend-API:er.
+
+* **CDN / Front Door:** Utgör primär global ingress för frontend och media. Hanterar caching, prestandaoptimering och skydd av publika endpoints. Video och statiska resurser distribueras via CDN för låg latens globalt.
+
+* **Backend-integrationer:** All affärslogik och externa integrationer sker via Java-backend i App Service, som kommunicerar med databaser, storage, AI, e-post och kösystem via säkra Azure-tjänster.
+
+* **CI/CD:** Automatiserad pipeline via **GitHub Actions** som hanterar build, test och deployment för frontend (Static Web Apps) och backend (App Service), med säker hantering av hemligheter via **Azure Key Vault**.
+
+* **Beroenden:** Systemet är starkt beroende av korrekt integration mellan Java-backend och Azure-tjänster, samt säker tokenhantering via Entra ID. Event-driven flöden via Service Bus och Functions är centrala för skalbarhet och löskoppling.
+
 
 👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
 👉 Infrastruktur och API är nu tydligt kopplade till systemets funktioner och krav
