@@ -18,6 +18,52 @@
 * **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
 
 
+## 🌐 Azure Static Web Apps
+
+* **Syfte:**
+  Hosting av frontend (UI för kurser, tester och AI-interaktion) med global distribution och integrerad CI/CD.
+
+* **Azure:**
+
+  * Hosting av statisk frontend (HTML, CSS, JavaScript)
+  * Global distribution med låg latency
+  * Automatisk deployment via CI/CD (Azure DevOps eller GitHub Actions)
+  * HTTPS (TLS 1.2+) som standard
+  * Routing för SPA (Single Page Application)
+
+* **Frontend (JavaScript):**
+
+  * UI för kurser, tester och AI-chatt
+  * Hantering av applikationsstate (session, användare, vyer)
+  * Anrop till backend-API:er via REST/JSON
+  * Hantering av tokens från Entra ID
+
+* **Säkerhet:**
+
+  * Autentisering via Entra ID (OAuth2 / OpenID Connect)
+  * MFA via tenant
+  * Tokenbaserad åtkomst till backend
+  * Ingen känslig data lagras i frontend
+  * All kommunikation via HTTPS
+
+* **Integration:**
+
+  * Backend via Azure App Service
+  * Autentisering via Entra ID
+  * AI-funktioner via Azure OpenAI (via backend)
+  * Data från Azure SQL Database och Blob Storage (via backend)
+
+* **CI/CD:**
+
+  * Automatisk build och deployment vid kodändring
+  * Koppling till test- och produktionsmiljö
+  * Versionsstyrning i linje med backend
+
+* **Begränsning:**
+
+  * Innehåller endast frontend-logik
+  * Kräver backend (App Service) för all affärslogik och datahantering
+
 ---
 
 ### 🖥 Azure App Service
