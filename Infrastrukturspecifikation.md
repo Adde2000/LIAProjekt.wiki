@@ -70,7 +70,7 @@
 ### 🖥 Azure App Service
 
 * **Syfte:** 
-  Hostning av backend sker i Azure App Service med ansvar för drift, patchning, autoskalning och säker åtkomst via HTTPS, inklusive Managed Identity-integration mot Azure SQL Database och Key Vault.
+  Hostning av backend sker i Azure App Service med ansvar för drift, patchning, autoskalning och säker åtkomst via HTTPS, inklusive Managed Identity-integration mot Azure SQL Database, Service Bus, Blob Storage och Key Vault.
 
 
 * **Ansvarsområden:**
