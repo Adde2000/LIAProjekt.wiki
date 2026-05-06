@@ -3,7 +3,8 @@
 ## 🧩 Plattform
 
 * **Azure:** Microsoft Azure (hosting, databas, nätverk)
-* **Azure App Service:** Hosting av backend och frontend, autoskalning, TLS/HTTPS, routing, backup av applikationskod
+* **Frontend:** Azure Static Web Apps (hosting av frontend med UI för kurser, tester och AI-interaktion, global distribution och CI/CD)
+* **Backend:** Azure App Service (hosting av backend sker i Azure App Service med ansvar för drift, patchning, autoskalning och säker åtkomst via HTTPS, inklusive Managed Identity-integration)
 * **Azure:** Azure SQL Database (relationsdatabas för applikationens data)
 * **Azure:** Microsoft Entra ID (SSO och identitetshantering)
 * **Azure:** Exchange Online (e-posthantering)
