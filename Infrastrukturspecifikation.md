@@ -28,7 +28,7 @@
 
   * Hosting av statisk frontend (HTML, CSS, JavaScript)
   * Global distribution med låg latency
-  * Automatisk deployment via CI/CD (Azure DevOps eller GitHub Actions)
+  * Automatisk deployment via CI/CD (GitHub Actions)
   * HTTPS (TLS 1.2+) som standard
   * Routing för SPA (Single Page Application)
 
