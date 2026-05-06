@@ -497,18 +497,22 @@ Absolut — här är **endast den tillagda delen**, insatt i rätt sektion utan 
 
 ---
 
-## 🔄 Azure DevOps Pipelines (CI/CD)
+Här är din uppdaterade text där **allt som nämner Azure DevOps är ersatt med GitHub Actions**, och inget annat är ändrat:
+
+---
+
+## 🔄 CI/CD (GitHub Actions)
 
 * **Syfte:**
   Automatisera bygg, test och deployment av applikation, frontend och AI-komponenter för en snabb och säker leveransprocess.
 
 * **Plattform:**
 
-  * CI/CD-pipelines via Azure DevOps Pipelines
+  * CI/CD-pipelines via **GitHub Actions**
 
 * **Azure:**
 
-  * Tillhandahåller pipelines, miljöer och deployments
+  * Tillhandahåller miljöer och deployments
   * Deployment-mål inkluderar Azure App Service, Azure SQL Database och Azure Blob Storage
   * Säker hantering av hemligheter via Azure Key Vault
 
