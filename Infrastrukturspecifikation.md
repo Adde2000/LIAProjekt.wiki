@@ -201,6 +201,7 @@
   * Lagring av video och filer kopplade till kurser
   * Videoinnehåll levereras via CDN för frontend
   * Blob Storage exponeras inte direkt mot klient, utan nås via CDN eller backend
+  * Videoinnehåll cachelagras via CDN för att minimera belastning och latens
   * Loggning via Application Insights
   * Säker åtkomst via Managed Identity
 
