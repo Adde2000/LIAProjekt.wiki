@@ -497,10 +497,6 @@ Absolut — här är **endast den tillagda delen**, insatt i rätt sektion utan 
 
 ---
 
-Här är din uppdaterade text där **allt som nämner Azure DevOps är ersatt med GitHub Actions**, och inget annat är ändrat:
-
----
-
 ## 🔄 CI/CD (GitHub Actions)
 
 * **Syfte:**
