@@ -18,7 +18,7 @@
 * **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
 
 
-## 🌐 Azure Static Web Apps
+### 🌐 Azure Static Web Apps
 
 * **Syfte:**
   Hosting av frontend (UI för kurser, tester och AI-interaktion) med global distribution och integrerad CI/CD.
