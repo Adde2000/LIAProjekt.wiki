@@ -97,8 +97,6 @@ App Service ansvarar för drift, patchning, autoskalning, TLS/HTTPS och säker �
 * **Skalning & belastning:**
 
   * Horisontell skalning med flera instanser vid hög trafik
-  * Kan hantera initial MVP-trafik och små videofiler utan CDN
-  * Front Door/CDN kan läggas till senare vid behov
 
 * **Integrationer:**
 
