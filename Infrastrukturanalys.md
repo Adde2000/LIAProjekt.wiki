@@ -305,17 +305,16 @@ Ja, vi har tänkt på serverkonfigurationen, men för MVP hanteras det mesta av 
 
 I praktiken ser det ut så här:
 
-* **App Service** tar hand om operativsystem, TLS/HTTPS, routing och autoskalning. Den har även inbyggd backup för återställning av app-kod. MOV ansvarar för att övervaka prestanda (CPU, minne, responstider), loggar och att vid behov initiera återställningar.
+* **App Service** tar hand om operativsystem, TLS/HTTPS, routing och autoskalning. MOV ansvarar för att övervaka prestanda (CPU, minne, responstider), loggar och att vid behov initiera återställningar.
 * **Databasen (Azure SQL)** hanteras av Azure vad gäller backup, patchning och drift. MOV övervakar prestanda, lagring och åtkomstkontroller.
 * **Managed Identity** gör att applikationen kan autentisera sig mot SQL, Key Vault och Service Bus utan hårdkodade credentials. MOV säkerställer att identiteter har rätt roller och behörigheter.
 * **Entra ID** hanterar användarautentisering och applikationsbehörigheter. MOV ansvarar för att konfigurera roller, grupper och säkerhetsprinciper samt övervaka autentiseringsproblem.
 * **Azure Key Vault** används för säker lagring av hemligheter och API-nycklar. MOV konfigurerar åtkomstpolicyer, övervakar åtkomst och säkerställer att känslig information hanteras korrekt.
-* **Azure API Management** används för att publicera, skydda och övervaka API:er. MOV konfigurerar åtkomstkontroller, policyer, rate limiting och övervakar användning och säkerhet.
 * **Azure Blob Storage** används för lagring och åtkomst av stora filer och media. MOV övervakar lagring, åtkomstkontroller och säkerställer att data hanteras på ett säkert sätt.
 * **E-post och meddelandehantering (Exchange Online + Azure Service Bus)** gör att e-post och asynkrona meddelanden hanteras på ett pålitligt sätt. MOV övervakar köstatus, meddelanden som inte lyckats att levereras och leveransproblem, men hanterar inte själva utskicket.
 * **AI (Azure OpenAI)** används för att köra AI-modeller och intelligenta funktioner i applikationen. MOV ansvarar för att övervaka användning, åtkomstkontroller och säkerställa att AI-tjänster integreras på ett säkert sätt.
 * **Samarbete (Teams + SharePoint)** används för intern kommunikation, dokumenthantering och samarbetsflöden. MOV övervakar åtkomst, behörigheter och säkerställer att data delas på ett korrekt och säkert sätt.
-* **CI/CD via Azure DevOps Pipelines** gör deployment automatiskt. MOV kontrollerar pipeline-loggar och hanterar eventuella fel.
+* **CI/CD via GitHub Actions** gör deployment automatiskt. MOV kontrollerar pipeline-loggar och hanterar eventuella fel.
 * **Nätverk och säkerhet** täcks av MOV genom Virtual Network och Web Application Firewall (WAF), medan grundläggande skydd och DDoS hanteras av Azure.
 * **Övervakning** sker med Azure Monitor och Application Insights, där MOV övervakar applikation, databaser, nätverk och Service Bus-köer.
 
