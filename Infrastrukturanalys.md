@@ -265,38 +265,39 @@ Eftersom vi använder:
 
 # 🚀 Rekommenderad MVP-setup
 
-* Frontend: **Azure Static Web Apps**  
+* Frontend: **Azure Static Web Apps**
   Hostar frontend (React/Angular/Vue) som statisk webbapp med inbyggd CI/CD och global CDN-distribution
 
-* Backend: **Azure App Service**  
+* Backend: **Azure App Service**
   Kör backend-API:er och affärslogik med autoskalning och hanterad drift
 
-* Ingress: **Azure Front Door**  
+* Ingress: **Azure Front Door**
   Global entry point med routing, CDN, TLS-terminering och WAF-skydd
 
-* Identity: **Microsoft Entra ID**  
+* Identity: **Microsoft Entra ID**
   SSO, användare, grupper och rollbaserad åtkomst (RBAC)
 
-* Async: **Azure Service Bus** + **Azure Functions**  
+* Async: **Azure Service Bus** + **Azure Functions**
   Köhantering, bakgrundsjobb och eventdrivna processer (t.ex. e-post, automation, workflows)
 
-* Data: **Azure SQL Database** + **Azure Blob Storage**  
+* Data: **Azure SQL Database** + **Azure Blob Storage**
   SQL för strukturerad data och Blob Storage för filer, bilder och video
 
-* Secrets: **Azure Key Vault** + Managed Identity  
+* Secrets: **Azure Key Vault** + Managed Identity
   Säker lagring av API-nycklar och credentials samt passwordless access mellan tjänster
 
-* AI: **Azure OpenAI Service**  
+* AI: **Azure OpenAI Service**
   Chatbot, textgenerering och AI-baserade funktioner
 
-* Monitoring: **Azure Monitor**  
+* Monitoring: **Azure Monitor**
   Loggar, metrics och Application Insights för felsökning och övervakning
 
-* CI/CD: **GitHub Actions**  
+* CI/CD: **GitHub Actions**
   Automatiserad build, test och deployment för hela systemet
 
-* Samarbete: **Microsoft Teams** + **Microsoft SharePoint** + **Exchange Online**  
+* Samarbete: **Microsoft Teams** + **SharePoint** + **Exchange Online**
   Kommunikation, dokumenthantering, e-post och intern samarbetsyta
+
 
 # Frågor / Svar – drift och serverkonfiguration
 
