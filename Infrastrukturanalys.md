@@ -265,17 +265,38 @@ Eftersom vi använder:
 
 # 🚀 Rekommenderad MVP-setup
 
-* Frontend: Static Web Apps
-* Backend: App Service
-* Ingress: Front Door
-* Identity: Entra ID
-* Async: Service Bus + Azure Functions
-* Data: Azure SQL + Blob Storage
-* Secrets: Key Vault
-* AI: Azure OpenAI
+* Frontend: Azure Static Web Apps
+  → Hostar frontend (React/Angular/Vue) som statisk webbapp med inbyggd CI/CD och global CDN-distribution
+
+* Backend: Azure App Service
+  → Kör backend-API:er och affärslogik med autoskalning och hanterad drift
+
+* Ingress: Azure Front Door
+  → Global entry point med routing, CDN, TLS-terminering och WAF-skydd
+
+* Identity: Microsoft Entra ID
+  → SSO, användare, grupper och rollbaserad åtkomst (RBAC)
+
+* Async: Azure Service Bus + Azure Functions
+  → Köhantering, bakgrundsjobb och eventdrivna processer (t.ex. e-post, automation, workflows)
+
+* Data: Azure SQL Database + Azure Blob Storage
+  → SQL för strukturerad data + Blob Storage för filer, bilder och video
+
+* Secrets: Azure Key Vault + Managed Identity
+  → Säker lagring av API-nycklar och credentials samt passwordless access mellan tjänster
+
+* AI: Azure OpenAI Service
+  → Chatbot, textgenerering och AI-baserade funktioner
+
 * Monitoring: Azure Monitor
+  → Loggar, metrics och Application Insights för felsökning och övervakning
+
 * CI/CD: GitHub Actions
-* Samarbete: Teams + SharePoint
+  → Automatiserad build, test och deployment för hela systemet
+
+* Samarbete: Microsoft Teams + Microsoft SharePoint + Exchange Online
+  → Kommunikation, dokumenthantering, e-post och intern samarbetsyta
 
 # Frågor / Svar – drift och serverkonfiguration
 
