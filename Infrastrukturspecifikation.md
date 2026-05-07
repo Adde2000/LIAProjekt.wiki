@@ -158,9 +158,7 @@
 * **Azure:**
 
   * **Azure SQL Database** använder inbyggd automatiserad backup med point-in-time restore (PITR), vilket möjliggör återställning till valfri tidpunkt inom retention-perioden.
-
   * **Azure Blob Storage** har inbyggd dataredundans och valfri versioning/soft delete, vilket skyddar mot oavsiktlig radering eller korruption av filer.
-
   * Backup- och återställningsmekanismer är fullt hanterade av Azure och kräver ingen egen backup-infrastruktur för applikationslagret.
 
 * **CI/CD (ersätter App Service-backup):**
