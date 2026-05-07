@@ -153,25 +153,29 @@
 ## 💾 Backup
 
 * **Syfte:**
-  Säkerställa att applikation och data kan återställas snabbt och säkert vid fel, dataförlust eller incidenter.
+  Säkerställa att all applikationsdata kan återställas snabbt och säkert vid fel, incidenter eller dataförlust.
 
 * **Azure:**
 
-  * Databaser i **Azure SQL Database** skyddas via inbyggda säkerhetskopior
-  * **Azure App Service** och tillhörande filer säkerhetskopieras regelbundet via inbyggd backupfunktion
-  * Backupdata lagras krypterat i **Blob Storage** för redundans
-  * Säker och krypterad lagring av all backupdata och filer
+  * **Azure SQL Database** använder inbyggd automatiserad backup med point-in-time restore (PITR), vilket möjliggör återställning till valfri tidpunkt inom retention-perioden.
 
-* **Java:**
+  * **Azure Blob Storage** har inbyggd dataredundans och valfri versioning/soft delete, vilket skyddar mot oavsiktlig radering eller korruption av filer.
 
-  * Transaktionshantering för att undvika inkonsistent data
-  * Säker dataskrivning och felhantering
+  * Backup- och återställningsmekanismer är fullt hanterade av Azure och kräver ingen egen backup-infrastruktur för applikationslagret.
+
+* **CI/CD (ersätter App Service-backup):**
+
+  * Applikationen återställs via **GitHub Actions deployment pipelines** snarare än traditionella backups.
+  * Infrastruktur och kod är versionsstyrd, vilket gör att en stabil version alltid kan deployas om vid behov.
+  * Rollback sker genom tidigare commits eller release tags, vilket ger mer robust och reproducerbar återställning än klassisk serverbackup.
 
 * **Återställning:**
 
-  * Restore ska kunna utföras snabbt vid behov
-  * Point-in-time restore för databasen
-  * Återställning av App Service via backup eller deployment pipeline
+  * Databas kan återställas via point-in-time restore i Azure SQL Database.
+  * Filer kan återställas via versioner eller soft delete i Blob Storage.
+  * Applikationen återställs genom att redeploya en tidigare version via CI/CD-pipelinen.
+
+---
 
 ## 📦 Azure Blob Storage
 
