@@ -305,6 +305,9 @@ Ja, vi har tänkt på serverkonfigurationen, men för MVP hanteras det mesta av 
 
 I praktiken ser det ut så här:
 
+* **Azure Static Web Apps (frontend)** hostar frontend-applikationen och hanterar CI/CD, global distribution och TLS. MOV ansvarar för att övervaka deployment-status, frontend-prestanda och eventuella fel i klientlager.
+* **Azure Front Door** fungerar som global ingresspunkt för all trafik, med routing, CDN och WAF-skydd. MOV övervakar trafikflöden, latens, säkerhetsincidenter och routingregler.
+* **Azure Functions (backend workers)** används för serverless bakgrundsprocesser och eventdrivna jobb tillsammans med **Azure Service Bus**, såsom e-postutskick, köhantering och AI-processer. MOV övervakar körningar, fel, retries och integrationer.
 * **App Service** tar hand om operativsystem, TLS/HTTPS, routing och autoskalning. MOV ansvarar för att övervaka prestanda (CPU, minne, responstider), loggar och att vid behov initiera återställningar.
 * **Databasen (Azure SQL)** hanteras av Azure vad gäller backup, patchning och drift. MOV övervakar prestanda, lagring och åtkomstkontroller.
 * **Managed Identity** gör att applikationen kan autentisera sig mot SQL, Key Vault och Service Bus utan hårdkodade credentials. MOV säkerställer att identiteter har rätt roller och behörigheter.
