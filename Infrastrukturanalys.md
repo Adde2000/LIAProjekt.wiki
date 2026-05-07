@@ -283,7 +283,7 @@ Eftersom vi använder:
 * Data: **Azure SQL Database** + **Azure Blob Storage**  
   SQL för strukturerad data och Blob Storage för filer, bilder och video
 
-* Secrets: **Azure Key Vault** + Managed Identity  
+* Secrets: **Azure Key Vault** + **Managed Identity**  
   Säker lagring av API-nycklar och credentials samt passwordless access mellan tjänster
 
 * AI: **Azure OpenAI Service**  
