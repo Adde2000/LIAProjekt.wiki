@@ -82,7 +82,6 @@
 
     * Drift och patchning av OS
     * Autoskalning baserat på belastning
-    * Inbyggd backup och återställning av app-kod
     * Hantering av TLS/HTTPS och routing
 
   * **Java:**
