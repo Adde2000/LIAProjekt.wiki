@@ -612,7 +612,6 @@
 * **Specifika belastningar:**
 
   * AI-chatt → hög och varierande belastning
-  * Videoinnehåll → lagras i Blob Storage (App Service kan hantera små mängder video initialt, CDN/Front Door behövs inte för MVP)
   * Tester → många samtidiga användare
 
 
