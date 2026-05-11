@@ -62,7 +62,6 @@
 
   * Automatisk build och deployment vid kodändring
   * Koppling till devolopement och produktionsmiljö
-  * Versionsstyrning i linje med backend
 
 * **Begränsning:**
 
