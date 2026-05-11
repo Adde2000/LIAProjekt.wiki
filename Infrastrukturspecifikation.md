@@ -7,7 +7,6 @@
 * **Azure:** Azure Front Door (global distribution och caching av frontend och videoinnehåll)
 * **Azure:** Azure App Service (hosting av backend sker i Azure App Service med ansvar för drift, patchning, autoskalning och säker åtkomst via HTTPS, inklusive Managed Identity-integration)
 * **Azure:** Azure Functions (serverless workers för Service Bus och bakgrundsjobb såsom e-post och notifieringar)
-* **Azure:** Azure API Management (API-exponering och säkerhet)
 * **Azure:** Azure Service Bus (asynkrona köer för e-post och andra meddelandeflöden)
 * **Azure:** Exchange Online (e-posthantering)
 * **Azure:** Azure OpenAI (AI-integration för chat, personas och intelligenta funktioner)
@@ -18,7 +17,7 @@
 * **Azure:** Azure Key Vault (hantering av hemligheter och API-nycklar)
 * **Azure:** Azure Virtual Network (VNet) & Private Endpoints (nätverksisolering och säker åtkomst till interna resurser som SQL, Storage och Key Vault)
 * **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
-* **Azure:** CI/CD via Azure DevOps eller GitHub Actions (bygg, test och deployment)
+* **Azure:** CI/CD via GitHub Actions (bygg, test och deployment-flöde)
 * **Java:** Applikation (API + frontend) samt integrationer med Azure-tjänster
 
 ---
@@ -336,52 +335,6 @@
   * Autentisering och behörighetskontroll via Entra ID
   * Datautbyte med externa system och tjänster
   * Skalbar arkitektur för att möjliggöra framtida integrationer
-
-## 🌐 Azure API Management
-
-* **Syfte:**
-  Säker, standardiserad och spårbar kommunikation mellan klienter och backend via **Azure API Management**, med stöd för versionering, throttling, analys och spårbarhet.
-
-* **Azure:**
-
-  * Hosting och drift av API-gateway
-  * API exponeras via Azure API Management och endast över HTTPS (TLS 1.2+)
-  * JSON som standardformat
-  * Rate limiting och throttling
-  * Versionshantering av API (t.ex. `/api/v1/course`)
-  * Analys och logging via **Application Insights** och **Azure Monitor**
-
-* **Java:**
-
-  * Implementera API-endpoints enligt kontrakt
-  * Hantera request/response-logik
-  * Skicka `request-id` och `user-id` för spårbarhet
-  * Säkerställa kompatibilitet med versionering och throttling
-
-* **Säkerhet:**
-
-  * Token-baserad autentisering (OAuth2 / OpenID Connect via Entra ID)
-  * TLS 1.2+
-  * Least privilege-principen
-  * Skydd mot överbelastning via rate limiting och throttling
-
-* **Trafikhantering:**
-
-  * Rate limiting per API eller klient
-  * Throttling av samtidiga anrop
-  * Möjlighet till caching och optimerad routing
-  * Prioritering av kritiska endpoints
-
-* **Spårbarhet & loggning:**
-
-  * Alla API-anrop ska inkludera `request-id`
-  * Loggning och metrics samlas centralt i **Application Insights** för felsökning och kravverifiering
-
-* **Integration:**
-
-  * Frontend och externa klienter kommunicerar via API Management
-  * Backend-anrop går genom API Management för säkerhet och spårbarhet
-  * Loggar används för analys, felsökning och incidenthantering
 
 ## Entra ID-struktur
 
