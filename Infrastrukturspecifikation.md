@@ -479,7 +479,7 @@
 
   * Automatisk build och test vid varje kodändring
   * Kontinuerlig integration för att tidigt upptäcka fel
-  * Kontinuerlig deployment till test- och produktionsmiljöer
+  * Kontinuerlig deployment till dev- och produktionsmiljöer
   * Tydlig koppling mellan kodändringar och driftsatt version
 
 ---
