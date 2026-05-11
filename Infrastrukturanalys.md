@@ -73,7 +73,7 @@ Eftersom vi använder:
 
 ## 🖥 Azure App Service (hosting backend)
 
-* **Beskrivning:** PaaS-tjänst för att köra backend-API:er. Hanterar OS, TLS/HTTPS, autoskalning och backup.
+* **Beskrivning:** PaaS-tjänst för att köra backend-API:er. Hanterar OS, TLS/HTTPS, samt autoskalning.
 * **MVP-användning:** Basic-plan
 * **Kostnad:** 150 – 300 kr/mån
 
