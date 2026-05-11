@@ -466,7 +466,7 @@
 * **Azure:**
 
   * Tillhandahåller miljöer och deployments
-  * Deployment-mål inkluderar Azure App Service, Azure SQL Database och Azure Blob Storage
+  * Deployment-mål inkluderar Azure Static Web Apps (frontend) och Azure App Service (backend)
   * Säker hantering av hemligheter via Azure Key Vault
 
 * **Java:**
