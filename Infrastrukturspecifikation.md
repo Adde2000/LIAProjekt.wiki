@@ -620,7 +620,7 @@
 
 ### API
 
-* Azure exponerar API via API Management
+* Azure exponerar API och skyddas genom en App Registration i Microsoft Entra ID.
 * Java implementerar endpoints enligt kravspec
 
 ### Databas
