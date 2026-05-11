@@ -266,8 +266,8 @@ Eftersom vi använder:
 * Backend: **Azure App Service**  
   Kör backend-API:er och affärslogik med autoskalning och hanterad drift
 
-* Ingress: **Azure Front Door**  
-  Global entry point med routing, CDN, TLS-terminering och WAF-skydd
+* CDN: **Azure Front Door**  
+  Används enbart som CDN för leverans och distribution av video- och filmaterial, inklusive cachehantering och optimerad innehållsleverans.
 
 * Identity: **Microsoft Entra ID**  
   SSO, användare, grupper och rollbaserad åtkomst (RBAC)
