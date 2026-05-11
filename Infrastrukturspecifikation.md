@@ -291,7 +291,7 @@
 
 * **Azure:**
 
-  * Automatisk identitet kopplad till resurser (t.ex. App Service)
+  * Automatisk identitet kopplad till resurser (App Service)
   * Hantering av autentisering mot andra Azure-tjänster
   * Rotation av credentials hanteras automatiskt
   * Övervakning via Azure Monitor och Application Insights
