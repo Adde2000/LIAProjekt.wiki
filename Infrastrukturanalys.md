@@ -79,7 +79,7 @@ Eftersom vi använder:
 
 ---
 
-## 🖥 Azure App Service (hosting backend)
+## 🖥 Azure App Service (backend hosting)
 
 * **Beskrivning:** PaaS-tjänst för att köra backend-API:er. Hanterar OS, TLS/HTTPS, samt autoskalning.
 * **MVP-användning:** Basic-plan
