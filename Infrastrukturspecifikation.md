@@ -126,7 +126,7 @@
   * HTTPS (TLS 1.2+) för säker leverans av innehåll
   * Optimerad bandbreddsanvändning genom caching vid edge
 
-* **Frontend / JavaScript:**
+* **Frontend (JavaScript):**
 
   * Hämtar video- och filresurser direkt via CDN-URL:er
   * Ingen direkt backend-interaktion krävs för filleverans
