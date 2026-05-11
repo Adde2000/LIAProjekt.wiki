@@ -61,7 +61,7 @@
 * **CI/CD:**
 
   * Automatisk build och deployment vid kodändring
-  * Koppling till test- och produktionsmiljö
+  * Koppling till devolopement och produktionsmiljö
   * Versionsstyrning i linje med backend
 
 * **Begränsning:**
