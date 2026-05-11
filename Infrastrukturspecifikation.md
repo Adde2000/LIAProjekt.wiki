@@ -658,7 +658,7 @@
 
 ### Autentisering
 
-* Azure tillhandahåller Entra ID och app registrations
+* Azure tillhandahåller Entra ID och App Registrations
 * Java implementerar OAuth2/OIDC och tokenhantering
 
 ### API
