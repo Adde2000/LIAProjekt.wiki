@@ -215,7 +215,7 @@
 
   * SSO och MFA via **Entra ID** (obligatoriskt)
   * Conditional Access för betrodda regioner och blockering av riskinloggningar
-  * Nätverkssäkerhet ska implementeras med WAF (Web Application Firewall) och private endpoints
+  * Nätverkssäkerhet ska implementeras med private endpoints för att begränsa åtkomst till interna nätverk och skydda resurser från exponering mot internet
   * **Azure Virtual Network (VNet)** används för att isolera och segmentera resurser inom en säker nätverkszon
   * **Private Endpoints** används för att säkerställa att trafik till Azure-tjänster (t.ex. SQL Database, Key Vault och Storage) sker över privat nätverk och inte exponeras publikt
   * **Azure DDoS Protection** skyddar mot distribuerade överbelastningsattacker på nätverksnivå
