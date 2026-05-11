@@ -365,8 +365,8 @@
 
 * **Systemkonton:**
 
-  * `no-reply@företag.se`
-  * `support@företag.se`
+  * `no-reply@CampusMolndal.onmicrosoft.com`
+  * `support@CampusMolndal.onmicrosoft.com`
 
 * **Funktionalitet:**
 
