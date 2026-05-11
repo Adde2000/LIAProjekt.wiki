@@ -313,7 +313,7 @@ I praktiken ser det ut så här:
 * **AI (Azure OpenAI)** används för att köra AI-modeller och intelligenta funktioner i applikationen. MOV ansvarar för att övervaka användning, åtkomstkontroller och säkerställa att AI-tjänster integreras på ett säkert sätt.
 * **Samarbete (Teams + SharePoint)** används för intern kommunikation, dokumenthantering och samarbetsflöden. MOV övervakar åtkomst, behörigheter och säkerställer att data delas på ett korrekt och säkert sätt.
 * **CI/CD via GitHub Actions** gör deployment automatiskt. MOV kontrollerar pipeline-loggar och hanterar eventuella fel.
-* **Nätverk och säkerhet** täcks av MOV genom Virtual Network, medan grundläggande skydd och DDoS hanteras av Azure.
+* **Nätverk och säkerhet** täcks av MOV genom Virtual Network, medans grundläggande skydd och DDoS hanteras av Azure.
 * **Övervakning** sker med Azure Monitor och Application Insights, där MOV övervakar applikation, databaser, nätverk och Service Bus-köer.
 
 **Sammanfattning:** MOV:s roll handlar om övervakning, åtkomstadministration, logghantering, köer och pipelines samt att säkerställa att tjänster fungerar. Själva serverdriften, patchning, autoskalning och grundläggande konfiguration sköts automatiskt av Azure, och backup/återställning hanteras av PaaS-tjänsterna, men MOV kan ingripa vid incidenter.
