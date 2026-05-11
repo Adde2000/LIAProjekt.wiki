@@ -138,7 +138,6 @@
   * Begränsad åtkomst till Blob Storage via kontrollerade CDN-endpoints
   * SAS-token (Shared Access Signature) används för säker och tidsbegränsad åtkomst till Blob Storage-resurser
   * Ingen exponering av interna lagringskonton direkt mot klient
-  * Möjlighet till ytterligare skydd via signed URLs och åtkomstpolicyer
 
 * **Integration:**
 
