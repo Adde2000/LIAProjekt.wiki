@@ -35,7 +35,6 @@
   * HTTPS (TLS 1.2+) som standard
   * Routing för SPA (Single Page Application)
   * CDN används som primär leveranskanal för frontend och videofiler för att säkerställa global prestanda och effektiv distribution av media
-  * CDN utgör även den enda publika ingresspunkten för frontend-applikationen, vilket innebär att all användartrafik till applikationen sker via CDN-lagret
 
 * **Frontend (JavaScript):**
 
