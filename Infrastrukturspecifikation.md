@@ -335,7 +335,7 @@
 
 * **Syfte:** Säkerställa centraliserad och säker identitetshantering med autentisering och auktorisering via Entra ID, inklusive stöd för SSO, MFA och rollbaserad åtkomst till applikationens resurser.
 
-* **Tenant:** `företag.se`
+* **Tenant:** **CampusMolndal.onmicrosoft.com**
 
 * **Roller (anpassade efter systemet):**
 
