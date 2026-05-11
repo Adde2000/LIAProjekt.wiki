@@ -4,7 +4,7 @@
 
 * **Azure:** Microsoft Azure (hosting, databas, nätverk)
 * **Azure:** Azure Static Web Apps (hosting av frontend med UI för kurser, tester och AI-interaktion, global distribution och CI/CD)
-* **Azure:** Azure Front Door (global distribution och caching av frontend och videoinnehåll, samt skydd som enda publika ingresspunkt)
+* **Azure:** Azure Front Door (global distribution och caching av frontend och videoinnehåll)
 * **Azure:** Azure App Service (hosting av backend sker i Azure App Service med ansvar för drift, patchning, autoskalning och säker åtkomst via HTTPS, inklusive Managed Identity-integration)
 * **Azure:** Azure Functions (serverless workers för Service Bus och bakgrundsjobb såsom e-post och notifieringar)
 * **Azure:** Azure API Management (API-exponering och säkerhet)
