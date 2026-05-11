@@ -71,6 +71,14 @@ Eftersom vi använder:
 
 # 🧩 Nödvändiga tjänster
 
+## 🌐 Azure Static Web Apps (frontend hosting)
+
+* **Beskrivning:** Hostar frontend-applikationen som statisk webbapp med global distribution och CI/CD-integration.
+* **MVP-användning:** Frontend (React/Angular/Vue)
+* **Kostnad:** 0 – 50 kr/mån
+
+---
+
 ## 🖥 Azure App Service (hosting backend)
 
 * **Beskrivning:** PaaS-tjänst för att köra backend-API:er. Hanterar OS, TLS/HTTPS, samt autoskalning.
@@ -79,13 +87,11 @@ Eftersom vi använder:
 
 ---
 
-## 🌐 Azure Static Web Apps (frontend hosting)
+## 🌐 Azure Front Door (CDN)
 
-* **Beskrivning:** Hostar frontend-applikationen som statisk webbapp med global distribution och CI/CD-integration.
-* **MVP-användning:** Frontend (React/Angular/Vue)
-* **Kostnad:** 0 – 50 kr/mån
-
----
+* **Beskrivning:** Används för leverans av statiska filer som video, bilder och dokument med låg latens globalt. Innehåll lagras i Blob Storage och distribueras via CDN.
+* **MVP-användning:** Endast distribution av media och filer.
+* **Kostnad:** 20 – 120 kr/mån (beroende på trafikvolym)
 
 ## 🗄 Azure SQL Database (relationsdatabas för applikationens data)
 
@@ -140,14 +146,6 @@ Eftersom vi använder:
   * Hanterar t.ex. e-postutskick och asynkrona tasks
   * **MVP-användning:** Consumption plan
   * **Kostnad:** 0 – 30 kr/mån
-
----
-
-## 🌐 Azure Front Door (CDN)
-
-* **Beskrivning:** Används för leverans av statiska filer som video, bilder och dokument med låg latens globalt. Innehåll lagras i Blob Storage och distribueras via CDN.
-* **MVP-användning:** Endast distribution av media och filer.
-* **Kostnad:** 20 – 120 kr/mån (beroende på trafikvolym)
 
 
 ---
