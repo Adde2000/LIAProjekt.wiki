@@ -729,7 +729,7 @@
 
 * **Frontend:** Byggs i **JavaScript** och hostas i **Azure Static Web Apps**. Den hanterar UI för kurser, tester och AI-interaktion, applikationsstate samt autentiseringstokens från Entra ID. All kommunikation sker via backend-API:er.
 
-**CDN / Front Door:** används som ett globalt CDN-lager för att effektivt distribuera mediafiler och statiska resurser. Genom att leverera video och annat innehåll via CDN säkerställs låg latens, hög prestanda och snabb åtkomst för användare världen över.
+* ** Azure Front Door (CDN):** används som ett globalt CDN-lager för att effektivt distribuera mediafiler och statiska resurser. Genom att leverera video och annat innehåll via CDN säkerställs låg latens, hög prestanda och snabb åtkomst för användare världen över.
 
 * **Backend-integrationer:** All affärslogik och externa integrationer sker via Java-backend i App Service, som kommunicerar med databaser, storage, AI, e-post och kösystem via säkra Azure-tjänster.
 
