@@ -663,7 +663,7 @@
 
 ### API
 
-* Azure exponerar API och skyddas genom en App Registration i Microsoft Entra ID.
+* Azure exponerar API och skyddas genom App Registration i Microsoft Entra ID.
 * Java implementerar endpoints enligt kravspec
 
 ### Databas
