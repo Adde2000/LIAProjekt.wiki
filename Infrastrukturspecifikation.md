@@ -112,10 +112,6 @@
 
 ---
 
-Här är den i ren kopierbar form:
-
----
-
 ## 🌍 Azure Front Door (CDN för media och filer)
 
 * **Syfte:**
