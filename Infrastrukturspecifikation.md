@@ -112,6 +112,55 @@
 
 ---
 
+Här är den i ren kopierbar form:
+
+---
+
+## 🌍 Azure Front Door (CDN för media och filer)
+
+* **Syfte:**
+  Tillhandahålla global CDN-distribution för statiska filer och media (främst video och dokument) från Azure Blob Storage för att säkerställa snabb och skalbar leverans till användare oavsett geografisk plats.
+
+* **Azure:**
+
+  * Azure Front Door används som CDN-lager för distribution av mediafiler
+  * Integreras med Azure Blob Storage som origin för video och filer
+  * Edge-caching av statiska mediaresurser (t.ex. video, kursmaterial, PDF:er)
+  * Global distribution via närmaste edge-nod för minskad latency
+  * HTTPS (TLS 1.2+) för säker leverans av innehåll
+  * Optimerad bandbreddsanvändning genom caching vid edge
+
+* **Frontend / JavaScript:**
+
+  * Hämtar video- och filresurser direkt via CDN-URL:er
+  * Ingen direkt backend-interaktion krävs för filleverans
+  * Snabb uppspelning av video genom edge-cached innehåll
+
+* **Säkerhet:**
+
+  * HTTPS (TLS 1.2+) för all mediaöverföring
+  * Begränsad åtkomst till Blob Storage via kontrollerade CDN-endpoints
+  * SAS-token (Shared Access Signature) används för säker och tidsbegränsad åtkomst till Blob Storage-resurser
+  * Ingen exponering av interna lagringskonton direkt mot klient
+  * Möjlighet till ytterligare skydd via signed URLs och åtkomstpolicyer
+
+* **Integration:**
+
+  * Azure Blob Storage (origin storage för video och filer)
+  * Azure Static Web Apps (frontend konsumerar CDN-resurser)
+  * Azure App Service (backend kan ladda upp och hantera filer)
+  * Azure Monitor för spårning av trafik och cache-hit ratio
+
+* **Prestanda & skalning:**
+
+  * Global edge-caching för låg latency video-streaming
+  * Avlastar backend och Blob Storage från upprepade nedladdningar
+  * Skalar automatiskt med användartrafik utan påverkan på backend
+  * Optimerad leverans för stora filer och video-innehåll
+
+---
+
+
 ## 🗄 Azure SQL Database
 
 * **Syfte:**
