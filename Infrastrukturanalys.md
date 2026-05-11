@@ -93,6 +93,8 @@ Eftersom vi använder:
 * **MVP-användning:** Endast distribution av media och filer.
 * **Kostnad:** 20 – 120 kr/mån (beroende på trafikvolym)
 
+---
+
 ## 🗄 Azure SQL Database (relationsdatabas för applikationens data)
 
 * **Beskrivning:** Hanterad relationsdatabas för app-data. Backup, patchning och prestanda sköts av Azure.
