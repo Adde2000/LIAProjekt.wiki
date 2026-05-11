@@ -349,6 +349,7 @@ För MVP börjar vi initialt deploya allt manuellt via portalen, men Terraform g
 
 App Service kan använda Managed Identity för att:
 
+* Autentisera mot Azure Blob Storage
 * Autentisera mot Azure SQL Database
 * Autentisera mot Azure Key Vault
 * Autentisera mot Service Bus (för asynkrona e-postutskick)
@@ -394,6 +395,6 @@ Eftersom vi valde att köra App Service istället för containerbaserade tjänst
 
 * Reverse Proxy: Inte nödvändig för MVP, App Service hanterar routing och TLS.
 * Infrastructure as Code: Använd Terraform senare för reproducerbarhet och framtida skalning.
-* Managed Identity: Används mot SQL, Key Vault och Service Bus.
+* Managed Identity: Används mot Blob Storage, SQL, Key Vault och Service Bus.
 * Azure Service Bus: Hanterar asynkrona e-postutskick och gör drift enklare och robust.
 * Azure Container Registry: Inte relevant för MVP, deploy sker via Azure DevOps Pipeline.
