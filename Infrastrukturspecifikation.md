@@ -34,7 +34,7 @@
   * Automatisk deployment via CI/CD (GitHub Actions)
   * HTTPS (TLS 1.2+) som standard
   * Routing för SPA (Single Page Application)
-  * CDN används som primär leveranskanal för frontend och videofiler för att säkerställa global prestanda och effektiv distribution av media
+  * CDN används som primär leveranskanal för videofiler för att säkerställa global prestanda och effektiv distribution av media
 
 * **Frontend (JavaScript):**
 
