@@ -305,7 +305,7 @@ I praktiken ser det ut så här:
 * **Azure Functions (backend workers)** används för serverless bakgrundsprocesser och eventdrivna jobb tillsammans med **Azure Service Bus**, såsom e-postutskick, köhantering och AI-processer. MOV övervakar körningar, fel, retries och integrationer.
 * **App Service** tar hand om operativsystem, TLS/HTTPS, routing och autoskalning. MOV ansvarar för att övervaka prestanda (CPU, minne, responstider), loggar och att vid behov initiera återställningar.
 * **Databasen (Azure SQL)** hanteras av Azure vad gäller backup, patchning och drift. MOV övervakar prestanda, lagring och åtkomstkontroller.
-* **Managed Identity** gör att applikationen kan autentisera sig mot SQL, Key Vault och Service Bus utan hårdkodade credentials. MOV säkerställer att identiteter har rätt roller och behörigheter.
+* **Managed Identity** gör att applikationen kan autentisera sig mot Blob Storage, SQL, Key Vault och Service Bus utan hårdkodade credentials. MOV säkerställer att identiteter har rätt roller och behörigheter.
 * **Entra ID** hanterar användarautentisering och applikationsbehörigheter. MOV ansvarar för att konfigurera roller, grupper och säkerhetsprinciper samt övervaka autentiseringsproblem.
 * **Azure Key Vault** används för säker lagring av hemligheter och API-nycklar. MOV konfigurerar åtkomstpolicyer, övervakar åtkomst och säkerställer att känslig information hanteras korrekt.
 * **Azure Blob Storage** används för lagring och åtkomst av stora filer och media. MOV övervakar lagring, åtkomstkontroller och säkerställer att data hanteras på ett säkert sätt.
