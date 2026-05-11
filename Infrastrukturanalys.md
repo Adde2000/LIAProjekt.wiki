@@ -143,11 +143,12 @@ Eftersom vi använder:
 
 ---
 
-## 🌐 Azure Front Door (CDN + ingress)
+## 🌐 Azure Front Door (CDN)
 
-* **Beskrivning:** Global ingresspunkt för all trafik till systemet. Hanterar routing, TLS-terminering, CDN och WAF-skydd.
-* **MVP-användning:** Single entry point för frontend och backend
-* **Kostnad:** 50 – 150 kr/mån
+* **Beskrivning:** Används för leverans av statiska filer som video, bilder och dokument med låg latens globalt. Innehåll lagras i Blob Storage och distribueras via CDN.
+* **MVP-användning:** Endast distribution av media och filer.
+* **Kostnad:** 20 – 120 kr/mån (beroende på trafikvolym)
+
 
 ---
 
@@ -173,12 +174,6 @@ Eftersom vi använder:
 
   * Isolerar och skyddar trafik
   * **Kostnad:** 36 kr/mån
-
-* **Web Application Firewall (WAF)**
-
-  * Skyddar mot vanliga webbattacker
-  * **MVP-användning:** via Azure Front Door
-  * **Kostnad:** ingår i Front Door
 
 ---
 
