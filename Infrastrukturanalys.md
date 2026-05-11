@@ -189,7 +189,7 @@ Eftersom vi använder:
 
 ## 🔄 GitHub Actions (CI/CD)
 
-* **Beskrivning:** Automatiserad bygg, test och deployment av frontend, backend och worker-flöden via GitHub Actions.
+* **Beskrivning:** Automatiserad bygg, test och deployment av frontend och backend via GitHub Actions.
 * **MVP-användning:** Gratisnivå räcker
 * **Kostnad:** Ingår
 
