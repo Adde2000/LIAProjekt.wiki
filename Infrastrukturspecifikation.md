@@ -157,7 +157,7 @@
   * **Azure Blob Storage** har inbyggd dataredundans versioning/soft delete, vilket skyddar mot oavsiktlig radering eller korruption av filer.
   * Backup- och återställningsmekanismer är fullt hanterade av Azure och kräver ingen egen backup-infrastruktur för applikationslagret.
 
-* **CI/CD (ersätter App Service-backup):**
+* **CI/CD:**
 
   * Applikationen återställs via **GitHub Actions deployment pipelines** snarare än traditionella backups.
   * Infrastruktur och kod är versionsstyrd, vilket gör att en stabil version alltid kan deployas om vid behov.
