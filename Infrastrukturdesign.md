@@ -115,8 +115,6 @@
 * Alla privata resurser är helt isolerade från internet
 * Default deny överallt för maximal säkerhet
 
-Här är hela strukturen igen, med alla tidigare delar och med de senaste ändringarna inkluderade (utan ansvarsfördelnings- och CI/CD-flödestabeller samt utan siffror i SharePoint).
-
 ---
 
 # Teams-struktur
