@@ -311,7 +311,6 @@
   * Databashantering via Azure SQL Database
   * Fillagring och mediahantering via Azure Blob Storage
   * Hosting av backend via Azure App Service
-  * API-exponering och hantering via Azure API Management
 
 * **Java:**
 
