@@ -267,7 +267,7 @@ Eftersom vi använder:
   Kör backend-API:er och affärslogik med autoskalning och hanterad drift
 
 * CDN: **Azure Front Door**  
-  Används enbart som CDN för leverans och distribution av video- och filmaterial, inklusive cachehantering och optimerad innehållsleverans.
+  Används enbart som CDN för leverans och distribution av video- och filmaterial, inklusive cachehantering och optimerad innehållsleverans
 
 * Identity: **Microsoft Entra ID**  
   SSO, användare, grupper och rollbaserad åtkomst (RBAC)
