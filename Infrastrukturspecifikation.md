@@ -230,7 +230,7 @@
 * **Java:**
 
   * Hantera uppladdning och nedladdning av filer
-  * Generera säkra åtkomstlänkar (SAS tokens)
+  * Generera säkra åtkomstlänkar (SAS-tokens)
   * Hantera metadata kopplat till filer
 
 * **Säkerhet:**
