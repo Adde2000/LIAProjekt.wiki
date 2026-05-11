@@ -397,4 +397,4 @@ Eftersom vi valde att köra App Service istället för containerbaserade tjänst
 * Infrastructure as Code: Använd Terraform senare för reproducerbarhet och framtida skalning.
 * Managed Identity: Används mot Blob Storage, SQL, Key Vault och Service Bus.
 * Azure Service Bus: Hanterar asynkrona e-postutskick och gör drift enklare och robust.
-* Azure Container Registry: Inte relevant för MVP, deploy sker via Azure DevOps Pipeline.
+* Azure Container Registry: Inte relevant för MVP, deploy sker via GitHub Actions.
