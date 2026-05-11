@@ -585,7 +585,7 @@
 
   * Automatisk omstart vid fel
   * Backup och restore av app och databas
-  * Kontinuerlig övervakning av App Service-instanser, SQL Database och Blob Storage
+  * Kontinuerlig övervakning av App Service-instans, SQL Database och Blob Storage, samt övriga tjänster.
   * Loggning av incidenter och larm till MOV-teamet
 
 * **MOV-teamets ansvar:**
