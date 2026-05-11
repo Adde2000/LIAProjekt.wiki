@@ -154,7 +154,7 @@ Eftersom vi använder:
 
 ## 📦 Azure Blob Storage (filer och video)
 
-* **Beskrivning:** Lagring av filer, dokument och video med möjlighet till direktåtkomst från systemet.
+* **Beskrivning:** Lagring av filer, dokument och video.
 * **MVP-användning:** 10–50 GB
 * **Kostnad:** 10 – 50 kr/mån
 
