@@ -310,7 +310,7 @@
 
 * **Integration:**
 
-  * Används för åtkomst till Azure SQL Database, Key Vault, Service Bus och Blob Storage
+  * Används för åtkomst till Azure SQL Database, Azure OpenAI, Key Vault, Service Bus och Blob Storage
   * Integrerad med Azure App Service
   * Loggning via Application Insights
 
