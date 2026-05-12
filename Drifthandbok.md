@@ -1,4 +1,4 @@
-# 📘 Driftshandbok – Version 1.0
+# 📘 Driftshandbok
 
 ## 🎯 Syfte
 
