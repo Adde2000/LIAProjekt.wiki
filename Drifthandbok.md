@@ -306,7 +306,7 @@ Driftmiljön är helt molnbaserad och bygger på Azure-hanterade tjänster. MOV-
 Systemet är designat för:
 
 * hög tillgänglighet
-* automatisk skalning
+* automatisk skaling
 * snabb återställning
 * säker åtkomst via Entra ID
 * robust loggning och spårbarhet
