@@ -11,7 +11,7 @@ Denna driftshandbok beskriver hur systemet driftas, övervakas och hanteras i pr
 Systemet är en molnbaserad plattform byggd på Microsoft Azure och består av:
 
 * Frontend i Azure Static Web Apps
-* Backend i Azure App Service (Java)
+* Backend i Azure App Service
 * Databas i Azure SQL Database
 * Filer och media i Azure Blob Storage
 * Asynkrona flöden via Azure Service Bus + Azure Functions
