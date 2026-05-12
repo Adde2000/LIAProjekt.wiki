@@ -64,7 +64,7 @@
 
   * App: `10.0.1.0/24`
   * Private endpoints: `10.0.2.0/24`
-* Endast App Service är publik
+* Endast App Service och Service Bus (kräver Premium för Private Endpoints) är publik
 * All data och backend är privat och skyddad
 
 # Säkerhetsgrupper (NSG)
