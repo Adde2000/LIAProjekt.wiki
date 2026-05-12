@@ -1,6 +1,6 @@
 # Azure-arkitekturdiagram
 
-[![Min bild](https://github.com/user-attachments/assets/d29b6951-9141-4219-abae-6a5a55f61ffd)](https://github.com/user-attachments/assets/d29b6951-9141-4219-abae-6a5a55f61ffd)
+<img width="860" height="984" alt="azure_arkitektur" src="https://github.com/user-attachments/assets/e7cab14f-fc47-4808-b2e2-fd052356e56f" />
 
 # Nätverkssegmentering
 
