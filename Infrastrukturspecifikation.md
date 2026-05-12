@@ -263,7 +263,7 @@
   * **Private Endpoints** används för att säkerställa att trafik till Azure-tjänster (SQL Database, Azure OpenAI, Key Vault och Storage) sker över privat nätverk och inte exponeras publikt
   * **Azure DDoS Protection** skyddar mot distribuerade överbelastningsattacker på nätverksnivå
   * Hemligheter (API-nycklar) lagras säkert i **Azure Key Vault**
-  * **Managed Identity** används för säker autentisering mot Azure-tjänster (Service Bus, SQL Database, Key Vault, Blob Storage) utan hårdkodade credentials
+  * **Managed Identity** används för säker autentisering mot Azure-tjänster (Service Bus, SQL Database, Azure OpenAI, Key Vault, Blob Storage) utan hårdkodade credentials
   * Loggning och övervakning via **Azure Monitor & Application Insights**
 
 * **Java:**
