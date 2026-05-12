@@ -94,11 +94,10 @@
 
 ## 3. NSG – snet-private (`nsg-private`)
 
-| Regel        | Riktning | Källa    | Destination       | Port       | Tillåt | Syfte                              |
-| ------------ | -------- | -------- | ----------------- | ---------- | ------ | ---------------------------------- |
-| Allow-App-In | Inbound  | snet-app | Private Endpoints | 443 / 1433 | Ja     | Endast app får nå privata resurser |
-| Deny-All-In  | Inbound  | Any      | Any               | Any        | Nej    | Blockerar all direkt åtkomst       |
-| Deny-All-Out | Outbound | Any      | Any               | Any        | Nej    | Förhindrar all utgående trafik     |
+| Regel                         | Riktning | Källa       | Destination | Port      | Tillåt | Syfte                                                                                                            |
+| ----------------------------- | -------- | ----------- | ----------- | --------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| Allow-App-To-PrivateResources | Inbound  | 10.0.1.0/24 | 10.0.2.0/24 | 443, 1433 | Ja     | Tillåter endast App Service att nå privata resurser (Azure Key Vault, Azure SQL Database, Storage, Azure OpenAI) |
+| Deny-All-Inbound              | Inbound  | Any         | Any         | Any       | Nej    | Blockerar all direkt åtkomst till privata resurser                                                               |
 
 ---
 
