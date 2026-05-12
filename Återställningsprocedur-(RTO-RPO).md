@@ -1,8 +1,10 @@
 # 📘 Återställningsprocedur (RTO/RPO)
 
-## Syfte
+## 🎯 Syfte
 
-Syftet med återställningsproceduren är att säkerställa att systemet kan återställas snabbt, säkert och kontrollerat vid incidenter såsom:
+Denna återställningsprocedur beskriver hur systemet återställs vid incidenter för att säkerställa snabb, säker och kontrollerad återgång till normal drift.
+
+Återställningen omfattar scenarier såsom:
 
 * systemfel
 * dataförlust
@@ -11,25 +13,56 @@ Syftet med återställningsproceduren är att säkerställa att systemet kan åt
 * driftstörningar i Azure-tjänster
 * säkerhetsincidenter
 
-Dokumentationen definierar:
+Dokumentet definierar:
 
-* återställningsmål (RTO/RPO)
+* RTO/RPO-mål
 * ansvarsfördelning
-* återställningsprocesser
-* prioriteringsordning
+* återställningsstrategier per komponent
 * verifiering efter återställning
+* test av återställningsförmåga
 
 ---
 
-# 📊 Definitioner
+# 🧭 Systemöversikt
+
+Återställningsarkitekturen bygger på Azure-hanterade tjänster och CI/CD-baserad deployment:
+
+* Azure Static Web Apps (frontend återställning via GitHub Actions)
+* Azure App Service (backend rollback och redeployment)
+* Azure SQL Database (Point-in-Time Restore)
+* Azure Blob Storage (versioning och soft delete)
+* Azure Service Bus (kö-återställning och replay)
+* Azure Functions (worker-recovery)
+* Azure OpenAI (API-återkoppling via backend)
+* Azure Key Vault (secret rotation vid incident)
+* Azure Monitor & Application Insights (övervakning och loggning)
+* GitHub Actions (CI/CD och rollback)
+
+---
+
+# 👥 Ansvarsfördelning
+
+| Område                           | Ansvar                       |
+| -------------------------------- | ---------------------------- |
+| Infrastruktur och Azure-tjänster | MOV-team                     |
+| Incidenthantering                | MOV-team                     |
+| Databasåterställning             | MOV-team                     |
+| Backend deployment/rollback      | Java-team                    |
+| Frontend deployment              | Java-team                    |
+| Säkerhetsincidenter              | MOV-team + säkerhetsansvarig |
+| Övervakning och larm             | MOV-team                     |
+
+---
+
+# 📊 RTO/RPO Definitioner
 
 ## RTO — Recovery Time Objective
 
-Maximal accepterad tid som systemet får vara otillgängligt innan återställning måste vara genomförd.
+Maximal tid systemet får vara otillgängligt innan återställning är genomförd.
 
 ## RPO — Recovery Point Objective
 
-Maximal accepterad mängd data som får gå förlorad vid incident.
+Maximal mängd data som får gå förlorad vid incident.
 
 ---
 
@@ -40,52 +73,38 @@ Maximal accepterad mängd data som får gå förlorad vid incident.
 | Frontend (Static Web Apps)  | < 30 min   | 0 min    |
 | Backend (App Service)       | < 60 min   | 0 min    |
 | Azure SQL Database          | < 60 min   | < 5 min  |
-| Blob Storage                | < 60 min   | < 15 min |
+| Azure Blob Storage          | < 60 min   | < 15 min |
 | Azure Service Bus           | < 30 min   | < 5 min  |
 | Azure OpenAI                | < 60 min   | 0 min    |
-| CI/CD Pipelines             | < 60 min   | 0 min    |
+| CI/CD (GitHub Actions)      | < 60 min   | 0 min    |
 | Application Insights / Logs | < 4 timmar | < 15 min |
-
----
-
-# 🧩 Ansvarsfördelning
-
-| Område                           | Ansvar                       |
-| -------------------------------- | ---------------------------- |
-| Infrastruktur och Azure-tjänster | MOV-team                     |
-| Deployment och applikationskod   | Java-team                    |
-| Databasåterställning (Azure SQL) | MOV-team                     |
-| Incidenthantering                | MOV-team                     |
-| Övervakning och larm             | MOV-team                     |
-| GitHub Actions rollback          | Java-team                    |
-| Säkerhetsincidenter              | MOV-team + säkerhetsansvarig |
 
 ---
 
 # 🔄 Återställningsstrategi
 
-## 1. Frontend (Azure Static Web Apps)
+## 🌐 Frontend (Azure Static Web Apps)
 
 ### Återställningsmetod
 
-Frontend återställs genom:
+Frontend återställs via:
 
-* redeployment via GitHub Actions
-* rollback till tidigare release/tag
-* återpublicering av statiska filer
+* GitHub Actions rollback
+* redeployment av senaste stabila release
+* cache-invalidering via CDN
 
 ### Procedur
 
-1. Identifiera senaste stabila release
-2. Starta rollback via GitHub Actions
-3. Verifiera deployment-status
-4. Verifiera:
+1. Identifiera senaste stabila version
+2. Initiera rollback i GitHub Actions
+3. Verifiera deployment i Azure Static Web Apps
+4. Kontrollera:
 
-   * autentisering
-   * routing
+   * inloggning via Entra ID
    * API-kommunikation
-   * AI-funktioner
-5. Bekräfta tillgänglighet
+   * routing och SPA-funktionalitet
+   * AI-integration
+5. Bekräfta full funktionalitet
 
 ### RTO/RPO
 
@@ -94,142 +113,129 @@ Frontend återställs genom:
 
 ---
 
-# 🖥 Azure App Service
+## 🖥 Backend (Azure App Service)
 
-## Återställningsmetod
+### Återställningsmetod
 
-Backend återställs genom:
+* rollback via GitHub Actions
+* deployment slots (swap)
+* återställning av tidigare version
 
-* redeployment via GitHub Actions
-* deployment slots / swap
-* rollback till tidigare version
-
-## Procedur
+### Procedur
 
 1. Stoppa felaktig deployment
-2. Identifiera senaste stabila build
-3. Deploya tidigare release
+2. Identifiera stabil release
+3. Deploya tidigare version
 4. Verifiera:
 
-   * API-health checks
-   * Entra ID-autentisering
-   * SQL-anslutning
-   * Service Bus
-   * OpenAI-integration
+   * API health endpoints
+   * Entra ID autentisering
+   * Azure SQL anslutning
+   * Service Bus integration
+   * Azure OpenAI funktionalitet
 5. Övervaka logs i Application Insights
 
-## RTO/RPO
+### RTO/RPO
 
 * RTO: < 60 minuter
 * RPO: 0 minuter
 
 ---
 
-# 🗄 Azure SQL Database
+## 🗄 Azure SQL Database
 
-## Återställningsmetod
+### Återställningsmetod
 
-Azure SQL Database använder:
-
-* automatiserade backup
 * Point-in-Time Restore (PITR)
-* geo-redundant backup
+* automatiska backups
+* geo-redundant lagring
 
-## Procedur
+### Procedur
 
-1. Identifiera tidpunkt för incident
-2. Starta Point-in-Time Restore
-3. Återställ databas till ny instans
-4. Verifiera dataintegritet
-5. Uppdatera anslutningar vid behov
-6. Validera:
+1. Identifiera incidenttidpunkt
+2. Starta PITR-restore
+3. Skapa ny databasinstans
+4. Uppdatera anslutningssträngar
+5. Verifiera:
 
    * användardata
    * kursdata
    * testresultat
    * AI-konversationer
-7. Öppna system för användare
+6. Öppna system för användare
 
-## RTO/RPO
+### RTO/RPO
 
 * RTO: < 60 minuter
 * RPO: < 5 minuter
 
 ---
 
-# 📦 Azure Blob Storage
+## 📦 Azure Blob Storage
 
-## Återställningsmetod
+### Återställningsmetod
 
-Blob Storage använder:
-
-* soft delete
 * blob versioning
+* soft delete
+* redundant lagring
 
-## Procedur
+### Procedur
 
 1. Identifiera förlorade filer
-2. Återställ via:
-
-   * blob versioning
-   * soft delete
+2. Återställ via version eller soft delete
 3. Verifiera:
 
-   * videoåtkomst
+   * videofiler
    * dokument
    * metadata
-4. Verifiera CDN-cache
+4. Kontrollera CDN-cache
 
-## RTO/RPO
+### RTO/RPO
 
 * RTO: < 60 minuter
 * RPO: < 15 minuter
 
 ---
 
-# 📨 Azure Service Bus
+## 📨 Azure Service Bus
 
-## Återställningsmetod
-
-Service Bus använder:
+### Återställningsmetod
 
 * durable queues
 * dead-letter queue
 * retry policies
 
-## Procedur
+### Procedur
 
-1. Identifiera stoppade meddelanden
-2. Kontrollera dead-letter queue
+1. Kontrollera kö-status
+2. Analysera dead-letter queue
 3. Reprocessa meddelanden
-4. Starta om workers (Azure Functions)
+4. Starta om Azure Functions workers
 5. Verifiera:
 
-   * e-postutskick
+   * e-postflöden
    * notifieringar
    * köbearbetning
 
-## RTO/RPO
+### RTO/RPO
 
 * RTO: < 30 minuter
 * RPO: < 5 minuter
 
 ---
 
-# 🤖 Azure OpenAI
+## 🤖 Azure OpenAI
 
-## Återställningsmetod
+### Återställningsmetod
 
-Vid driftstörning:
-
-* fallback till sekundär deployment/region (framtida stöd)
 * återanslutning via backend
+* fallback via region (framtida stöd)
 
-## Procedur
+### Procedur
 
-1. Identifiera fel i AI-tjänst
-2. Kontrollera Azure-status
-3. Verifiera API-nycklar och Managed Identity
+1. Kontrollera Azure OpenAI status
+2. Verifiera API-nycklar i Key Vault
+3. Kontrollera Managed Identity access
 4. Starta om backend vid behov
 5. Verifiera:
 
@@ -237,7 +243,7 @@ Vid driftstörning:
    * personas
    * konversationshistorik
 
-## RTO/RPO
+### RTO/RPO
 
 * RTO: < 60 minuter
 * RPO: 0 minuter
@@ -250,15 +256,15 @@ Vid driftstörning:
 
 ### Procedur
 
-1. Isolera påverkad tjänst
-2. Inaktivera credentials/access
-3. Rotera secrets i Key Vault
-4. Verifiera loggar i:
+1. Isolera påverkad resurs
+2. Blockera åtkomst i Entra ID
+3. Rotera secrets i Azure Key Vault
+4. Analysera loggar i:
 
-   * Application Insights
    * Azure Monitor
+   * Application Insights
    * Entra ID logs
-5. Återställ system från verifierad version
+5. Återställ senaste säkra version
 6. Dokumentera incident
 
 ---
@@ -276,73 +282,92 @@ Vid driftstörning:
 
 ---
 
-# 📈 Verifiering efter återställning
+# 📊 Verifiering efter återställning
 
 ## Funktionella kontroller
 
-* Inloggning via Entra ID
-* API-respons
-* Databasåtkomst
-* Kursfunktioner
-* Tester
+* Entra ID inloggning
+* API-funktionalitet
+* databasåtkomst
 * AI-chat
-* Filuppladdning/nedladdning
-* E-postutskick
+* filhantering
+* e-postutskick
+* kurs- och testflöden
 
 ## Tekniska kontroller
 
-* Health endpoints
-* CPU/minne
-* SQL-anslutningar
-* Queue processing
-* Loggning fungerar
-* Front Door/CDN fungerar
+* CPU och minne
+* API latency
+* SQL queries
+* Service Bus köer
+* loggflöden
+* CDN och Front Door
 
 ---
 
 # 📋 Kommunikationsplan
 
-## Vid incident
+## Ansvar vid incident
 
-| Roll              | Ansvar                |
-| ----------------- | --------------------- |
-| MOV-team          | Incidentkoordinering  |
-| Java-team         | Teknisk återställning |
-| Driftansvarig     | Statusuppdateringar   |
-| Säkerhetsansvarig | Säkerhetsbedömning    |
+| Roll              | Ansvar               |
+| ----------------- | -------------------- |
+| MOV-team          | Incidentkoordinering |
+| Java-team         | Återställning        |
+| Driftansvarig     | Statuskommunikation  |
+| Säkerhetsansvarig | Riskbedömning        |
 
 ## Kommunikationskanaler
 
-* Teams
-* E-post
-* Incidentkanal
+* Microsoft Teams
 * Azure Monitor alerts
+* Incidentkanal
+* E-post
 
 ---
 
 # 🧪 Test av återställning
 
-## Rekommendation
+## Återkommande tester
 
-Återställningsprocedurer ska testas regelbundet:
-
-| Test                 | Frekvens      |
-| -------------------- | ------------- |
-| SQL restore test     | Kvartalsvis   |
-| Deployment rollback  | Varje release |
-| Blob restore         | Kvartalsvis   |
-| Service Bus recovery | Kvartalsvis   |
-| DR-övning            | 1 gång per år |
+| Test                 | Frekvens          |
+| -------------------- | ----------------- |
+| SQL restore test     | Kvartalsvis       |
+| Blob restore test    | Kvartalsvis       |
+| Service Bus recovery | Kvartalsvis       |
+| Deployment rollback  | Vid varje release |
+| DR-övning            | 1 gång per år     |
 
 ---
 
-# ✅ Sammanfattning
+# 📈 Skalning & tillgänglighet
 
-Systemet använder Azure-hanterade återställningsmekanismer tillsammans med CI/CD-baserad redeployment för att säkerställa:
+* Azure-tjänster hanterar automatisk skalning
+* CI/CD möjliggör snabb återställning
+* CDN avlastar media och frontend
+* köbaserade system (Service Bus) isolerar fel
 
-* hög tillgänglighet
+---
+
+# 🧯 Disaster Recovery (DR)
+
+Vid större incident:
+
+1. Identifiera påverkat system
+2. Aktivera restore (PITR / rollback)
+3. Starta om beroende tjänster
+4. Verifiera systemfunktionalitet
+5. Eskalera till MOV-team
+
+---
+
+# 📌 Sammanfattning
+
+Återställningsstrategin bygger på Azure-native recovery, kombinerat med CI/CD-baserad rollback via GitHub Actions.
+
+Systemet är designat för:
+
 * snabb återställning
 * minimal dataförlust
-* spårbar incidenthantering
-
-Kritiska komponenter såsom Azure SQL Database, Blob Storage och Service Bus använder inbyggda redundans- och återställningsfunktioner, medan frontend och backend återställs via versionshanterade deployments genom GitHub Actions.
+* hög tillgänglighet
+* robust incidenthantering
+* full spårbarhet via loggning och övervakning
