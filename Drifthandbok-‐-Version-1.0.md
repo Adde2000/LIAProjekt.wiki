@@ -254,7 +254,7 @@ Vid fel:
 
 ## Applikation
 
-* Återställs via Git version + CI/CD
+* Återställs via GitHub + CI/CD
 
 ---
 
