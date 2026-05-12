@@ -92,7 +92,7 @@
 
 * **Säkerhet:**
 
-  * Managed Identity för säker åtkomst mot Azure SQL Database, Service Bus, Blob Storage och Azure Key Vault
+  * Managed Identity för säker åtkomst mot Azure SQL Database, Service Bus, Azure OpenAI, Blob Storage och Azure Key Vault
   * TLS 1.2+
   * API-autentisering via Entra ID / OAuth2
   * Loggning av `request-id` och `user-id`
