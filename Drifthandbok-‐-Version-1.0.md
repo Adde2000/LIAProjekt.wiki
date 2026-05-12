@@ -116,7 +116,6 @@ Systemet övervakas via:
 
 * Query performance
 * DTU/vCore usage
-* Connection errors
 
 ---
 
