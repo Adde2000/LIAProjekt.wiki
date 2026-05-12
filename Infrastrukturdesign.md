@@ -80,12 +80,15 @@
 
 ## 2. NSG – snet-app (`nsg-app`)
 
-| Regel             | Riktning | Källa       | Destination  | Port | Tillåt | Syfte                                 |
-| ----------------- | -------- | ----------- | ------------ | ---- | ------ | ------------------------------------- |
-| Allow-HTTPS-In    | Inbound  | Internet    | App Service  | 443  | Ja     | Tillåter användare att nå appen       |
-| Allow-Private-Out | Outbound | App Service | snet-private | 443  | Ja     | Låter appen nå privata resurser       |
-| Deny-All-In       | Inbound  | Any         | Any          | Any  | Nej    | Blockerar all annan inkommande trafik |
-| Deny-All-Out      | Outbound | Any         | Any          | Any  | Nej    | Blockerar all annan utgående trafik   |
+| Regel                         | Riktning | Källa       | Destination          | Port | Tillåt | Syfte                                                                                 |
+| ----------------------------- | -------- | ----------- | -------------------- | ---- | ------ | ------------------------------------------------------------------------------------- |
+| Allow-HTTPS-In                | Inbound  | Internet    | App Service          | 443  | Ja     | Tillåter användare att nå appen                                                       |
+| Allow-App-To-PrivateEndpoints | Outbound | 10.0.1.0/24 | 10.0.2.0/24          | 443  | Ja     | Tillåter App Service att nå Private Endpoints (Key Vault, SQL, Storage, Azure OpenAI) |
+| Allow-DNS                     | Outbound | 10.0.1.0/24 | 168.63.129.16        | 53   | Ja     | Tillåter DNS resolution för Private Endpoints                                         |
+| Allow-AzureAD                 | Outbound | 10.0.1.0/24 | AzureActiveDirectory | 443  | Ja     | Möjliggör login, OAuth och tokenhantering                                             |
+| Allow-Internet-HTTPS          | Outbound | 10.0.1.0/24 | Internet             | 443  | Ja     | Tillåter externa API-anrop vid behov                                                  |
+| Deny-All-In                   | Inbound  | Any         | Any                  | Any  | Nej    | Blockerar all annan inkommande trafik                                                 |
+| Deny-All-Out                  | Outbound | Any         | Any                  | Any  | Nej    | Blockerar all annan utgående trafik                                                   |
 
 ---
 
