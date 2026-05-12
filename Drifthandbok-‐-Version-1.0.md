@@ -225,7 +225,7 @@ MOV-team ansvarar för:
 
 * GitHub Actions används
 * Automatisk build, test och deploy
-* Separata miljöer: dev / test / prod
+* Separata miljöer: dev / prod
 
 ---
 
