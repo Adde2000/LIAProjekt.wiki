@@ -6,10 +6,12 @@
 
 ## 1. Översikt
 
-| Segment         | Innehåll                                           | Roll                                                                         |
-| --------------- | -------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Publikt segment | App Service                                        | Tar emot trafik från användare och exponerar API och frontend till användare |
-| Privat segment  | SQL Database, Blob Storage, Key Vault, Service Bus | Skyddar backend-resurser samt data och interna tjänster                      |
+| Segment         | Innehåll                                                         | Roll                                                                         |
+| --------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Publikt segment | App Service                                                      | Tar emot trafik från användare och exponerar API och frontend till användare |
+| Privat segment  | SQL Database, Blob Storage, Key Vault, Service Bus, Azure OpenAI | Skyddar backend-resurser samt data och interna tjänster                      |
+
+
 
 ---
 
