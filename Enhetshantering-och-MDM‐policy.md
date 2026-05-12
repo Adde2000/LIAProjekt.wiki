@@ -151,7 +151,6 @@ Exempelregel:
 
 MDM skyddar mot:
 
-* dataläckage
 * stulna credentials
 * komprometterade enheter
 * obehörig åtkomst till Azure-resurser
