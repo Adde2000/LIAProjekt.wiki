@@ -165,7 +165,6 @@ Blob Storage använder:
 
 * soft delete
 * blob versioning
-* geo-redundans (RA-GRS rekommenderas)
 
 ## Procedur
 
