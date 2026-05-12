@@ -34,14 +34,15 @@
 
 ## 4. Kommunikationsmodell
 
-| Från        | Till                   | Tillåtet                  |
-| ----------- | ---------------------- | ------------------------- |
-| Användare   | App Service            | HTTPS (443)               |
-| App Service | SQL Database           | Ja (via Private Endpoint) |
-| App Service | Blob Storage           | Ja                        |
-| App Service | Key Vault              | Ja                        |
-| App Service | Service Bus            | Ja                        |
-| Internet    | SQL / Blob / Key Vault | Nej                       |
+| Från        | Till                                                | Tillåtet                                 |
+| ----------- | --------------------------------------------------- | ---------------------------------------- |
+| Användare   | App Service                                         | HTTPS (443)                              |
+| App Service | SQL Database                                        | Ja (via Private Endpoint)                |
+| App Service | Blob Storage                                        | Ja (via Private Endpoint)                |
+| App Service | Key Vault                                           | Ja (via Private Endpoint)                |
+| App Service | Service Bus                                         | Ja (kräver Premium för Private Endpoint) |
+| App Service | Azure OpenAI                                        | Ja (via Private Endpoint)                |
+| Internet    | SQL / Blob / Key Vault / Service Bus / Azure OpenAI | Nej                                      |
 
 ---
 
