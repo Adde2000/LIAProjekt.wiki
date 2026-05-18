@@ -18,7 +18,7 @@
 * **Azure:** Azure Virtual Network (VNet) & Private Endpoints (nätverksisolering och säker åtkomst till interna resurser som SQL, Storage och Key Vault)
 * **Azure:** Azure Monitor & Application Insights (loggning och övervakning)
 * **Azure:** CI/CD via GitHub Actions (bygg, test och deployment-flöde)
-* **Java:** Applikation (Backend + Frontend) samt integrationer med Azure-tjänster
+* **Java:** Applikation (Frontend + Frontend) samt integrationer med Azure-tjänster
 
 ---
 
