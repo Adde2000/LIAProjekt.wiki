@@ -241,7 +241,7 @@ Infrastrukturen har:
 
 ## Slutsats
 
-Säkerhetsnivån bedöms som **hög för ett skolprojekt med molnbaserad arkitektur**, med vissa förbättringsområden inom AI-state governance och avancerat WAF-skydd.
+Säkerhetsnivån bedöms som **hög för ett projekt med molnbaserad arkitektur**, med vissa förbättringsområden inom AI-state governance och avancerat WAF-skydd.
 
 ---
 
