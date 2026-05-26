@@ -33,7 +33,7 @@ Skalningen sker automatiskt genom att flera instanser av backend-applikationen s
 
 # 🖥 Plattform
 
-Backend hostas på:
+API-backend hostas på:
 
 Azure
 
