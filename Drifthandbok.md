@@ -8,66 +8,67 @@ Denna driftshandbok beskriver hur systemet driftas, övervakas och hanteras i pr
 
 # 🧭 Systemöversikt
 
-Systemet är en molnbaserad plattform byggd på Microsoft Azure och består av:
+Systemet är en molnbaserad plattform byggd på Azure och består av följande komponenter:
 
 * Frontend i Azure Static Web Apps
 * Backend i Azure App Service
 * Databas i Azure SQL Database
 * Filer och media i Azure Blob Storage
-* Asynkrona flöden via Azure Service Bus + Azure Functions
+* Asynkrona flöden via Azure Service Bus och Azure Functions
 * AI-funktioner via Azure OpenAI
-* Identitet via Microsoft Entra ID
-* Säker nyckelhantering via Azure Key Vault
+* Identitetshantering via Microsoft Entra ID
+* Hemligheter och nycklar via Azure Key Vault
 * Global distribution via Azure Front Door (CDN)
+* Övervakning via Azure Monitor och Application Insights
 
 ---
 
 # 👥 Ansvarsfördelning
 
-| Område                  | Ansvar                |
-| ----------------------- | --------------------- |
-| Drift och infrastruktur | MOV-team              |
-| Incidenthantering       | MOV-team              |
-| Databasåterställning    | MOV-team              |
-| Övervakning             | MOV-team              |
-| Applikationskod         | Java-team             |
-| Deployment              | Java-team (via CI/CD) |
-| Säkerhet och access     | MOV-team              |
+| Område                  | Ansvar    |
+| ----------------------- | --------- |
+| Drift och infrastruktur | MOV-team  |
+| Incidenthantering       | MOV-team  |
+| Övervakning             | MOV-team  |
+| Säkerhet och access     | MOV-team  |
+| Databasåterställning    | MOV-team  |
+| Applikationskod         | Java-team |
+| Deployment (CI/CD)      | Java-team |
 
 ---
 
 # 🚨 Driftövervakning
 
-## 📊 Verktyg
+## 📊 Övervakningsverktyg
 
-Systemet övervakas via:
+Systemet övervakas kontinuerligt via:
 
 * Azure Monitor
 * Application Insights
 * Entra ID Sign-in logs
 * Service Bus metrics
-* SQL Performance Insights
+* Azure SQL Insights
 
 ---
 
 ## 🔔 Larmnivåer
 
-| Nivå    | Beskrivning                        |
-| ------- | ---------------------------------- |
-| Kritisk | Systemet nere eller allvarligt fel |
-| Hög     | Del av funktion påverkas           |
-| Medel   | Försämrad prestanda                |
-| Låg     | Information / varning              |
+| Nivå    | Beskrivning                                |
+| ------- | ------------------------------------------ |
+| Kritisk | Systemet är nere eller allvarligt påverkat |
+| Hög     | Kritisk funktion är påverkad               |
+| Medel   | Försämrad prestanda                        |
+| Låg     | Information eller varning                  |
 
 ---
 
 ## 📌 Vanliga larm
 
-* App Service CPU överbelastad
-* SQL timeouts
-* Service Bus kö växer
-* AI API latency ökar
-* Failed logins (Entra ID)
+* Hög CPU-belastning i App Service
+* SQL timeouts eller långsamma queries
+* Växande kö i Service Bus
+* Förhöjd latency i Azure OpenAI
+* Misslyckade inloggningar i Entra ID
 
 ---
 
@@ -78,13 +79,13 @@ Systemet övervakas via:
 ### Drift
 
 * Automatiserad deployment via GitHub Actions
-* Global distribution via CDN
+* Global distribution via Azure Front Door (CDN)
 * Ingen manuell drift krävs
 
 ### Vanliga problem
 
-* Cache-problem i webbläsare
-* Felaktig API-konfiguration
+* Webbläsarcache
+* Felaktiga API-URL:er
 
 ---
 
@@ -92,15 +93,15 @@ Systemet övervakas via:
 
 ### Drift
 
-* Kör Java API
+* Kör Java-baserat REST API
 * Autoskalning aktiverad
-* Patchning hanteras av Azure
+* Patchning hanteras automatiskt av Azure
 
-### Kontrollpunkter
+### Övervakning
 
-* API health endpoint
-* Loggar i Application Insights
-* CPU och minnesanvändning
+* Application Insights logs
+* CPU- och minnesanvändning
+* API Health endpoints
 
 ---
 
@@ -108,9 +109,9 @@ Systemet övervakas via:
 
 ### Drift
 
-* Fullt hanterad av Azure
+* Fullt hanterad PaaS-tjänst av Azure
 * Automatisk backup och patchning
-* Point-in-Time Restore tillgängligt
+* Point-in-Time Restore (PITR)
 
 ### Övervakning
 
@@ -124,7 +125,7 @@ Systemet övervakas via:
 ### Drift
 
 * Lagrar filer och media
-* Redundans och versionering aktiverat
+* Versionering och soft delete aktiverat
 * Åtkomst via SAS-token
 
 ---
@@ -133,8 +134,8 @@ Systemet övervakas via:
 
 ### Drift
 
-* Hanterar köer för e-post och notifieringar
-* Azure Functions processar jobb
+* Köbaserad kommunikation för e-post och notifieringar
+* Azure Functions bearbetar köjobb asynkront
 
 ### Övervakning
 
@@ -148,9 +149,14 @@ Systemet övervakas via:
 
 ### Drift
 
-* AI-anrop via backend
-* Rate limiting aktiverat
-* Loggning utan känslig data
+* AI-anrop sker via backend
+* Stateful AI används (konversationshistorik hanteras externt)
+* Rate limiting implementerat
+
+### Övervakning
+
+* Latency per request
+* Token usage
 
 ---
 
@@ -159,23 +165,28 @@ Systemet övervakas via:
 ## Autentisering
 
 * Microsoft Entra ID används för SSO
-* MFA krävs för alla användare
-* Tokenbaserad åtkomst (OAuth2 / OIDC)
+* MFA är obligatoriskt
+* OAuth2 / OpenID Connect används för tokenbaserad åtkomst
 
 ---
 
-## Åtkomstkontroll
+## Auktorisering
 
-* Least privilege (RBAC)
-* Conditional Access regler
-* Compliant devices krävs via MDM
+* Role-Based Access Control (RBAC):
+
+  * Admin
+  * CourseAdmin
+  * Participant
+  * External
+* Least privilege-principen tillämpas
+* Conditional Access används
 
 ---
 
 ## Hemligheter
 
-* Azure Key Vault används
-* Inga credentials lagras i kod
+* Azure Key Vault används för alla secrets
+* Ingen känslig data lagras i kod
 * Managed Identity används mellan tjänster
 
 ---
@@ -184,18 +195,20 @@ Systemet övervakas via:
 
 ## 1. Identifiering
 
-* Larm via Azure Monitor
-* Fel i Application Insights
+* Azure Monitor larm
+* Application Insights felspårning
 * Användarrapporter
 
 ---
 
 ## 2. Klassificering
 
-* Sev 1: Total driftstörning
-* Sev 2: Kritisk funktion påverkad
-* Sev 3: Begränsad påverkan
-* Sev 4: Mindre fel
+| Nivå  | Beskrivning               |
+| ----- | ------------------------- |
+| Sev 1 | Total driftstörning       |
+| Sev 2 | Kritisk funktion påverkad |
+| Sev 3 | Begränsad påverkan        |
+| Sev 4 | Mindre fel                |
 
 ---
 
@@ -204,10 +217,10 @@ Systemet övervakas via:
 MOV-team ansvarar för:
 
 * analys av incident
-* rollback vid behov
-* återställning av tjänster
-* databas restore (PITR)
-* återstart av tjänster
+* rollback via CI/CD
+* restart/återställning av tjänster
+* databasåterställning (PITR)
+* felsökning via loggar
 
 ---
 
@@ -215,7 +228,7 @@ MOV-team ansvarar för:
 
 * Statusuppdatering via Teams
 * Incidentlogg dokumenteras
-* MOV informerar berörda team
+* MOV ansvarar för intern kommunikation
 
 ---
 
@@ -224,8 +237,8 @@ MOV-team ansvarar för:
 ## CI/CD
 
 * GitHub Actions används
-* Automatisk build, test och deploy
-* Separata miljöer: dev / prod
+* Automatisk build, test och deployment
+* Separata miljöer: development och produktion
 
 ---
 
@@ -234,9 +247,9 @@ MOV-team ansvarar för:
 Vid fel:
 
 1. Identifiera senaste stabila version
-2. Kör GitHub Actions rollback
+2. Kör rollback via GitHub Actions
 3. Verifiera API och frontend
-4. Kontrollera loggar
+4. Kontrollera loggar i Application Insights
 
 ---
 
@@ -244,46 +257,47 @@ Vid fel:
 
 ## Databas
 
-* Automatisk backup (Azure SQL)
+* Azure SQL automatiska backups
 * Point-in-Time Restore (PITR)
 
 ## Filer
 
-* Blob versioning
-* Soft delete
+* Blob Storage versioning
+* Soft delete aktiverat
 
 ## Applikation
 
-* Återställs via GitHub + CI/CD
+* Återställning via CI/CD (tidigare commit/tag)
 
 ---
 
 # 📈 Prestanda & skalning
 
-* Autoskalning i App Service
+* Horisontell autoskalning i Azure App Service
 * SQL skalar via vCore/DTU
-* CDN avlastar media
+* CDN avlastar media och statiskt innehåll
 * Service Bus hanterar köbelastning
 
 ---
 
 # 🧪 Kontrollpunkter vid drift
 
-Daglig kontroll:
+Daglig övervakning:
 
-* API health
-* CPU och minne
+* API health status
+* CPU och minnesanvändning
 * SQL prestanda
-* Queue status
-* Larm i Application Insights
+* Service Bus köstatus
+* Application Insights larm
 
 ---
 
-# 📋 Dokumentation & loggning
+# 📋 Loggning & spårbarhet
 
 * Alla API-anrop loggas med request-id och user-id
-* Application Insights används för spårbarhet
-* Audit logs för säkerhetskritiska ändringar
+* Application Insights används för tracing
+* Audit logs för säkerhetskritiska händelser
+* Distribuerad spårbarhet via Azure Monitor
 
 ---
 
@@ -292,21 +306,31 @@ Daglig kontroll:
 Vid större incident:
 
 1. Identifiera påverkat system
-2. Aktivera restore (PITR / rollback)
+2. Återställ via PITR eller rollback
 3. Starta om tjänster
 4. Verifiera funktionalitet
-5. Eskalera till MOV vid behov
+5. Eskalera till MOV-team
 
 ---
 
 # 📌 Sammanfattning
 
-Driftmiljön är helt molnbaserad och bygger på Azure-hanterade tjänster. MOV-teamet ansvarar för drift, övervakning och återställning, medan Java-teamet ansvarar för applikationskod och deployment via CI/CD.
+Systemet är en fullt molnbaserad lösning där Azure hanterar:
+
+* drift
+* skalning
+* säkerhet
+* backup
+* övervakning
+
+MOV-team ansvarar för drift, övervakning, incidenter och återställning, medan Java-team ansvarar för applikationskod och deployment via CI/CD.
 
 Systemet är designat för:
 
 * hög tillgänglighet
-* automatisk skaling
+* automatisk skalning
 * snabb återställning
-* säker åtkomst via Entra ID
+* säker åtkomst och identitetshantering via Entra ID
 * robust loggning och spårbarhet
+
+---
