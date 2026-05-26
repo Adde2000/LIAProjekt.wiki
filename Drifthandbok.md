@@ -338,21 +338,28 @@ Systemet är designat för:
 
 ---
 
+Här är samma guide i ren kopieringsversion:
+
+---
+
 # Exchange Online – Felsökningsguide
 
 ## Syfte
 
-Denna guide beskriver hur problem med e-postutskick via Exchange Online identifieras, analyseras och åtgärdas.
+Denna guide beskriver felsökning och åtgärder för e-postflöden via Exchange Online i en asynkron, köbaserad arkitektur.
+
+E-post används för notifieringar såsom registrering, kursavslut och testresultat och hanteras via backend och Azure Service Bus.
 
 ---
 
 # Systemflöde för e-post
 
-1. Backend triggar e-postevent
-2. Event skickas till Azure Service Bus
-3. Azure Functions processar meddelandet
-4. Exchange Online skickar e-post
-5. Loggning sker i Application Insights
+1. Java-backend i Azure App Service triggar e-postevent
+2. Event skickas till Azure Service Bus kö
+3. Azure Functions (worker) konsumerar meddelandet
+4. Azure Functions hämtar nödvändiga secrets från Azure Key Vault via Managed Identity
+5. Azure Functions skickar e-post via Exchange Online (Microsoft 365)
+6. Loggning sker i Azure Monitor och Application Insights
 
 ---
 
@@ -362,49 +369,54 @@ Denna guide beskriver hur problem med e-postutskick via Exchange Online identifi
 
 ### Orsaker
 
-* Service Bus kö fastnar
-* Azure Functions felar
-* fel i Exchange Online autentisering
-* fel eller saknad Key Vault secret
+* Azure Service Bus-meddelanden fastnar i kö
+* Azure Functions trigger fungerar inte eller har fel
+* Fel i Exchange Online-konfiguration eller behörigheter
+* Saknade eller utgångna secrets i Azure Key Vault
+* Fel i Managed Identity-åtkomst till resurser
 
 ### Felsökning
 
-* kontrollera Service Bus queue length
-* kontrollera dead-letter queue
-* kontrollera Azure Functions logs
-* kontrollera Application Insights
+* Kontrollera Service Bus queue length
+* Kontrollera dead-letter queue (DLQ)
+* Kontrollera Azure Functions execution logs i Application Insights
+* Verifiera Key Vault-access via Managed Identity
+* Kontrollera att Exchange Online-autentisering fungerar (tenant/app-konfiguration)
 
 ---
 
-## Fördröjda utskick
+## Fördröjda e-postutskick
 
 ### Orsaker
 
-* hög belastning i kö
-* throttling i Exchange Online
-* långsam skalning av Azure Functions
+* Hög belastning i Service Bus kö
+* Azure Functions skalar inte tillräckligt snabbt
+* Throttling i Exchange Online (Microsoft 365 rate limits)
 
-### Åtgärder
+### Felsökning och åtgärder
 
-* öka Function concurrency
-* rensa backlog i Service Bus
-* kontrollera rate limits i Exchange Online
+* Övervaka Service Bus backlog
+* Skala upp Azure Functions concurrency
+* Kontrollera throttling-indikatorer i Exchange Online
+* Optimera batch-storlek för meddelanden
 
 ---
 
-## Fel avsändare
+## Fel avsändare eller leveransproblem
 
 ### Orsaker
 
-* fel konfiguration i Exchange Online
-* saknade SPF, DKIM eller DMARC inställningar
-* fel tenant- eller domäninställning
+* Fel konfiguration av avsändarkonto i Exchange Online
+* Saknade eller felaktiga SPF, DKIM eller DMARC DNS-poster
+* Fel tenant-konfiguration i Microsoft 365
+* Felaktig From-address i backend-logik
 
-### Åtgärder
+### Felsökning
 
-* verifiera DNS-inställningar (SPF, DKIM, DMARC)
-* kontrollera avsändarkonto i Exchange Online
-* validera tenant-konfiguration
+* Verifiera DNS-konfiguration (SPF, DKIM, DMARC)
+* Kontrollera Exchange Online mailbox/avsändarkonto
+* Kontrollera backend-konfiguration i App Service
+* Validera att rätt avsändaridentitet används i API-anrop
 
 ---
 
@@ -412,15 +424,17 @@ Denna guide beskriver hur problem med e-postutskick via Exchange Online identifi
 
 ### Orsaker
 
-* utgången secret i Azure Key Vault
-* fel Managed Identity-åtkomst
-* fel i App Registration
+* Utgångna eller felaktiga secrets i Azure Key Vault
+* Saknad Managed Identity-åtkomst till Key Vault eller Exchange Online
+* Fel i appregistrering eller behörigheter i Entra ID
+* Felaktig tokenhantering i backend eller Functions
 
-### Åtgärder
+### Felsökning
 
-* uppdatera secret i Key Vault
-* kontrollera RBAC-behörigheter
-* starta om Azure Functions
+* Kontrollera Key Vault secret version och giltighet
+* Kontrollera RBAC/Access Policies för Managed Identity
+* Verifiera App Registration i Entra ID
+* Kontrollera Application Insights loggar för autentiseringsfel
 
 ---
 
@@ -428,19 +442,21 @@ Denna guide beskriver hur problem med e-postutskick via Exchange Online identifi
 
 ## Verktyg
 
-* Application Insights
-* Azure Monitor
-* Service Bus metrics
-* Exchange Online loggar
+* Azure Monitor (metrics och alerts)
+* Application Insights (traces och logs)
+* Azure Service Bus metrics
+* Azure Functions monitoring
+* Exchange Online message trace (Microsoft 365 admin center)
 
 ---
 
 # Säkerhet
 
-* SPF, DKIM och DMARC måste vara korrekt konfigurerade
-* endast godkända avsändare får användas
-* secrets lagras i Azure Key Vault
-* Managed Identity används där det är möjligt
+* SPF, DKIM och DMARC måste vara korrekt konfigurerade för domänen
+* All åtkomst till Exchange Online sker via kontrollerad identitet
+* Secrets lagras i Azure Key Vault
+* Managed Identity används för all intern Azure-kommunikation
+* Ingen hårdkodning av credentials i Java-backend eller Functions
 
 ---
 
@@ -448,28 +464,33 @@ Denna guide beskriver hur problem med e-postutskick via Exchange Online identifi
 
 ## Sev 1
 
-* totalt stopp i e-postsystemet
-* eskalering till MOV-team
+* Totalt stopp i e-postflöde
+* Eskalering till MOV-team
+* Kontroll av Service Bus + Functions + Exchange Online
 
 ## Sev 2
 
-* fördröjda utskick
+* Fördröjda eller intermittenta utskick
+* Analys av köbelastning och throttling
 
 ## Sev 3
 
-* enstaka fel
+* Enstaka fel eller leveransproblem
 
 ---
 
 # Snabbåtgärder
 
-* starta om Azure Functions
-* kontrollera Service Bus köer
-* verifiera Exchange Online credentials
-* kontrollera Key Vault access
+* Starta om Azure Functions worker
+* Kontrollera Service Bus backlog och DLQ
+* Verifiera Key Vault access och secrets
+* Kontrollera Exchange Online message trace
+* Granska Application Insights logs
 
 ---
 
 # Sammanfattning
 
-E-postlösningen är byggd på en asynkron köbaserad arkitektur där fel isoleras från kärnsystemet och kan återställas utan påverkan på övriga systemdelar.
+E-postlösningen är byggd på en asynkron och skalbar arkitektur där Azure Service Bus avkopplar backend från leverans, och Azure Functions ansvarar för bearbetning och utskick via Exchange Online.
+
+Systemet är designat för hög tillgänglighet, säker nyckelhantering via Azure Key Vault, samt full spårbarhet via Azure Monitor och Application Insights.
