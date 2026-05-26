@@ -95,11 +95,12 @@ Systemet övervakas kontinuerligt via:
 
 * Kör Java-baserat REST API
 * Autoskalning aktiverad
+* Managed Identity används
 * Patchning hanteras automatiskt av Azure
 
 ### Övervakning
 
-* Application Insights logs
+* Loggning via Application Insights
 * CPU- och minnesanvändning
 * API Health endpoints
 
