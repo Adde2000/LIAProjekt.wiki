@@ -153,6 +153,7 @@ Systemet övervakas kontinuerligt via:
 
 * AI-anrop sker via backend
 * Stateful AI används (konversationshistorik hanteras externt)
+* Konversationshistorik lagras i systemet
 * Rate limiting implementerat
 
 ### Övervakning
