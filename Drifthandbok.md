@@ -337,3 +337,143 @@ Systemet är designat för:
 * central loggning och spårbarhet via Azure Monitor och Application Insights
 
 ---
+
+Här är hela Exchange-guiden i en ren version för kopiering:
+
+---
+
+# Exchange Online – Felsökningsguide
+
+## Syfte
+
+Denna guide beskriver hur problem med e-postutskick via Exchange Online identifieras, analyseras och åtgärdas.
+
+---
+
+# Systemflöde för e-post
+
+1. Backend triggar e-postevent
+2. Event skickas till Azure Service Bus
+3. Azure Functions processar meddelandet
+4. Exchange Online skickar e-post
+5. Loggning sker i Application Insights
+
+---
+
+# Vanliga problem
+
+## E-post skickas inte
+
+### Orsaker
+
+* Service Bus kö fastnar
+* Azure Functions felar
+* fel i Exchange Online autentisering
+* fel eller saknad Key Vault secret
+
+### Felsökning
+
+* kontrollera Service Bus queue length
+* kontrollera dead-letter queue
+* kontrollera Azure Functions logs
+* kontrollera Application Insights
+
+---
+
+## Fördröjda utskick
+
+### Orsaker
+
+* hög belastning i kö
+* throttling i Exchange Online
+* långsam skalning av Azure Functions
+
+### Åtgärder
+
+* öka Function concurrency
+* rensa backlog i Service Bus
+* kontrollera rate limits i Exchange Online
+
+---
+
+## Fel avsändare
+
+### Orsaker
+
+* fel konfiguration i Exchange Online
+* saknade SPF, DKIM eller DMARC inställningar
+* fel tenant- eller domäninställning
+
+### Åtgärder
+
+* verifiera DNS-inställningar (SPF, DKIM, DMARC)
+* kontrollera avsändarkonto i Exchange Online
+* validera tenant-konfiguration
+
+---
+
+## Authentication failure
+
+### Orsaker
+
+* utgången secret i Azure Key Vault
+* fel Managed Identity-åtkomst
+* fel i App Registration
+
+### Åtgärder
+
+* uppdatera secret i Key Vault
+* kontrollera RBAC-behörigheter
+* starta om Azure Functions
+
+---
+
+# Övervakning
+
+## Verktyg
+
+* Application Insights
+* Azure Monitor
+* Service Bus metrics
+* Exchange Online loggar
+
+---
+
+# Säkerhet
+
+* SPF, DKIM och DMARC måste vara korrekt konfigurerade
+* endast godkända avsändare får användas
+* secrets lagras i Azure Key Vault
+* Managed Identity används där det är möjligt
+
+---
+
+# Incidenthantering
+
+## Sev 1
+
+* totalt stopp i e-postsystemet
+* eskalering till MOV-team
+
+## Sev 2
+
+* fördröjda utskick
+
+## Sev 3
+
+* enstaka fel
+
+---
+
+# Snabbåtgärder
+
+* starta om Azure Functions
+* kontrollera Service Bus köer
+* verifiera Exchange Online credentials
+* kontrollera Key Vault access
+
+---
+
+# Sammanfattning
+
+E-postlösningen är byggd på en asynkron köbaserad arkitektur där fel isoleras från kärnsystemet och kan återställas utan påverkan på övriga systemdelar.
