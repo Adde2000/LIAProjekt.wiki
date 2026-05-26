@@ -128,6 +128,7 @@ Systemet övervakas kontinuerligt via:
 * Lagrar filer och media
 * Versionering och soft delete aktiverat
 * Åtkomst via SAS-token
+* Levereras via CDN
 
 ---
 
