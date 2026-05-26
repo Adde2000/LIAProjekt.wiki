@@ -277,7 +277,7 @@ Vid fel:
 # 📈 Prestanda & skalning
 
 * Horisontell autoskalning i Azure App Service
-* SQL skalar via vCore/DTU
+* SQL skalar via vCore/DTU automatiskt
 * CDN avlastar media och statiskt innehåll
 * Service Bus hanterar köbelastning
 
