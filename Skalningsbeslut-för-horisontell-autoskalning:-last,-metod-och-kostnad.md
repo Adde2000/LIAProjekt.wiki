@@ -1,4 +1,4 @@
-# 📈 Horisontell autoskalning via Azure App Service
+# Horisontell autoskalning via Azure App Service
 
 ## Skalningsbeslut
 
@@ -33,9 +33,9 @@ Skalningen sker automatiskt genom att flera instanser av backend-applikationen s
 
 # 🖥 Plattform
 
-Backend hostas i:
+Backend hostas på:
 
-Microsoft
+Azure
 
 Autoskalning konfigureras via Azure App Service Plan och Azure Monitor-regler.
 
