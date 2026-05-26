@@ -334,6 +334,6 @@ Systemet är designat för:
 * automatisk skalning
 * snabb återställning
 * säker åtkomst och identitetshantering via Entra ID
-* robust loggning och spårbarhet
+* central loggning och spårbarhet via Azure Monitor och Application Insights
 
 ---
