@@ -490,3 +490,199 @@ E-post används för notifieringar såsom registrering, kursavslut och testresul
 E-postlösningen är byggd på en asynkron och skalbar arkitektur där Azure Service Bus avkopplar backend från leverans, och Azure Functions ansvarar för bearbetning och utskick via Exchange Online.
 
 Systemet är designat för hög tillgänglighet, säker nyckelhantering via Azure Key Vault, samt full spårbarhet via Azure Monitor och Application Insights.
+
+Här är en komplett **Supportlogg + FAQ** anpassad till din Azure-baserade arkitektur:
+
+---
+
+# Supportlogg
+
+## Syfte
+
+Supportloggen används för att dokumentera inkommande ärenden, incidenter, felsökning och åtgärder i systemet. Syftet är att säkerställa spårbarhet, återanvändning av lösningar och förbättrad driftstabilitet.
+
+---
+
+# Struktur för supportärenden
+
+Varje ärende ska innehålla:
+
+* Ärende-ID
+* Datum och tid
+* Användare / systemkomponent
+* Beskrivning av problem
+* Påverkad tjänst (Frontend, Backend, SQL, Service Bus, etc.)
+* Prioritet (Sev 1–4)
+* Felsökning utförd
+* Rotorsak
+* Åtgärd
+* Status (Öppen / Pågående / Åtgärdad / Eskalerad)
+* Ansvarig (MOV-team eller Java-team)
+
+---
+
+# Vanliga supportärenden (loggexempel)
+
+## Ärende 001 – Fördröjda e-postutskick
+
+* **Tjänst:** Azure Service Bus / Azure Functions / Exchange Online
+* **Problem:** E-post skickas med fördröjning
+* **Orsak:** Hög köbelastning i Service Bus
+* **Åtgärd:** Skalning av Azure Functions och rensning av backlog
+* **Status:** Åtgärdad
+
+---
+
+## Ärende 002 – Inloggning misslyckas
+
+* **Tjänst:** Entra ID / App Service
+* **Problem:** Användare kan inte logga in
+* **Orsak:** Conditional Access blockerade icke-compliant enhet
+* **Åtgärd:** Enhet godkänd i Intune efter compliance-check
+* **Status:** Åtgärdad
+
+---
+
+## Ärende 003 – AI svarar inte
+
+* **Tjänst:** Azure OpenAI / Backend (stateful AI)
+* **Problem:** AI-chat returnerar inga svar
+* **Orsak:** Timeout mot Azure OpenAI eller rate limit
+* **Åtgärd:** Ökad retry-logik i backend och kontroll av rate limiting
+* **Status:** Åtgärdad
+
+---
+
+## Ärende 004 – Fil kan inte laddas upp
+
+* **Tjänst:** Blob Storage / App Service
+* **Problem:** Uppladdning misslyckas
+* **Orsak:** SAS-token utgången eller fel rättigheter
+* **Åtgärd:** Ny token genererad via backend
+* **Status:** Åtgärdad
+
+---
+
+# Kategorier för support
+
+* Autentisering (Entra ID, MFA, login)
+* Backend API (App Service)
+* Frontend (Azure Static Web Apps)
+* Databas (Azure SQL Database)
+* Filhantering (Blob Storage)
+* Köer (Service Bus)
+* E-post (Exchange Online)
+* AI (Azure OpenAI)
+* Säkerhet (Key Vault, Conditional Access)
+
+---
+
+# FAQ
+
+## Allmänt
+
+### Vad är systemet byggt på?
+
+Systemet är byggt på Azure med en Java-baserad backend i App Service, frontend i Azure Static Web Apps och flera managed Azure-tjänster.
+
+---
+
+### Var lagras data?
+
+* Databaser: Azure SQL Database
+* Filer: Azure Blob Storage
+* Secrets: Azure Key Vault
+
+---
+
+### Hur hanteras inloggning?
+
+Via Microsoft Entra ID med SSO, MFA och tokenbaserad autentisering.
+
+---
+
+## Problem och felsökning
+
+### Varför kan jag inte logga in?
+
+* Enheten är inte compliant i Intune
+* MFA saknas
+* Conditional Access blockerar åtkomst
+
+---
+
+### Varför skickas inte e-post?
+
+* Service Bus kö har backlog
+* Azure Functions har fel
+* Exchange Online rate limit eller fel konfiguration
+
+---
+
+### Varför fungerar inte AI-chatten?
+
+* Azure OpenAI är otillgänglig
+* Rate limiting är nådd
+* Backend stateful session har tappat kontext
+
+---
+
+### Varför laddas inte filer upp?
+
+* SAS-token har gått ut
+* Fel behörighet i Blob Storage
+* Backend API fel
+
+---
+
+## Prestanda
+
+### Varför går systemet långsamt?
+
+* Hög belastning i App Service
+* SQL query-problem
+* Service Bus köer växer
+* Azure Functions skalar inte tillräckligt snabbt
+
+---
+
+## Säkerhet
+
+### Vad händer om en enhet blockeras?
+
+Enheten är inte compliant enligt Intune eller Conditional Access-policy och nekas åtkomst automatiskt.
+
+---
+
+### Hur skyddas data?
+
+* TLS 1.2+ i all kommunikation
+* Managed Identity mellan tjänster
+* Key Vault för secrets
+* RBAC och least privilege
+
+---
+
+# Eskalering
+
+## Sev 1
+
+Systemavbrott eller total driftstörning → MOV-team omedelbart
+
+## Sev 2
+
+Kritisk funktion påverkas
+
+## Sev 3
+
+Mindre fel som inte påverkar helheten
+
+## Sev 4
+
+Information eller kosmetiska fel
+
+---
+
+# Sammanfattning
+
+Supportsystemet är strukturerat för att ge snabb felsökning och tydlig spårbarhet över hela Azure-arkitekturen, inklusive backend, frontend, databaser, köer, AI och säkerhetslager.
