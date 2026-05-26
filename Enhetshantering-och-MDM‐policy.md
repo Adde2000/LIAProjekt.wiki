@@ -2,60 +2,62 @@
 
 ## 🎯 Syfte
 
-Denna MDM-policy beskriver hur organisationens enheter hanteras, säkras och kontrolleras via Microsoft Intune och Microsoft Entra ID. Syftet är att säkerställa att endast godkända och säkra enheter får åtkomst till systemets resurser, API:er och data.
+Denna MDM-policy beskriver hur organisationens enheter hanteras, säkras och kontrolleras via Intune och Entra ID. Syftet är att säkerställa att endast godkända, compliant och riskgodkända enheter får åtkomst till systemets resurser, API:er och data.
+
+Policyn bygger på en Zero Trust-modell där ingen enhet eller användare tillåts åtkomst utan verifierad identitet, enhetsstatus och riskbedömning.
 
 ---
 
 # 🧭 Systemöversikt
 
-Enhetshanteringen är baserad på Microsofts Zero Trust-modell och består av:
+Enhetshanteringen är baserad på Zero Trust och består av följande komponenter:
 
-* Microsoft Intune (MDM/MAM)
-* Microsoft Entra ID (identitethantering och Conditional Access)
+* Intune (MDM/MAM – enhets- och applikationshantering)
+* Entra ID (identitet, autentisering och Conditional Access)
 * Azure App Service (API-åtkomst)
 * Azure Static Web Apps (frontend-åtkomst)
 * Azure SQL Database och Blob Storage (via backend)
-* Azure Key Vault (säkerhetsnycklar)
-* Azure Monitor och Application Insights (övervakning av inloggning och enheter)
+* Azure Key Vault (hemligheter och nycklar)
+* Azure Monitor och Application Insights (säkerhets- och åtkomstövervakning)
 
 ---
 
 # 👥 Ansvarsfördelning
 
-| Område                    | Ansvar    |
-| ------------------------- | --------- |
-| MDM-policy                | MOV-team  |
-| Enhetsregistrering        | MOV-team  |
-| Conditional Access        | MOV-team  |
-| Säkerhetskonfiguration    | MOV-team  |
-| Applikationskrav          | Java-team |
-| Compliance-implementering | MOV-team  |
-| Incidenthantering         | MOV-team  |
+| Område                 | Ansvar    |
+| ---------------------- | --------- |
+| MDM-policy             | MOV-team  |
+| Enhetsregistrering     | MOV-team  |
+| Conditional Access     | MOV-team  |
+| Säkerhetskonfiguration | MOV-team  |
+| Compliance-regler      | MOV-team  |
+| Incidenthantering      | MOV-team  |
+| Applikationskrav       | Java-team |
 
 ---
 
 # 🚨 Enhetshantering & övervakning
 
-## 📊 Verktyg
+## 📊 Övervakningsverktyg
 
-Enheter och åtkomst övervakas via:
+Enheter, risk och åtkomst övervakas via:
 
-* Microsoft Intune
-* Microsoft Entra ID Sign-in logs
+* Intune Compliance Reports
+* Entra ID Sign-in Logs
+* Conditional Access logs
 * Azure Monitor
 * Application Insights
-* Conditional Access logs
 
 ---
 
-## 🔔 Larm och händelser
+## 🔔 Säkerhetshändelser
 
-| Typ            | Beskrivning               |
-| -------------- | ------------------------- |
-| Blockerad      | Enhet nekas åtkomst       |
-| Icke-compliant | Enhet uppfyller inte krav |
-| Risk           | Misstänkt inloggning      |
-| Policy-fel     | Felaktig konfiguration    |
+| Typ              | Beskrivning                            |
+| ---------------- | -------------------------------------- |
+| Blockerad        | Enhet nekas åtkomst till systemet      |
+| Icke-compliant   | Enhet uppfyller inte säkerhetskrav     |
+| Risk             | Misstänkt eller riskbaserad inloggning |
+| Policy-avvikelse | Enhet bryter mot MDM-regler            |
 
 ---
 
@@ -63,33 +65,38 @@ Enheter och åtkomst övervakas via:
 
 ## 🖥 Tillåtna enheter
 
+Endast följande enheter tillåts:
+
 * Windows 10/11 (företagsägda eller registrerade)
 * macOS (via Intune enrollment)
-* iOS / Android (endast godkända BYOD-enheter)
+* iOS / Android (endast compliant BYOD-enheter)
 
 ---
 
 ## 🔴 Blockerade enheter
 
+Följande enheter nekas alltid åtkomst:
+
 * Rootade eller jailbreakade enheter
 * Enheter utan Intune-registrering
 * Okända eller oidentifierade enheter
-* Enheter utan compliance-status
+* Enheter markerade som “non-compliant”
+* Enheter med hög säkerhetsrisk i Entra ID
 
 ---
 
 # 🔐 Registrering & enrollment
 
-## Obligatoriskt
+## Obligatoriskt krav
 
-* Microsoft Entra ID Join eller Hybrid Join
-* Intune MDM enrollment krävs för alla enheter
-* Automatisk registrering via Entra ID
+* Entra ID Join eller Hybrid Join krävs
+* Intune MDM enrollment är obligatoriskt
+* Automatisk registrering via Entra ID aktiveras
 
-## Policy
+## Regel
 
-* Endast registrerade enheter får åtkomst till systemet
-* Enheter måste vara markerade som “Compliant” innan inloggning tillåts
+* Endast registrerade och compliant enheter får åtkomst till systemet
+* Enhet måste vara “Compliant” innan access tillåts
 
 ---
 
@@ -97,30 +104,30 @@ Enheter och åtkomst övervakas via:
 
 ## 🖥 Windows / macOS
 
-### Krävs:
+### Krav
 
 * BitLocker (Windows) / FileVault (macOS)
-* Antivirus aktivt (Microsoft Defender)
-* Firewall aktiverad
+* Microsoft Defender aktivt
+* Brandvägg aktiverad
 * Senaste säkerhetsuppdateringar installerade
 
-### Blockeras vid:
+### Blockeras vid
 
 * Saknad kryptering
 * Föråldrat operativsystem
-* Avsaknad av säkerhetsuppdateringar
+* Saknade säkerhetsuppdateringar
 * Manipulerat operativsystem
 
 ---
 
 ## 📱 Mobile (iOS / Android)
 
-### Krävs:
+### Krav
 
 * PIN-kod (minst 6 siffror)
 * Enhetskryptering aktiverad
 * Ingen jailbreak/root
-* Enhetsintegritetskontroll godkänd
+* Godkänd enhetsintegritet
 
 ---
 
@@ -128,63 +135,72 @@ Enheter och åtkomst övervakas via:
 
 ## Grundprincip
 
-Ingen åtkomst till systemet utan verifierad enhet.
+Ingen åtkomst beviljas utan att samtliga villkor är uppfyllda.
 
-## Krävs för åtkomst:
+## Åtkomstkrav
 
-* Microsoft Entra ID autentisering
+För åtkomst krävs:
+
+* Entra ID autentisering
 * MFA (Multi-Factor Authentication)
 * Compliant device (Intune)
-* Godkänd inloggningsrisk
+* Godkänd inloggningsrisk (Entra risk engine)
 
-## Gäller för:
+## Policy enforcement
+
+* **Compliant = full access**
+* **Non-compliant = blockad åtkomst**
+* **Unknown device = challenge + begränsad åtkomst**
+
+## Gäller för
 
 * Azure App Service API
-* Azure OpenAI
-* Azure SQL via backend
+* Azure OpenAI (via backend)
+* Azure SQL (via backend)
 * Azure Static Web Apps (adminfunktioner)
 
 ---
 
 # 🔐 App Protection (MAM – BYOD)
 
-## För privata enheter:
+För privata enheter gäller:
 
 * Ingen kopiering av företagsdata till privata appar
-* App-PIN krävs
+* App PIN krävs
 * Krypterad applikationsdata
-* Remote wipe av företagsdata möjligt
+* Remote wipe av företagsdata möjlig (utan att påverka privat data)
 
 ---
 
 # 🌐 Zero Trust-princip
 
-Enhetsåtkomst bygger på:
+Enhetsåtkomst baseras på:
 
 * Identitet (Entra ID)
-* Enhetstillstånd (Intune)
-* Riskanalys (Conditional Access)
+* Enhetsstatus (Intune compliance)
+* Risknivå (Conditional Access)
 * Applikationsbehörighet (RBAC)
 
-👉 Ingen enhet litas på automatiskt
+👉 Ingen enhet eller användare är betrodd som standard.
 
 ---
 
 # 📊 Övervakning & loggning
 
-## Verktyg
+## Övervakningsnivåer
 
-* Intune Compliance Reports
-* Entra ID Sign-in Logs
-* Azure Monitor
-* Application Insights
+* Device compliance (Intune)
+* Identity risk (Entra ID)
+* Sign-in logs (Entra ID)
+* Applikationsaktivitet (Application Insights)
 
-## Spåras:
+## Spåras
 
 * Inloggningsförsök per enhet
-* Blockerade enheter
-* Compliance-status
+* Blockerade enheter och orsaker
+* Compliance-status i realtid
 * Riskbaserade inloggningar
+* Policy-brott
 
 ---
 
@@ -194,14 +210,14 @@ Enhetsåtkomst bygger på:
 
 * Entra ID SSO
 * MFA obligatoriskt
-* Tokenbaserad åtkomst (OAuth2 / OIDC)
+* OAuth2 / OpenID Connect
 
 ---
 
 ## Åtkomstkontroll
 
 * Least privilege (RBAC)
-* Conditional Access policy enforcement
+* Conditional Access enforcement
 * Device compliance krävs alltid
 
 ---
@@ -209,8 +225,9 @@ Enhetsåtkomst bygger på:
 ## Enhetssäkerhet
 
 * Kryptering obligatorisk
-* Ingen åtkomst från osäkra enheter
-* Säkerhetsstatus kontrolleras vid varje inloggning
+* Endast godkända enheter får access
+* Riskbaserad blockering aktiverad
+* Kontinuerlig compliance-verifiering
 
 ---
 
@@ -218,18 +235,20 @@ Enhetsåtkomst bygger på:
 
 ## 1. Identifiering
 
-* Enhet blockeras i Intune
-* Risk alert i Entra ID
+* Intune markerar non-compliant enhet
+* Entra ID risk alert triggas
 * Avvikande inloggning upptäcks
 
 ---
 
 ## 2. Klassificering
 
-* Sev 1: Komprometterad enhet
-* Sev 2: Icke-compliant enhet med åtkomstförsök
-* Sev 3: Policyavvikelse
-* Sev 4: Information
+| Nivå  | Beskrivning                             |
+| ----- | --------------------------------------- |
+| Sev 1 | Komprometterad enhet eller aktiv attack |
+| Sev 2 | Icke-compliant enhet med åtkomstförsök  |
+| Sev 3 | Policyavvikelse utan säkerhetspåverkan  |
+| Sev 4 | Information / observation               |
 
 ---
 
@@ -237,19 +256,19 @@ Enhetsåtkomst bygger på:
 
 MOV-team ansvarar för:
 
-* blockering av enhet
-* borttagning av åtkomst
-* tvingad sign-out
-* device wipe (vid behov)
-* policyjustering
+* Omedelbar blockering av enhet
+* Återkallelse av tokens (sign-out)
+* Device wipe vid behov
+* Policyjustering i Intune
+* Incidentanalys
 
 ---
 
 ## 4. Kommunikation
 
 * Incident loggas i Azure Monitor
-* MOV-team informeras
-* Berörda användare notifieras
+* MOV-team notifieras
+* Berörda användare informeras vid behov
 
 ---
 
@@ -260,26 +279,26 @@ MOV-team ansvarar för:
 * Intune används för policy rollout
 * Ändringar sker kontrollerat via MOV-team
 
-## Uppdatering
+## Uppdateringsprocess
 
-* Policies versioneras
-* Rollout sker stegvis (pilot → full deployment)
-* Regression test av access flows
+* Versionering av policyer
+* Pilot → staged rollout → full deployment
+* Verifiering via compliance dashboards
 
 ---
 
 # 📈 Skalning & tillgänglighet
 
-* Intune hanterar global enhetsregistrering
+* Intune skalar globalt utan lokal infrastruktur
 * Entra ID hanterar autentisering i realtid
-* Conditional Access skalar automatiskt
-* Ingen lokal infrastruktur krävs
+* Conditional Access utvärderas per request
+* Policy enforcement sker dynamiskt
 
 ---
 
 # 📋 Kontrollpunkter
 
-Daglig kontroll:
+Daglig övervakning:
 
 * Antal icke-compliant enheter
 * Blockerade inloggningar
@@ -290,11 +309,11 @@ Daglig kontroll:
 
 # 🧯 Disaster Recovery (DR)
 
-Vid policy- eller säkerhetsincident:
+Vid säkerhetsincident:
 
 1. Blockera komprometterade enheter
-2. Inaktivera Conditional Access-policy vid behov
-3. Tvinga sign-out av sessions
+2. Inaktivera eller justera Conditional Access
+3. Tvinga global sign-out
 4. Återställ enheter via Intune
 5. Revalidera compliance-status
 
@@ -302,12 +321,12 @@ Vid policy- eller säkerhetsincident:
 
 # 📌 Sammanfattning
 
-MDM-lösningen bygger på Microsoft Intune och Entra ID och säkerställer att endast säkra och godkända enheter får åtkomst till systemet.
+MDM-lösningen bygger på Intune och Entra ID och säkerställer att endast säkra, compliant och riskgodkända enheter får åtkomst till systemet.
 
 Systemet är designat för:
 
 * Zero Trust-arkitektur
-* strikt enhetskontroll
+* strikt enhets- och identitetskontroll
 * kontinuerlig compliance-övervakning
-* automatisk blockering av osäkra enheter
+* riskbaserad åtkomststyrning
 * full integration med Azure-plattformen
