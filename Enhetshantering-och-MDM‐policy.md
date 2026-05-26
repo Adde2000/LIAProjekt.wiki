@@ -11,7 +11,7 @@ Denna MDM-policy beskriver hur organisationens enheter hanteras, säkras och kon
 Enhetshanteringen är baserad på Microsofts Zero Trust-modell och består av:
 
 * Microsoft Intune (MDM/MAM)
-* Microsoft Entra ID (identitet och Conditional Access)
+* Microsoft Entra ID (identitethantering och Conditional Access)
 * Azure App Service (API-åtkomst)
 * Azure Static Web Apps (frontend-åtkomst)
 * Azure SQL Database och Blob Storage (via backend)
