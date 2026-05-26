@@ -338,10 +338,6 @@ Systemet är designat för:
 
 ---
 
-Här är hela Exchange-guiden i en ren version för kopiering:
-
----
-
 # Exchange Online – Felsökningsguide
 
 ## Syfte
