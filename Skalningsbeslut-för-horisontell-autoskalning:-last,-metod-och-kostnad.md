@@ -97,7 +97,6 @@ Autoskalning baseras på belastningsmetrics från Azure Monitor.
 | ----------------- | ----------------- | ---------- |
 | CPU-användning    | > 70% i 5 minuter | +1 instans |
 | Minnesanvändning  | > 75% i 5 minuter | +1 instans |
-| HTTP Queue Length | > 50 requests     | +1 instans |
 
 ---
 
@@ -106,7 +105,6 @@ Autoskalning baseras på belastningsmetrics från Azure Monitor.
 | Metric            | Tröskel            | Åtgärd     |
 | ----------------- | ------------------ | ---------- |
 | CPU-användning    | < 40% i 15 minuter | -1 instans |
-| HTTP Queue Length | < 10 requests      | -1 instans |
 
 ---
 
