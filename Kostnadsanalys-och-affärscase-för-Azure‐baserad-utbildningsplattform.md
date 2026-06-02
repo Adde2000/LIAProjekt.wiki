@@ -1,4 +1,4 @@
-# Kostnadsanalys och affärscase
+# Kostnadsanalys och affärscase för Azure‐baserad utbildningsplattform
 
 ## Syfte
 
