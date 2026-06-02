@@ -1,12 +1,3 @@
-Här är den kompletta uppdaterade rapporttexten med:
-
-* Faktiska Azure-kostnader från er miljö
-* Realistisk estimerad kostnad baserad på resurserna
-* Endast Development och Production
-* Affärscase med 200 användare
-* Kursavgift 400 kr per deltagare
-* Uppdaterad slutsats
-
 # Kostnadsanalys och affärscase
 
 ## Syfte
