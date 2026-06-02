@@ -147,5 +147,3 @@ Den framtagna Azure-arkitekturen bedöms vara kostnadseffektiv och skalbar. Den 
 Analysen visar att merparten av dagens kostnader återfinns i utvecklingsmiljön, vilket är förväntat under projektets utvecklingsfas. Samtidigt används flera av de planerade Azure-tjänsterna ännu inte fullt ut, vilket förklarar skillnaden mellan faktisk och estimerad kostnad.
 
 Den faktiska kostnaden motsvarar cirka 6,22 kr per användare och månad vid 200 användare, vilket visar att Azure-plattformen erbjuder en kostnadseffektiv lösning med goda möjligheter till framtida skalning. Driftkostnaden motsvarar endast cirka 1,56 % av den potentiella intäkten, vilket indikerar att lösningen är ekonomiskt hållbar och väl lämpad för fortsatt tillväxt.
-
-Den här versionen är konsekvent med de kostnadsdata du hämtat från Azure och lämpar sig väl för en LIA-, projekt- eller examensrapport.
