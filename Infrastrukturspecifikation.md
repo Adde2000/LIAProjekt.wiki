@@ -738,7 +738,7 @@
 * **CI/CD:** Automatiserad pipeline via **GitHub Actions** som hanterar build, test och deployment för frontend (Static Web Apps) och backend (App Service), med säker hantering av hemligheter via **Azure Key Vault**. Vi övervägde inledningsvis att använda Azure DevOps för att bygga upp vår CI/CD-pipeline. Vi insåg dock ganska snabbt att GitHub Actions var enklare att konfigurera och komma igång med. Eftersom vi behövde en välfungerande CI/CD-pipeline tidigt i projektet valde vi därför att använda GitHub Actions.
 
 
-* **Beroenden:** Systemet är starkt beroende av korrekt integration mellan Java-backend och Azure-tjänster, samt säker tokenhantering via Entra ID. Event-driven flöden via Service Bus och Functions är centrala för skalbarhet och löskoppling.
+* **Beroenden:** Systemet är starkt beroende av korrekt integration mellan Java-backend och Azure-tjänster, samt säker tokenhantering via Entra ID.  
 
 
 👉 Tydlig ansvarsfördelning minskar risk och möjliggör snabbare utveckling av MVP  
