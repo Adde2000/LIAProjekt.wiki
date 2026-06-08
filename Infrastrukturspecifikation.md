@@ -730,11 +730,13 @@
 * **Frontend:** Byggs i **JavaScript** och hostas i **Azure Static Web Apps**. Den hanterar UI för kurser, tester och AI-interaktion, applikationsstate samt autentiseringstokens från Entra ID. All kommunikation sker via backend-API:er. Inledningsvis hade vi även distribuerat frontenden på en separat App Service. Vi insåg dock relativt snabbt att det var onödigt resurskrävande att köra frontend-applikationen där. Frontenden utför i praktiken inget tungt arbete, eftersom all bakomliggande logik och bearbetning hanteras av backenden. Därför valde vi att migrera frontenden till Azure Static Web Apps.
 
 
-* **Azure Front Door (CDN):** används som ett globalt CDN-lager för att effektivt distribuera mediafiler och statiska resurser. Genom att leverera video och annat innehåll via CDN säkerställs låg latens, hög prestanda och snabb åtkomst för användare världen över.
+* **Azure Front Door (CDN):** används som ett globalt CDN-lager för att effektivt distribuera mediafiler och statiska resurser. Genom att leverera video och annat innehåll via CDN säkerställs låg latens, hög prestanda och snabb åtkomst för användare världen över. Vi övervägde även att konfigurera Front Door som en gemensam ingångspunkt för vår backend-applikation. Denna idé uppstod dock sent i projektet, när JIN24 redan hade färdigställt större delen av sin konfiguration. Ett införande av Front Door i det skedet hade inneburit extra arbete för dem, eftersom samtliga referenser till vår backend då hade behövt ersättas med Front Door-endpointen. Samtidigt krävs en giltig token för att autentisera sig mot backend-tjänsten, vilket innebär att säkerheten fortfarande är tillgodosedd.
+
 
 * **Backend-integrationer:** All affärslogik och externa integrationer sker via Java-backend i App Service, som kommunicerar med databaser, storage, AI, e-post och kösystem via säkra Azure-tjänster.
 
-* **CI/CD:** Automatiserad pipeline via **GitHub Actions** som hanterar build, test och deployment för frontend (Static Web Apps) och backend (App Service), med säker hantering av hemligheter via **Azure Key Vault**.
+* **CI/CD:** Automatiserad pipeline via **GitHub Actions** som hanterar build, test och deployment för frontend (Static Web Apps) och backend (App Service), med säker hantering av hemligheter via **Azure Key Vault**. Vi övervägde inledningsvis att använda Azure DevOps för att bygga upp vår CI/CD-pipeline. Vi insåg dock ganska snabbt att GitHub Actions var enklare att konfigurera och komma igång med. Eftersom vi behövde en välfungerande CI/CD-pipeline tidigt i projektet valde vi därför att använda GitHub Actions.
+
 
 * **Beroenden:** Systemet är starkt beroende av korrekt integration mellan Java-backend och Azure-tjänster, samt säker tokenhantering via Entra ID. Event-driven flöden via Service Bus och Functions är centrala för skalbarhet och löskoppling.
 
