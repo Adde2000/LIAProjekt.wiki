@@ -389,7 +389,7 @@ Följande information loggas:
 
 ## Syfte
 
-Azure Front Door Standard används som CDN-lager och global ingresspunkt för distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet, centraliserad säkerhet och effektiv leverans av innehåll till användare oavsett geografisk placering.
+Azure Front Door Standard används som CDN-lager för distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet, centraliserad säkerhet och effektiv leverans av innehåll till användare oavsett geografisk placering.
 
 ## Ursprung (Origins)
 
