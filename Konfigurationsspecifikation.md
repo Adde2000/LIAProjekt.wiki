@@ -179,8 +179,6 @@ Java 21
 
 ---
 
-Absolut. Här är exakt samma svar igen:
-
 ### Syfte
 
 Används för skarp drift och tillgängliggörande av systemet för slutanvändare.
