@@ -12,14 +12,17 @@ Systemet använder två separata miljöer: **Development (DEV)** och **Productio
 
 ## Utvecklingsmiljö (DEV)
 
-| Komponent | Konfiguration                         |
-| --------- | ------------------------------------- |
-| Frontend  | Azure Static Web Apps (Development)   |
-| Backend   | Azure App Service (Development)       |
-| Databas   | Azure SQL Database (Development)      |
-| Storage   | Azure Blob Storage (Development)      |
-| AI        | Azure OpenAI (Development Deployment) |
-| Loggning  | Application Insights (Development)    |
+| Komponent          | Konfiguration                         |
+| ------------------ | ------------------------------------- |
+| Frontend           | Azure Static Web Apps (Development)   |
+| Backend            | Azure App Service (Development)       |
+| Databas            | Azure SQL Database (Development)      |
+| Storage            | Azure Blob Storage (Development)      |
+| AI                 | Azure OpenAI (Development Deployment) |
+| Meddelandeköer     | Azure Service Bus (Development)       |
+| Service Bus Worker | Azure Functions (Development)         |
+| CDN                | Azure Front Door (Development)        |
+| Loggning           | Application Insights (Development)    |
 
 ### Syfte
 
@@ -29,14 +32,17 @@ Används för utveckling, verifiering av nya funktioner och integrationstester i
 
 ## Produktionsmiljö (PROD)
 
-| Komponent | Konfiguration                        |
-| --------- | ------------------------------------ |
-| Frontend  | Azure Static Web Apps (Production)   |
-| Backend   | Azure App Service (Production)       |
-| Databas   | Azure SQL Database (Production)      |
-| Storage   | Azure Blob Storage (Production)      |
-| AI        | Azure OpenAI (Production Deployment) |
-| Loggning  | Application Insights (Production)    |
+| Komponent          | Konfiguration                        |
+| ------------------ | ------------------------------------ |
+| Frontend           | Azure Static Web Apps (Production)   |
+| Backend            | Azure App Service (Production)       |
+| Databas            | Azure SQL Database (Production)      |
+| Storage            | Azure Blob Storage (Production)      |
+| AI                 | Azure OpenAI (Production Deployment) |
+| Meddelandeköer     | Azure Service Bus (Production)       |
+| Service Bus Worker | Azure Functions (Production)         |
+| CDN                | Azure Front Door (Production)        |
+| Loggning           | Application Insights (Production)    |
 
 ### Syfte
 
@@ -173,14 +179,38 @@ Java 21
 
 ---
 
+Absolut. Här är exakt samma svar igen:
+
+### Syfte
+
+Används för skarp drift och tillgängliggörande av systemet för slutanvändare.
+
+---
+
 # 8. Azure Service Bus
+
+## Syfte
+
+Azure Service Bus används för att hantera asynkrona meddelandeflöden mellan systemets komponenter. Genom köbaserad kommunikation avlastas backend-applikationen samtidigt som robusthet, skalbarhet och felhantering säkerställs.
+
+## Namespace
+
+En separat Service Bus Namespace används per miljö för att separera utvecklings- och produktionsdata.
 
 ## Köer
 
-| Kö                 | Syfte         |
-| ------------------ | ------------- |
-| email-queue        | E-postutskick |
-| notification-queue | Notifieringar |
+| Kö                  | Syfte                                |
+| ------------------- | ------------------------------------ |
+| email-queue         | E-postutskick                        |
+| notification-queue  | Notifieringar                        |
+| ai-processing-queue | Framtida AI-relaterade bakgrundsjobb |
+
+## Säkerhet
+
+* Managed Identity används för autentisering
+* Public Access begränsas enligt Azure-rekommendationer
+* TLS 1.2 eller högre krävs
+* Least Privilege-principen tillämpas för köåtkomst
 
 ## Dead Letter Queue
 
@@ -193,24 +223,114 @@ Aktiverad för samtliga köer.
 | Max retries | 5            |
 | Backoff     | Exponentiell |
 
+## Integrationer
+
+* Azure App Service
+* Service Bus Worker (Azure Functions)
+* Exchange Online
+* Application Insights
+
 ---
 
-# 9. Azure Key Vault
+# 9. Service Bus Worker (Azure Functions)
 
-## Hemligheter
+## Syfte
 
-| Secret         | Användning |
-| -------------- | ---------- |
-| ExchangeOnline | E-post     |
-| OpenAI         | AI         |
-| SQL            | Databas    |
+Azure Functions används som Service Bus Worker för att asynkront processera meddelanden från Azure Service Bus. Lösningen avlastar backend-applikationen och säkerställer att bakgrundsjobb kan utföras utan att påverka användarupplevelsen.
+
+## Triggers
+
+| Trigger             | Syfte                  |
+| ------------------- | ---------------------- |
+| Service Bus Trigger | E-postutskick          |
+| Service Bus Trigger | Notifieringar          |
+| Service Bus Trigger | Framtida bakgrundsjobb |
+
+## Skalning
+
+| Inställning         | Värde               |
+| ------------------- | ------------------- |
+| Skalning            | Automatisk          |
+| Plan                | Consumption Plan    |
+| Belastningsstyrning | Service Bus-baserad |
 
 ## Säkerhet
 
-* Private Endpoint aktiverad
-* RBAC används för behörighetsstyrning
-* Managed Identity används för åtkomst
-* Ingen lagring av hemligheter i kod eller konfigurationsfiler
+* Managed Identity används för autentisering
+* Åtkomst till Key Vault sker via RBAC
+* TLS 1.2 eller högre används för all kommunikation
+* Least Privilege-principen tillämpas
+
+## Integrationer
+
+* Azure Service Bus
+* Exchange Online
+* Azure Key Vault
+* Application Insights
+
+## Loggning
+
+Följande information loggas:
+
+* Processerade meddelanden
+* Fel och undantag
+* Retry-försök
+* Dead Letter-händelser
+* Request-id för spårbarhet
+
+---
+
+# 10. Azure Front Door
+
+## Syfte
+
+Azure Front Door används som CDN-lager för global distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet och effektiv leverans av innehåll till användare oavsett geografisk placering.
+
+## Ursprung (Origins)
+
+| Ursprung           | Typ             |
+| ------------------ | --------------- |
+| Azure Blob Storage | Media och filer |
+
+## Caching
+
+| Inställning  | Värde     |
+| ------------ | --------- |
+| Edge Caching | Aktiverad |
+| HTTPS Only   | Aktiverad |
+| Compression  | Aktiverad |
+
+## Säkerhet
+
+* TLS 1.2 eller högre
+* Endast HTTPS tillåts
+* SAS-token används för skyddad åtkomst till filer
+* Blob Storage exponeras inte direkt mot klienter
+
+## Övervakning
+
+Följande information övervakas:
+
+* Trafikmängd
+* Cache Hit Ratio
+* Bandbreddsanvändning
+* Svarstider
+* Felstatistik
+
+## Integrationer
+
+* Azure Blob Storage
+* Azure Static Web Apps
+* Azure App Service
+* Azure Monitor
+* Application Insights
+
+## Prestanda
+
+* Global edge-caching används för att minska latens
+* Avlastar Blob Storage från upprepade nedladdningar
+* Optimerad leverans av video, PDF-dokument och kursmaterial
+* Skalning sker automatiskt baserat på trafikmängd
 
 ---
 
@@ -227,18 +347,6 @@ Loggning av:
 * Databasanrop
 * Service Bus-meddelanden
 * Autentiseringshändelser
-
-## Obligatoriska loggfält
-
-```json
-{
-  "requestId": "...",
-  "userId": "...",
-  "timestamp": "...",
-  "endpoint": "...",
-  "statusCode": 200
-}
-```
 
 ## Azure Monitor
 
