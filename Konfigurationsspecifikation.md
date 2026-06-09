@@ -131,7 +131,7 @@ Frontend distribueras automatiskt via GitHub Actions vid godkända förändringa
 
 ## Syfte
 
-Azure App Service används för hosting och exekvering av systemets backend-applikation. Tjänsten tillhandahåller en hanterad driftmiljö för Java-applikationen med stöd för skalning, övervakning och säker integration med övriga Azure-resurser.
+Azure App Service används för hosting och körning av systemets backend-applikation. Tjänsten tillhandahåller en hanterad driftmiljö för Java-applikationen med stöd för skalning, övervakning och säker integration med övriga Azure-resurser.
 
 ## Runtime
 
