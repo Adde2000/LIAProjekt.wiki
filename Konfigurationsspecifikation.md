@@ -56,7 +56,7 @@ Används för skarp drift och tillgängliggörande av systemet för slutanvända
 
 ## Syfte
 
-Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO) och rollbaserad åtkomstkontroll för användare och applikationer.
+Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO), Multi-Factor Authentication (MFA) och rollbaserad åtkomstkontroll för användare och applikationer.
 
 ## Tenant
 
@@ -162,6 +162,10 @@ Java 21
 * Azure Key Vault
 * Application Insights
 * Microsoft Entra ID
+
+## Distribution
+
+Backend distribueras automatiskt via GitHub Actions vid godkända förändringar i repositoryt.
 
 ---
 
