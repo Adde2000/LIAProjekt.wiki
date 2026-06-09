@@ -557,12 +557,10 @@ Azure Monitor används för centraliserad övervakning av systemets resurser, pr
 
 GitHub Actions används för automatisering av bygg-, test- och distributionsprocesser. Tjänsten säkerställer en konsekvent och reproducerbar CI/CD-process för systemets olika miljöer.
 
-## Branchstrategi
-
-| Branch  | Miljö |
-| ------- | ----- |
-| develop | DEV   |
-| main    | PROD  |
+| Branch | Miljö |
+| ------ | ----- |
+| dev    | DEV   |
+| main   | PROD  |
 
 ## Pipeline
 
