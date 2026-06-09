@@ -144,7 +144,7 @@ Java 21
 | Inställning   | Värde     |
 | ------------- | --------- |
 | Min instanser | 1         |
-| Max instanser | 5         |
+| Max instanser | 2         |
 | Autoskalning  | Aktiverad |
 
 ## Säkerhet
@@ -298,7 +298,6 @@ En separat Service Bus Namespace används per miljö för att separera utvecklin
 | ------------------- | ------------------------------------ |
 | email-queue         | E-postutskick                        |
 | notification-queue  | Notifieringar                        |
-| ai-processing-queue | Framtida AI-relaterade bakgrundsjobb |
 
 ## Säkerhet
 
@@ -708,10 +707,6 @@ Följande resurser använder Private Endpoints för att begränsa åtkomst till 
 
 Private Endpoints används för att minska exponering mot internet och stärka säkerheten för känsliga resurser.
 
-Ja, delen om **Private DNS Zones** ska läggas i kapitel **16. Nätverkskonfiguration**, direkt efter avsnittet **Private Endpoints** och före **Säkerhetsprinciper**.
-
-Kopiera in detta:
-
 ## Private DNS Zones
 
 För att möjliggöra namnuppslagning till resurser som använder Private Endpoints används följande Private DNS Zones:
@@ -840,7 +835,50 @@ Applikationen återställs genom:
 
 ---
 
-# 21. Sammanfattning
+Här är en uppdaterad version av din text där informationen om GitHub-repot och `infrastructure/`-mappen är inkluderad:
+
+---
+
+Här är din text uppdaterad exakt enligt dina önskemål:
+
+---
+
+# 21. Infrastruktur som kod
+
+## Syfte
+
+Systemets Azure-infrastruktur etableras och konfigureras genom ett automatiserat Bash-skript som versionshanteras i GitHub-repositoryt under mappen `infrastructure/`.
+
+Skriptet används för att skapa produktionsmiljön (PROD) enligt samma konfiguration, säkerhetsinställningar och resursstruktur som utvecklingsmiljön (DEV). Detta säkerställer att miljöerna är konsekventa och minskar risken för konfigurationsavvikelser mellan utveckling och produktion.
+
+## Principer
+
+* Infrastruktur hanteras som kod.
+* Infrastrukturförändringar versionshanteras i Git i mappen `infrastructure/`.
+* Samma resursstruktur används i DEV och PROD.
+* Manuella ändringar i Azure Portal bör begränsas.
+* Infrastruktur kan återskapas på ett reproducerbart sätt.
+* Om resurser redan finns uppdaterar skriptet deras inställningar vid körning.
+
+## Implementering
+
+Ett Bash-skript (`setup-prod.sh`), placerat i mappen `infrastructure/` i GitHub-repositoryt, används för att:
+
+* Skapa Azure-resurser enligt definierad namnstandard.
+* Konfigurera nätverk, Private Endpoints och DNS-inställningar.
+* Skapa identiteter och tilldela behörigheter.
+* Konfigurera säkerhetsinställningar.
+* Etablera produktionsmiljön baserat på samma konfiguration som utvecklingsmiljön.
+
+## Fördelar
+
+* Reproducerbar infrastruktur
+* Konsekvent konfiguration mellan DEV och PROD
+* Minskad risk för manuella fel
+* Spårbarhet genom versionshantering i `infrastructure/`
+* Förenklad etablering av nya miljöer
+
+# 22. Sammanfattning
 
 Systemet är konfigurerat enligt Microsoft Azures rekommenderade säkerhets- och driftprinciper med fokus på hög tillgänglighet, säker identitetshantering, skalbarhet och spårbarhet.
 
