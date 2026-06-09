@@ -138,22 +138,26 @@ Java 21
 
 # 6. Azure Blob Storage
 
+## Syfte
+
+Azure Blob Storage används för lagring av kursmaterial, videofiler, dokument och AI-relaterat innehåll. Filer organiseras i separata containers baserat på användningsområde för att säkerställa en strukturerad och skalbar lagringslösning. Innehåll distribueras till klienter via Azure Front Door för att förbättra prestanda, tillgänglighet och säkerhet.
+
 ## Säkerhet
 
-| Inställning   | Värde    |
-| ------------- | -------- |
-| Public Access | Disabled |
-| HTTPS Only    | Enabled  |
-| Soft Delete   | Enabled  |
-| Versioning    | Enabled  |
+| Inställning   | Värde     |
+| ------------- | --------- |
+| Public Access | Avstängd  |
+| HTTPS Only    | Aktiverad |
+| Soft Delete   | Aktiverad |
+| Versioning    | Aktiverad |
 
 ## Containers
 
-| Container  | Syfte                 |
-| ---------- | --------------------- |
-| videos     | Kursfilmer            |
-| documents  | Kursmaterial          |
-| ai-content | AI-genererat innehåll |
+| Container       | Syfte                                       |
+| --------------- | ------------------------------------------- |
+| course-videos   | Kursfilmer och videomaterial                |
+| course-material | Kursmaterial, dokument och filer            |
+| ai-content      | AI-genererat innehåll och AI-relaterad data |
 
 ---
 
