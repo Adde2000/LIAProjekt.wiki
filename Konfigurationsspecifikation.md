@@ -567,22 +567,21 @@ GitHub Actions används för automatisering av bygg-, test- och distributionspro
 1. Build
 2. Unit Tests
 3. Integration Tests
-4. Security Scan
-5. Deployment till DEV
+4. Deployment till DEV
+5. Godkännande
 6. Deployment till PROD efter godkänd release
 
 ## Säkerhet
 
 * GitHub Secrets används endast för CI/CD-relaterade värden
 * Azure-autentisering sker via federerad identitet eller säkra credentials
-* Hemligheter hämtas från Azure Key Vault
+* Hemligheter hämtas från GitHub Secrets
 
 ## Integrationer
 
 * GitHub Repository
 * Azure Static Web Apps
 * Azure App Service
-* Azure Key Vault
 * Microsoft Entra ID
 
 ---
