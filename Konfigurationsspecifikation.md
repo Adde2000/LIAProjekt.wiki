@@ -127,7 +127,7 @@ Azure Static Web Apps används för hosting av systemets frontend-applikation. T
 
 Frontend distribueras automatiskt via GitHub Actions vid godkända förändringar i repositoryt.
 
-# 4. Azure App Service
+# 5. Azure App Service
 
 ## Syfte
 
@@ -149,22 +149,23 @@ Java 21
 
 ## Säkerhet
 
-* HTTPS Only = Enabled
+* HTTPS Only = Aktiverad
 * TLS Minimum Version = 1.2
-* Managed Identity = Enabled
+* Managed Identity = Aktiverad
 
-## Applikationsinställningar
+## Integrationer
 
-| Nyckel          | Källa             |
-| --------------- | ----------------- |
-| SQL_ENDPOINT    | App Configuration |
-| STORAGE_ACCOUNT | App Configuration |
-| KEYVAULT_URI    | App Configuration |
-| OPENAI_ENDPOINT | App Configuration |
+* Azure SQL Database
+* Azure Blob Storage
+* Azure Service Bus
+* Azure OpenAI
+* Azure Key Vault
+* Application Insights
+* Microsoft Entra ID
 
 ---
 
-# 5. Azure SQL Database
+# 6. Azure SQL Database
 
 ## Syfte
 
@@ -172,12 +173,12 @@ Azure SQL Database används för lagring och hantering av systemets relationsdat
 
 ## Databasnivå
 
-| Inställning                  | Värde     |
-| ---------------------------- | --------- |
-| Backup                       | Aktiverad |
-| Point-in-Time Restore (PITR) | Aktiverad |
-| Kryptering                   | Aktiverad |
-| Azure AD Authentication      | Aktiverad |
+| Inställning                      | Värde     |
+| -------------------------------- | --------- |
+| Backup                           | Aktiverad |
+| Point-in-Time Restore (PITR)     | Aktiverad |
+| Kryptering                       | Aktiverad |
+| Microsoft Entra ID-autentisering | Aktiverad |
 
 ## Åtkomst
 
@@ -185,11 +186,22 @@ Azure SQL Database används för lagring och hantering av systemets relationsdat
 | ---------------- | ------------- |
 | Public Access    | Avstängd      |
 | Private Endpoint | Aktiverad     |
-| Managed Identity | Aktiverad     |
+
+## Integrationer
+
+* Azure App Service
+* Microsoft Entra ID
+* Application Insights
+* Azure Monitor
+
+## Övervakning
+
+* Application Insights
+* Azure Monitor
 
 ---
 
-# 6. Azure Blob Storage
+# 7. Azure Blob Storage
 
 ## Syfte
 
@@ -212,9 +224,23 @@ Azure Blob Storage används för lagring av kursmaterial, videofiler, dokument o
 | course-material | Kursmaterial, dokument och filer            |
 | ai-content      | AI-genererat innehåll och AI-relaterad data |
 
+## Nätverk
+
+| Inställning | Värde |
+|------------|--------|
+| Public Access | Avstängd |
+| Private Endpoint | Aktiverad |
+
+## Integrationer
+
+* Azure Front Door
+* Azure App Service
+* Azure OpenAI
+* Application Insights
+
 ---
 
-# 7. Azure OpenAI
+# 8. Azure OpenAI
 
 ## Syfte
 
@@ -225,12 +251,26 @@ Azure OpenAI används för att tillhandahålla AI-baserade funktioner såsom cha
 | Modell           | Syfte               |
 | ---------------- | ------------------- |
 | GPT-4o           | AI-chat             |
-| Embedding-modell | Sökning och kontext |
+
+## Nätverk
+
+| Inställning | Värde |
+|------------|--------|
+| Public Access | Avstängd |
+| Private Endpoint | Aktiverad |
+
+## Integrationer
+
+* Azure App Service
+* Azure Blob Storage
+* Azure Key Vault
+* Application Insights
+* Microsoft Entra ID
 
 ## Säkerhet
 
 * Private Endpoint aktiverad
-* Managed Identity används
+* Azure App Service autentiserar mot Azure OpenAI via Managed Identity.
 * Rate limiting aktiverat
 
 ## Loggning
@@ -242,13 +282,7 @@ Azure OpenAI används för att tillhandahålla AI-baserade funktioner såsom cha
 
 ---
 
-### Syfte
-
-Används för skarp drift och tillgängliggörande av systemet för slutanvändare.
-
----
-
-# 8. Azure Service Bus
+# 9. Azure Service Bus
 
 ## Syfte
 
@@ -279,10 +313,10 @@ Aktiverad för samtliga köer.
 
 ## Retry
 
-| Inställning | Värde        |
-| ----------- | ------------ |
-| Max retries | 5            |
-| Backoff     | Exponentiell |
+| Inställning       | Värde     |
+| ----------------- | --------- |
+| Max retries       | 5         |
+| Dead Letter Queue | Aktiverad |
 
 ## Integrationer
 
@@ -293,7 +327,7 @@ Aktiverad för samtliga köer.
 
 ---
 
-# 9. Service Bus Worker (Azure Functions)
+# 10. Service Bus Worker (Azure Functions)
 
 ## Syfte
 
@@ -314,6 +348,13 @@ Azure Functions används som Service Bus Worker för att asynkront processera me
 | Skalning            | Automatisk          |
 | Plan                | Consumption Plan    |
 | Belastningsstyrning | Service Bus-baserad |
+
+## Identitet
+
+| Inställning | Värde |
+|------------|--------|
+| Managed Identity | Aktiverad |
+| Typ | System Assigned Managed Identity |
 
 ## Säkerhet
 
@@ -341,11 +382,11 @@ Följande information loggas:
 
 ---
 
-# 10. Azure Front Door
+# 11. Azure Front Door
 
 ## Syfte
 
-Azure Front Door används som CDN-lager för global distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet och effektiv leverans av innehåll till användare oavsett geografisk placering.
+Azure Front Door Standard används som CDN-lager och global ingresspunkt för distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet, centraliserad säkerhet och effektiv leverans av innehåll till användare oavsett geografisk placering.
 
 ## Ursprung (Origins)
 
@@ -366,7 +407,8 @@ Azure Front Door används som CDN-lager för global distribution av videofiler, 
 * TLS 1.2 eller högre
 * Endast HTTPS tillåts
 * SAS-token används för skyddad åtkomst till filer
-* Blob Storage exponeras inte direkt mot klienter
+* Blob Storage exponeras inte direkt mot internet
+* Trafik filtreras via Azure Front Door innan åtkomst till bakomliggande resurser
 
 ## Övervakning
 
@@ -381,8 +423,6 @@ Följande information övervakas:
 ## Integrationer
 
 * Azure Blob Storage
-* Azure Static Web Apps
-* Azure App Service
 * Azure Monitor
 * Application Insights
 
@@ -395,13 +435,15 @@ Följande information övervakas:
 
 ---
 
-# Azure Key Vault
+# 12. Azure Key Vault
 
 ## Syfte
 
 Azure Key Vault används för säker lagring och hantering av systemets hemligheter, nycklar och certifikat. Tjänsten möjliggör centraliserad hantering av känslig information utan att exponera den i applikationskod, konfigurationsfiler eller CI/CD-pipelines.
 
 ## Hemligheter
+
+Exempel på hemligheter som lagras:
 
 | Secret | Användning |
 |----------|-------------|
@@ -429,7 +471,7 @@ Följande resurser har åtkomst till Azure Key Vault via Managed Identity:
 ## Integrationer
 
 * Azure App Service
-* Azure Functions
+* Service Bus Worker (Azure Functions)
 * Azure OpenAI
 * Microsoft Entra ID
 * GitHub Actions
@@ -443,7 +485,15 @@ Följande händelser loggas och övervakas:
 * Behörighetsförändringar
 * Nyckel- och certifikathantering
 
-# 10. Loggning och övervakning
+## Nätverk
+
+| Inställning | Värde |
+|------------|--------|
+| Public Access | Avstängd |
+| Private Endpoint | Aktiverad |
+| Privat DNS | Aktiverad |
+
+# 13. Loggning och övervakning
 
 ## Application Insights
 
@@ -461,6 +511,18 @@ Loggning av:
 * Service Bus-meddelanden
 * Autentiseringshändelser
 
+## Integrationer
+
+* Azure Static Web Apps
+* Azure App Service
+* Azure SQL Database
+* Azure Blob Storage
+* Azure OpenAI
+* Azure Service Bus
+* Service Bus Worker (Azure Functions)
+* Azure Front Door
+* Azure Monitor
+
 ## Azure Monitor
 
 ## Syfte
@@ -472,9 +534,21 @@ Azure Monitor används för centraliserad övervakning av systemets resurser, pr
 * Incidentlarm och notifieringar
 * Övervakning av App Service, SQL Database, Service Bus och Blob Storage
 
+## Integrationer
+
+* Azure App Service
+* Azure SQL Database
+* Azure Blob Storage
+* Azure Service Bus
+* Service Bus Worker (Azure Functions)
+* Azure Front Door
+* Azure OpenAI
+* Azure Key Vault
+* Application Insights
+
 ---
 
-# 11. GitHub Actions
+# 14. GitHub Actions
 
 ## Syfte
 
@@ -502,55 +576,115 @@ GitHub Actions används för automatisering av bygg-, test- och distributionspro
 * Azure-autentisering sker via federerad identitet eller säkra credentials
 * Hemligheter hämtas från Azure Key Vault
 
+## Integrationer
+
+* GitHub Repository
+* Azure Static Web Apps
+* Azure App Service
+* Azure Key Vault
+* Microsoft Entra ID
+
 ---
 
-# 12. Namnstandard
+# 15. Namnstandard
 
 ## Resource Groups
 
 ```text
-rg-campus-dev
-rg-campus-prod
+rg-app-dev
+rg-app-prod
+```
+
+## Azure Static Web Apps
+
+```text
+swa-app-dev
+swa-app-prod
 ```
 
 ## App Service
 
 ```text
-app-campus-dev
-app-campus-prod
+app-dev-api
+app-prod-api
 ```
 
 ## SQL Database
 
 ```text
-sql-campus-dev
-sql-campus-prod
+sql-app-dev01
+sql-app-prod01
 ```
 
 ## Storage Account
 
 ```text
-stcampusdev
-stcampusprod
+storageappdev01
+storageappprod01
+```
+
+## Azure OpenAI
+
+```text
+oai-app-dev01
+oai-app-prod01
+```
+
+## Azure Service Bus
+
+```text
+sb-app-dev01
+sb-app-prod01
+```
+
+## Service Bus Worker (Azure Functions)
+
+```text
+fasb-app-dev
+fasb-app-prod
+```
+
+## Azure Front Door
+
+```text
+fd-video-app-dev
+fd-video-app-prod
 ```
 
 ## Key Vault
 
 ```text
-kv-campus-dev
-kv-campus-prod
+kv-app-dev01
+kv-app-prod01
 ```
 
 ## Application Insights
 
 ```text
-appi-campus-dev
-appi-campus-prod
+appi-app-dev
+appi-app-prod
 ```
+
+# Resource list
+
+| Resurs               | DEV              | PROD              |
+| -------------------- | ---------------- | ----------------- |
+| Resource Group       | rg-app-dev       | rg-app-prod       |
+| Static Web App       | swa-app-dev      | swa-app-prod      |
+| App Service          | app-dev-api      | app-prod-api      |
+| SQL Database         | sql-app-dev01    | sql-app-prod01    |
+| Storage Account      | storageappdev01  | storageappprod01  |
+| Azure OpenAI         | oai-app-dev01    | oai-app-prod01    |
+| Service Bus          | sb-app-dev01     | sb-app-prod01     |
+| Azure Functions      | fasb-app-dev     | fasb-app-prod     |
+| Front Door           | fd-video-app-dev | fd-video-app-prod |
+| Key Vault            | kv-app-dev01     | kv-app-prod01     |
+| Application Insights | appi-app-dev     | appi-app-prod     |
+
 
 ---
 
-# 13. Nätverkskonfiguration
+# 16. Nätverkskonfiguration
 
 ## Azure Virtual Network
 
@@ -563,6 +697,39 @@ Systemets interna resurser placeras i ett Azure Virtual Network (VNet) för att 
 * Azure OpenAI
 * Azure Key Vault
 
+## Private Endpoints
+
+Följande resurser använder Private Endpoints för att begränsa åtkomst till interna Azure-nätverk:
+
+* Azure SQL Database
+* Azure Blob Storage
+* Azure Key Vault
+* Azure OpenAI
+
+Private Endpoints används för att minska exponering mot internet och stärka säkerheten för känsliga resurser.
+
+Ja, delen om **Private DNS Zones** ska läggas i kapitel **16. Nätverkskonfiguration**, direkt efter avsnittet **Private Endpoints** och före **Säkerhetsprinciper**.
+
+Kopiera in detta:
+
+## Private DNS Zones
+
+För att möjliggöra namnuppslagning till resurser som använder Private Endpoints används följande Private DNS Zones:
+
+| DNS Zone                          | Används för        |
+| --------------------------------- | ------------------ |
+| privatelink.database.windows.net  | Azure SQL Database |
+| privatelink.blob.core.windows.net | Azure Blob Storage |
+| privatelink.openai.azure.com      | Azure OpenAI       |
+| privatelink.vaultcore.azure.net   | Azure Key Vault    |
+
+### Konfiguration
+
+* Private DNS Zones länkas till systemets Virtual Network (VNet).
+* DNS-upplösning sker automatiskt till respektive Private Endpoint.
+* Ingen publik DNS-upplösning används för interna Azure-resurser.
+* Namnuppslagning för Azure SQL Database, Blob Storage, Azure OpenAI och Azure Key Vault sker via privata IP-adresser.
+
 ### Säkerhetsprinciper
 
 * Trafik mellan tjänster sker via Private Endpoints
@@ -571,11 +738,16 @@ Systemets interna resurser placeras i ett Azure Virtual Network (VNet) för att 
 
 ---
 
-# 14. Managed Identity
+# 17. Managed Identity
 
 ## Konfiguration
 
-Managed Identity aktiveras för Azure App Service och används för autentisering mot:
+Managed Identity används av:
+
+* Azure App Service
+* Service Bus Worker (Azure Functions)
+
+för autentisering mot:
 
 * Azure SQL Database
 * Azure Blob Storage
@@ -591,7 +763,7 @@ Managed Identity aktiveras för Azure App Service och används för autentiserin
 
 ---
 
-# 15. Säkerhetskonfiguration
+# 18. Säkerhetskonfiguration
 
 ## Autentisering
 
@@ -625,7 +797,7 @@ Rollbaserad åtkomstkontroll (RBAC):
 
 ---
 
-# 16. Backup och återställning
+# 19. Backup och återställning
 
 ## Azure SQL Database
 
@@ -649,7 +821,7 @@ Applikationen återställs genom:
 
 ---
 
-# 17. Konfigurationshantering
+# 20. Konfigurationshantering
 
 ## Principer
 
@@ -668,7 +840,7 @@ Applikationen återställs genom:
 
 ---
 
-# 18. Sammanfattning
+# 21. Sammanfattning
 
 Systemet är konfigurerat enligt Microsoft Azures rekommenderade säkerhets- och driftprinciper med fokus på hög tillgänglighet, säker identitetshantering, skalbarhet och spårbarhet.
 
@@ -676,4 +848,4 @@ Lösningen använder två separata miljöer (DEV och PROD) där frontend hostas 
 
 Applikationen integrerar Azure SQL Database, Azure Blob Storage, Azure Service Bus, Azure OpenAI och Exchange Online. Loggning och övervakning sker centralt via Azure Monitor och Application Insights, medan GitHub Actions används för automatiserad bygg-, test- och deploymentsprocess.
 
-Konfigurationen säkerställer att systemet kan drivas, övervakas och vidareutvecklas på ett säkert, skalbart och reproducerbart sätt.t.
+Konfigurationen säkerställer att systemet kan drivas, övervakas och vidareutvecklas på ett säkert, skalbart och reproducerbart sätt.
