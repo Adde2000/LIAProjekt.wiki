@@ -54,6 +54,10 @@ Används för skarp drift och tillgängliggörande av systemet för slutanvända
 
 # 3. Microsoft Entra ID
 
+## Syfte
+
+Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO) och rollbaserad åtkomstkontroll för användare och applikationer.
+
 ## Tenant
 
 ```text
@@ -82,7 +86,52 @@ CampusMolndal.onmicrosoft.com
 
 ---
 
+# 4. Azure Static Web Apps
+
+## Syfte
+
+Azure Static Web Apps används för hosting av systemets frontend-applikation. Tjänsten tillhandahåller säker och skalbar distribution av statiska webbresurser samt integreras med Microsoft Entra ID för autentisering och behörighetsstyrning.
+
+## Hosting
+
+| Inställning | Värde |
+|------------|--------|
+| Hostingtyp | Static Web App |
+| HTTPS | Aktiverad |
+| CDN | Azure Front Door |
+
+## Autentisering
+
+| Inställning | Värde |
+|------------|--------|
+| Identitetsleverantör | Microsoft Entra ID |
+| Single Sign-On | Aktiverad |
+| OAuth2/OpenID Connect | Aktiverad |
+| Multi-Factor Authentication | Obligatorisk |
+
+## Säkerhet
+
+* HTTPS krävs för all kommunikation
+* Åtkomst styrs via Microsoft Entra ID
+* Ingen känslig data lagras i klienten
+* Säker kommunikation med backend via JWT-token
+
+## Integrationer
+
+* Microsoft Entra ID
+* Azure App Service
+* Azure Front Door
+* Application Insights
+
+## Distribution
+
+Frontend distribueras automatiskt via GitHub Actions vid godkända förändringar i repositoryt.
+
 # 4. Azure App Service
+
+## Syfte
+
+Azure App Service används för hosting och exekvering av systemets backend-applikation. Tjänsten tillhandahåller en hanterad driftmiljö för Java-applikationen med stöd för skalning, övervakning och säker integration med övriga Azure-resurser.
 
 ## Runtime
 
@@ -116,6 +165,10 @@ Java 21
 ---
 
 # 5. Azure SQL Database
+
+## Syfte
+
+Azure SQL Database används för lagring och hantering av systemets relationsdata. Tjänsten säkerställer hög tillgänglighet, säker datalagring och stöd för transaktionshantering samt backup och återställning.
 
 ## Databasnivå
 
@@ -163,6 +216,10 @@ Azure Blob Storage används för lagring av kursmaterial, videofiler, dokument o
 
 # 7. Azure OpenAI
 
+## Syfte
+
+Azure OpenAI används för att tillhandahålla AI-baserade funktioner såsom chatt, innehållsgenerering och kontextuell informationshantering. Tjänsten integreras med systemets backend och använder Microsofts säkra Azure-infrastruktur.
+
 ## Modellkonfiguration
 
 | Modell           | Syfte               |
@@ -195,7 +252,7 @@ Används för skarp drift och tillgängliggörande av systemet för slutanvända
 
 ## Syfte
 
-Azure Service Bus används för att hantera asynkrona meddelandeflöden mellan systemets komponenter. Genom köbaserad kommunikation avlastas backend-applikationen samtidigt som robusthet, skalbarhet och felhantering säkerställs.
+Azure Service Bus används för att hantera asynkrona meddelandeflöden mellan systemets komponenter. Genom köbaserad kommunikation avlastas backend-applikationen samtidigt som robusthet och skalbarhet säkerställs.
 
 ## Namespace
 
@@ -338,9 +395,61 @@ Följande information övervakas:
 
 ---
 
+# Azure Key Vault
+
+## Syfte
+
+Azure Key Vault används för säker lagring och hantering av systemets hemligheter, nycklar och certifikat. Tjänsten möjliggör centraliserad hantering av känslig information utan att exponera den i applikationskod, konfigurationsfiler eller CI/CD-pipelines.
+
+## Hemligheter
+
+| Secret | Användning |
+|----------|-------------|
+| ExchangeOnline | E-postintegration |
+| OpenAI | Azure OpenAI |
+| SQL | Databasanslutning |
+
+## Säkerhet
+
+* Private Endpoint aktiverad
+* RBAC används för behörighetsstyrning
+* Managed Identity används för åtkomst
+* Ingen lagring av hemligheter i kod eller konfigurationsfiler
+* TLS 1.2 eller högre krävs för all kommunikation
+
+## Åtkomst
+
+Följande resurser har åtkomst till Azure Key Vault via Managed Identity:
+
+* Azure App Service
+* Service Bus Worker (Azure Functions)
+* Azure OpenAI-integrationer
+* GitHub Actions vid behov av deploymentrelaterade hemligheter
+
+## Integrationer
+
+* Azure App Service
+* Azure Functions
+* Azure OpenAI
+* Microsoft Entra ID
+* GitHub Actions
+
+## Övervakning
+
+Följande händelser loggas och övervakas:
+
+* Hämtning av hemligheter
+* Misslyckade åtkomstförsök
+* Behörighetsförändringar
+* Nyckel- och certifikathantering
+
 # 10. Loggning och övervakning
 
 ## Application Insights
+
+## Syfte
+
+Application Insights används för insamling av telemetri, loggning och prestandaövervakning. Tjänsten möjliggör felsökning, analys av användarbeteenden och övervakning av systemets hälsa i realtid.
 
 Loggning av:
 
@@ -354,6 +463,10 @@ Loggning av:
 
 ## Azure Monitor
 
+## Syfte
+
+Azure Monitor används för centraliserad övervakning av systemets resurser, prestanda och tillgänglighet. Tjänsten samlar in mätvärden, loggar och larm för att stödja proaktiv drift och incidenthantering.
+
 * Övervakning av CPU, minne och nätverk
 * Dashboards för driftstatus
 * Incidentlarm och notifieringar
@@ -362,6 +475,10 @@ Loggning av:
 ---
 
 # 11. GitHub Actions
+
+## Syfte
+
+GitHub Actions används för automatisering av bygg-, test- och distributionsprocesser. Tjänsten säkerställer en konsekvent och reproducerbar CI/CD-process för systemets olika miljöer.
 
 ## Branchstrategi
 
@@ -559,4 +676,4 @@ Lösningen använder två separata miljöer (DEV och PROD) där frontend hostas 
 
 Applikationen integrerar Azure SQL Database, Azure Blob Storage, Azure Service Bus, Azure OpenAI och Exchange Online. Loggning och övervakning sker centralt via Azure Monitor och Application Insights, medan GitHub Actions används för automatiserad bygg-, test- och deploymentsprocess.
 
-Konfigurationen säkerställer att systemet kan drivas, övervakas och vidareutvecklas på ett säkert, skalbart och reproducerbart sätt.
+Konfigurationen säkerställer att systemet kan drivas, övervakas och vidareutvecklas på ett säkert, skalbart och reproducerbart sätt.t.
