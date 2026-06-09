@@ -185,8 +185,6 @@ Azure Blob Storage används för lagring av kursmaterial, videofiler, dokument o
 
 ---
 
-Absolut. Här är exakt samma svar igen:
-
 ### Syfte
 
 Används för skarp drift och tillgängliggörande av systemet för slutanvändare.
