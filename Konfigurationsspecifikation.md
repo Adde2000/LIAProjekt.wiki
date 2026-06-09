@@ -56,7 +56,7 @@ Används för skarp drift och tillgängliggörande av systemet för slutanvända
 
 ## Syfte
 
-Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO) och rollbaserad åtkomstkontroll för användare och applikationer.
+Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO), Multi-Factor Authentication (MFA) och rollbaserad åtkomstkontroll för användare och applikationer.
 
 ## Tenant
 
