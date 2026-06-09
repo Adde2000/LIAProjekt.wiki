@@ -163,6 +163,10 @@ Java 21
 * Application Insights
 * Microsoft Entra ID
 
+## Distribution
+
+Backend distribueras automatiskt via GitHub Actions vid godkända förändringar i repositoryt.
+
 ---
 
 # 6. Azure SQL Database
