@@ -12,17 +12,18 @@ Systemet använder två separata miljöer: **Development (DEV)** och **Productio
 
 ## Utvecklingsmiljö (DEV)
 
-| Komponent          | Konfiguration                         |
-| ------------------ | ------------------------------------- |
-| Frontend           | Azure Static Web Apps (Development)   |
-| Backend            | Azure App Service (Development)       |
-| Databas            | Azure SQL Database (Development)      |
-| Storage            | Azure Blob Storage (Development)      |
-| AI                 | Azure OpenAI (Development Deployment) |
-| Meddelandeköer     | Azure Service Bus (Development)       |
-| Service Bus Worker | Azure Functions (Development)         |
-| CDN                | Azure Front Door (Development)        |
-| Loggning           | Application Insights (Development)    |
+| Komponent           | Konfiguration                         |
+| ------------------- | ------------------------------------- |
+| Frontend            | Azure Static Web Apps (Development)   |
+| Backend             | Azure App Service (Development)       |
+| Databas             | Azure SQL Database (Development)      |
+| Storage             | Azure Blob Storage (Development)      |
+| AI                  | Azure OpenAI (Development Deployment) |
+| Meddelandeköer      | Azure Service Bus (Development)       |
+| Service Bus Worker  | Azure Functions (Development)         |
+| CDN                 | Azure Front Door (Development)        |
+| Hemlighetshantering | Azure Key Vault (Development)         |
+| Loggning            | Application Insights (Development)    |
 
 ### Syfte
 
@@ -32,17 +33,18 @@ Används för utveckling, verifiering av nya funktioner och integrationstester i
 
 ## Produktionsmiljö (PROD)
 
-| Komponent          | Konfiguration                        |
-| ------------------ | ------------------------------------ |
-| Frontend           | Azure Static Web Apps (Production)   |
-| Backend            | Azure App Service (Production)       |
-| Databas            | Azure SQL Database (Production)      |
-| Storage            | Azure Blob Storage (Production)      |
-| AI                 | Azure OpenAI (Production Deployment) |
-| Meddelandeköer     | Azure Service Bus (Production)       |
-| Service Bus Worker | Azure Functions (Production)         |
-| CDN                | Azure Front Door (Production)        |
-| Loggning           | Application Insights (Production)    |
+| Komponent           | Konfiguration                        |
+| ------------------- | ------------------------------------ |
+| Frontend            | Azure Static Web Apps (Production)   |
+| Backend             | Azure App Service (Production)       |
+| Databas             | Azure SQL Database (Production)      |
+| Storage             | Azure Blob Storage (Production)      |
+| AI                  | Azure OpenAI (Production Deployment) |
+| Meddelandeköer      | Azure Service Bus (Production)       |
+| Service Bus Worker  | Azure Functions (Production)         |
+| CDN                 | Azure Front Door (Production)        |
+| Hemlighetshantering | Azure Key Vault (Production)         |
+| Loggning            | Application Insights (Production)    |
 
 ### Syfte
 
@@ -178,6 +180,8 @@ Java 21
 * Ingen känslig användardata loggas
 
 ---
+
+Absolut. Här är exakt samma svar igen:
 
 ### Syfte
 
