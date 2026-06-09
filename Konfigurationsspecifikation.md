@@ -56,7 +56,7 @@ Används för skarp drift och tillgängliggörande av systemet för slutanvända
 
 ## Syfte
 
-Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO), Multi-Factor Authentication (MFA) och rollbaserad åtkomstkontroll för användare och applikationer.
+Microsoft Entra ID används för autentisering, identitetshantering och behörighetsstyrning inom systemet. Tjänsten möjliggör säker inloggning, Single Sign-On (SSO) och rollbaserad åtkomstkontroll för användare och applikationer.
 
 ## Tenant
 
@@ -131,7 +131,7 @@ Frontend distribueras automatiskt via GitHub Actions vid godkända förändringa
 
 ## Syfte
 
-Azure App Service används för hosting och körning av systemets backend-applikation. Tjänsten tillhandahåller en hanterad driftmiljö för Java-applikationen med stöd för skalning, övervakning och säker integration med övriga Azure-resurser.
+Azure App Service används för hosting och exekvering av systemets backend-applikation. Tjänsten tillhandahåller en hanterad driftmiljö för Java-applikationen med stöd för skalning, övervakning och säker integration med övriga Azure-resurser.
 
 ## Runtime
 
@@ -162,10 +162,6 @@ Java 21
 * Azure Key Vault
 * Application Insights
 * Microsoft Entra ID
-
-## Distribution
-
-Backend distribueras automatiskt via GitHub Actions vid godkända förändringar i repositoryt.
 
 ---
 
@@ -389,11 +385,11 @@ Följande information loggas:
 
 ## Syfte
 
-Azure Front Door Standard används som CDN-lager för distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet, centraliserad säkerhet och effektiv leverans av innehåll till användare oavsett geografisk placering.
+Azure Front Door Standard används som CDN-lager och global ingresspunkt för distribution av videofiler, dokument och andra statiska resurser lagrade i Azure Blob Storage. Lösningen säkerställer låg latens, hög tillgänglighet, centraliserad säkerhet och effektiv leverans av innehåll till användare oavsett geografisk placering.
 
-## Ursprung (Origins)
+## Origins
 
-| Ursprung           | Typ             |
+| Origins            | Typ             |
 | ------------------ | --------------- |
 | Azure Blob Storage | Media och filer |
 
@@ -836,6 +832,14 @@ Applikationen återställs genom:
 | Infrastrukturinställningar | Azure Portal                    |
 | Deploymentinställningar    | GitHub Actions                  |
 | Applikationsinställningar  | Azure App Service Configuration |
+
+---
+
+Här är en uppdaterad version av din text där informationen om GitHub-repot och `infrastructure/`-mappen är inkluderad:
+
+---
+
+Här är din text uppdaterad exakt enligt dina önskemål:
 
 ---
 
