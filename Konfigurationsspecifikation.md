@@ -836,14 +836,6 @@ Applikationen återställs genom:
 
 ---
 
-Här är en uppdaterad version av din text där informationen om GitHub-repot och `infrastructure/`-mappen är inkluderad:
-
----
-
-Här är din text uppdaterad exakt enligt dina önskemål:
-
----
-
 # 21. Infrastruktur som kod
 
 ## Syfte
