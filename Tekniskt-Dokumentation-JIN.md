@@ -448,6 +448,7 @@ erDiagram
 
     USER ||--o{ USER_PROGRESS : tracks
     COURSE ||--o{ USER_PROGRESS : progress_for
+    COURES ||--o{ USER : has_course_admin
 
     USER ||--o{ AI_SESSION : has
     COURSE ||--o{ AI_SESSION : context_for
