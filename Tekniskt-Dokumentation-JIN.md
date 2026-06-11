@@ -1,5 +1,3 @@
-# Teknisk dokumentation
-
 ## Projektnamn
 
 **Projekt:** Vinkelboda
