@@ -955,6 +955,7 @@ Kopiera .env_example till .env och fyll i värdena:
 | AZURE_CLIENT_ID                         | Azure AD app-registrerings client ID (behövs endast för lokal körning)     |
 | AZURE_CLIENT_SECRET                     | Azure AD app-registrerings client secret (behövs endast för lokal körning) |
 | AZURE_TENANT_ID                         | Azure AD tenant ID                                                         |
+| SERVICE_PRINCIPAL_ID                    | Service Principal ID
 | AZURE_STORAGE_ACCOUNT_NAME              | Azure Blob Storage-kontonamn                                               |
 | AZURE_STORAGE_ACCOUNT_KEY               | Azure Blob Storage-kontonyckel                                             |
 | AZURE_STORAGE_CONTAINER_NAME_PDF        | Container-namn för PDF-filer                                               |
